@@ -1,0 +1,45 @@
+{
+  "nome": "Damn Cactus",
+  "tag": "/concept",
+  "frase": "Un milione di spine tra te e la libertà.",
+  "racconto": "Sei nel deserto a scontare una pena assurda: togliere le spine ai cactus, una alla volta, a mani nude. Con le spine compri attrezzi sempre più esagerati, con l'acqua dei cactus resti in vita. In giro ci sono foglietti, giornali e registrazioni che raccontano cosa è successo a un clown di nome Konver.",
+  "repository": "",
+  "copertina": {
+    "file": "01_concept/_bibbia/chiave_miniatura_it01.png"
+  },
+  "disegno": "",
+  "in_gioco": "",
+  "fatto": [],
+  "in_corso": [
+    {
+      "nome": "Il deserto",
+      "testo": "L'immagine che decide lo stile di tutto il gioco, scelta insieme alla chat.",
+      "asset": "AMB_Deserto",
+      "immagine": "01_concept/_bibbia/chiave_miniatura_it01.png"
+    },
+    {
+      "nome": "I cactus",
+      "testo": "Cinque famiglie, dal più piccolo al saguaro: ognuna ha le sue spine.",
+      "asset": "SM_Cactus",
+      "immagine": "01_concept/props/cactus_famiglia_it03.png"
+    },
+    {
+      "nome": "La macchinetta",
+      "testo": "Paghi in spine e compri il prossimo attrezzo.",
+      "asset": "SM_Macchinetta",
+      "immagine": "01_concept/props/macchinetta_it01.png"
+    },
+    {
+      "nome": "Il venditore",
+      "testo": "Non parla, non ha un viso, e vuole la tua acqua.",
+      "asset": "SK_Venditore",
+      "immagine": "01_concept/personaggi/venditore_it01.png"
+    },
+    {
+      "nome": "Gli attrezzi",
+      "testo": "Dalla cannuccia di carta al phon a reazione.",
+      "asset": "SM_Attrezzi",
+      "immagine": "01_concept/props/attrezzi_fila_it01.png"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+# .gitignore del repository del gioco (regola 10, _docs/PUBBLICAZIONE.md).
+# Modello: _template/_git/gitignore, copiato da _tools/nuovo-gioco.ps1.
+
+# --- Dati di macchina e segreti: mai su GitHub ---
+CLAUDE.local.md
+macchina.json
+.mcp.json
+.env
+.env.*
+credentials/
+*.key
+.claude/settings.local.json
+
+# --- Solo dell'utente, in locale ---
+# Registro di costi e tempi: lo scrive cancello.ps1 sul disco, non si pubblica
+00_design/COSTI.csv
+# File passati in chat e immagini di riferimento di terzi
+_inbox/
+00_design/riferimenti/
+# Bacheca: si rigenera (in locale con cancello.ps1, per il sito in CI)
+bacheca/
+
+# --- Unreal: cartelle rigenerate dal motore ---
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+.vs/
+*.sln
+*.VC.db
+*.opensdf
+*.sdf
+*.suo
+
+# --- Contenuti di terzi non ridistribuibili (elenco e fonti in 00_design/TERZI.md) ---
+# Una riga per cartella, la stessa scritta in TERZI.md. Esempi:
+#   07_progetti/unreal/<NomeGioco>/Content/Fab/
+#   07_progetti/unreal/<NomeGioco>/Content/Megascans/
+#   07_progetti/unreal/<NomeGioco>/Content/Characters/Mannequins/
+#   07_progetti/unreal/<NomeGioco>/Content/StarterContent/
+
+# --- Su GitHub va solo cio' che serve a far girare e modificare il gioco: il resto rimane sul disco ---
+# Le immagini si vedono sulla bacheca nelle versioni leggere di web/. Di un concept approvato si tiene anche
+# l'originale, con una riga "!": per esempio
+#   !01_concept/props/sedia_it02.png
+01_concept/**/*.png
+01_concept/**/*.jpg
+!01_concept/_bibbia/chiave_miniatura_it01.png
+!01_concept/props/cactus_famiglia_it03.png
+!01_concept/props/macchinetta_it01.png
+!01_concept/personaggi/venditore_it01.png
+!01_concept/props/attrezzi_fila_it01.png
+!01_concept/ambienti/gioco_avanzato_it02.png
+!01_concept/ambienti/pericoli_it01.png
+!01_concept/props/ritrovamenti_konver_it01.png
+!01_concept/ambienti/finale_mongolfiera_it01.png
+08_test/cancelli/**/*.png
+08_test/cancelli/**/*.jpg
+08_test/cancelli/**/*.html
+08_test/cancelli/**/*.glb
+08_test/cancelli/**/*.fbx
+08_test/cancelli/**/*.uasset
+07_progetti/**/*.png
+07_progetti/**/*.jpg
+07_progetti/**/*.jpeg
+07_progetti/**/*.webp
+07_progetti/**/*.glb
+07_progetti/**/*.wav
+07_progetti/**/*.npz
+# WAV originali: il gioco usa quelli gia' importati in Unreal; le fonti sono in 06_audio/FONTI_LICENZE.md
+06_audio/**/*.wav
+
+# --- Prove e materiale pesante: restano sul disco ---
+07_progetti/blender/_prove/
+08_test/screenshot/
+08_test/ripristino/
+08_test/**/*.mp4
+08_test/**/*.mov
+# log delle prove: pesanti e pieni di percorsi della macchina; l'esito .json/.md basta
+*.log
+06_audio/_scaricati/
+09_delivery/build/*
+!09_delivery/build/.gitkeep
+
+# --- Analisi intermedie (fuori dalla bacheca, piene di percorsi della macchina) ---
+07_progetti/**/_confronto/
+07_progetti/**/_analisi/
+
+# --- Blender: salvataggi automatici ---
+*.blend1
+*.blend2
+*.blend@
+
+# --- Python ---
+__pycache__/
+*.pyc
+.venv/
+
+# --- Sistema ---
+Thumbs.db
+desktop.ini
+.DS_Store
+*.tmp
+
+# --- Trama completa: resta sul disco, per non rovinare la sorpresa a chi gioca ---
+00_design/STORIA.md

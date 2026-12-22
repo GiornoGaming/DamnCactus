@@ -1,0 +1,47 @@
+# Style bible — DamnCactus
+
+Memoria visiva del gioco. Ogni generazione di concept parte da qui (vedi `../../_docs/CONCEPT-MEMORIA.md`).
+
+## Stile a parole
+Stato: fissato dall'utente il 2026-12-22 con la scena chiave C, approvata così com'è.
+
+- Genere visivo: cartoon nelle forme, fotorealistico in luce e materiali. Prima persona: si vede solo la mano o l'attrezzo.
+- Forme: da pupazzo in stop-motion fatto a mano, volumi pieni e un po' fuori scala, pieghe scolpite, leggeri segni di attrezzo, spine lunghe e sottili.
+- Palette: sabbia arancio, cactus verde petrolio, cielo blu pieno con nuvole enormi.
+- Luce: un solo sole duro, rimbalzo caldo dalla sabbia, riempimento freddo dal cielo, contact shadows nette, foschia leggera.
+- Materiali: PBR. Buccia cerosa con subsurface scattering, spine traslucide, metallo graffiato, vernice impolverata.
+- Cosa evitare: contorni neri, ombre piatte a due toni, superfici di plastica, scritte nelle immagini.
+
+### La mano
+Vale la mano della scena chiave: una sola mano che entra da destra, pelle arancio-bruna con graffi e pieghe, manetta di acciaio con un pezzo di catena arrugginita e un corto moncone arrotondato dietro. Mai un braccio che continua, una manica o un corpo. Con un attrezzo in uso si vede solo l'attrezzo.
+
+### Tre colori con un significato
+| Colore | Vuol dire | Dove si usa |
+|---|---|---|
+| Arancio carcere | la pena | macchinette, cavigliera |
+| Nero | il venditore | solo lui |
+| Strisce rosse e crema | Konver | mongolfiera, stoffe, resti del circo |
+
+### Riferimento
+Drink the Ocean (Fizzbox): camera, attrezzo in primo piano, forme e inquadratura pulita. Le sue immagini non si mandano al generatore: si descrive a parole.
+
+## Blocco di prompt fisso
+Testo incollato identico in ogni richiesta.
+
+```
+Art style: colorful first-person cartoon game world rendered like a high-end animated feature film. Shapes: handcrafted stop-motion puppet volumes, chunky and slightly oversized, sculpted creases and faint tool marks, big readable silhouettes, softly beveled edges, long thin spines. Match the style, materials, colors and light of the reference image, not its composition. Light and materials are physically accurate: waxy cactus skin with subsurface scattering, translucent spines that catch the light, real sand grain, scratched metal, dusty worn paint. Lighting: one hard desert sun as key, warm bounce light from the sand, cool sky fill, crisp contact shadows, soft ambient occlusion, light dust haze and aerial perspective in the distance. Sky: saturated deep blue with huge sculpted puffy clouds. Camera: wide first-person game camera, eye level, clean uncluttered composition with open space, natural exposure, filmic tone mapping. Palette: warm orange sand, teal-green cactus, deep blue sky, prison orange for man-made objects. No black outlines, no cel shading, no flat two-tone shadows, no plastic toy surfaces, no HDR look. No text, no labels, no user interface, no watermark.
+```
+
+## Immagini canoniche
+File in `_bibbia/`. Si aggiunge solo dopo approvazione esplicita.
+
+| File | Cosa fissa | Approvata il |
+|---|---|---|
+| `chiave_miniatura_it01.png` | stile generale, palette, luce, mano, primo cactus, macchinetta | 2026-12-22 |
+
+Le otto immagini del giro 2 sono approvate come concept dei loro asset e restano nelle loro cartelle. Nella bibbia resta solo la scena chiave, perché ogni immagine messa qui viene allegata a tutte le richieste.
+
+## Modello e impostazioni
+- Modello: Nano Banana Pro (`gemini-3-pro-image`), da `_tools/concept.py`
+- Risoluzione: 2K
+- Formato: 16:9; 3:4 per la macchinetta
