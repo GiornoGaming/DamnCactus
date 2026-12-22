@@ -4,6 +4,8 @@ Una riga per decisione, la più recente in alto. Una decisione superata non si c
 
 | Data | Decisione | Motivo | Stato |
 |---|---|---|---|
+| 2026-12-22 | Il disegno del finale resta visibile nel repository e sul sito | Scelta dell'utente | Attiva |
+| 2026-12-22 | Repository pubblico | Scelta dell'utente | Attiva |
 | 2026-12-22 | Togliere una spina: tieni premuto il sinistro, un cerchio si riempie, rilasci al momento giusto; dipende dalla grandezza della spina; ogni attrezzo ha una variante | Idea dell'utente; la difficoltà sta nel gesto, come nei giochi di pesca | Attiva, da provare nel prototipo |
 | 2026-12-22 | Si seleziona il cactus e la camera va da sola in una sua zona; a mani nude solo i rami piccoli | Idea dell'utente | Attiva, da provare nel prototipo |
 | 2026-12-22 | Il venditore ha scarpe da clown sotto gli stracci | Scelta dell'utente; non si spiega mai | Attiva |
