@@ -66,9 +66,9 @@ Sei condannato a togliere un milione di spine nel deserto, una alla volta, a man
 ### Zone
 | Zona | Cactus | Attrezzi per spinare | Per tagliare | Acqua |
 |---|---|---|---|---|
-| 1 | Tondi e bassi | Mani nude, pinzette | Coltellino | 1 sorso a rametto |
-| 2 | Fichi d'India | Pettine di metallo, nastro adesivo | Forbici | 3 a pala |
-| 3 | Cholla, che ti si attaccano addosso | Pinza da barbecue, epilatore | Cesoie | 5 a braccio |
+| 1 | Tondi e bassi | Mani nude, pinzette | Sega | 1 sorso a rametto |
+| 2 | Fichi d'India | Pettine di metallo, nastro adesivo | Sega | 3 a pala |
+| 3 | Cholla, che ti si attaccano addosso | Pinza da barbecue, epilatore | Sega | 5 a braccio |
 | 4 | A botte | Rullo con la colla, aspiraspine a zaino | Sega | 12 a fusto |
 | 5 | Saguari, poi il Grande Saguaro | Rasoio lungo come una tavola da surf, phon a reazione | Motosega | 30 a fusto |
 
@@ -76,7 +76,7 @@ Sei condannato a togliere un milione di spine nel deserto, una alla volta, a man
 Tre famiglie; il prossimo passo di ognuna è sempre in vendita.
 - **Tu:** sacca, forza dello strappo, calli, cannuccia (carta, pieghevole, tubo da giardino, pompa), borraccia.
 - **Attrezzi:** i dieci della tabella. Ognuno rende circa il doppio del precedente.
-- **Aiutanti:** picchio (becca le spine), armadillo (le raccoglie), pecari (mangia le pale), scimmia ed elefante scappati dal circo. Ogni specie raddoppia a 10 e a 25.
+- **Aiutanti:** picchio (becca le spine), armadillo (le raccoglie), cinghiale (mangia le pale). Ogni specie raddoppia a 10 e a 25.
 
 Curva: da una spina ogni 2-3 secondi a circa 370 al secondo. Gli attrezzi fanno ×512, aiutanti e bonus il resto.
 
@@ -86,8 +86,6 @@ Curva: da una spina ogni 2-3 secondi a circa 370 al secondo. Gli attrezzi fanno 
 | Serpente | Sete doppia finché non bevi o usi il siero |
 | Scorpione | Mano bloccata per 20 secondi |
 | Formiche | Rubano spine dalla sacca lasciata a terra |
-| Vespe nel cactus | Vista mossa |
-| Avvoltoio | Nessun danno: ti gira sopra quando stai per svenire |
 
 ### Macchinette
 Una all'inizio, poi una per zona. Pagamento in spine. Sei posti: 3 fissi (prossimo passo di Tu, Attrezzi, Aiutanti) e 3 che cambiano ogni giorno di gioco, circa 10 minuti. Probabilità dei posti che cambiano, in percentuale:

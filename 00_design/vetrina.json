@@ -1,6 +1,6 @@
 {
   "nome": "Damn Cactus",
-  "tag": "/concept",
+  "tag": "/prototipo",
   "frase": "Un milione di spine tra te e la libertà.",
   "racconto": "Sei nel deserto a scontare una pena assurda: togliere le spine ai cactus, una alla volta, a mani nude. Con le spine compri attrezzi sempre più esagerati, con l'acqua dei cactus resti in vita. In giro ci sono foglietti, giornali e registrazioni che raccontano cosa è successo a un clown di nome Konver.",
   "repository": "https://github.com/GiornoGaming/DamnCactus",
@@ -9,8 +9,21 @@
   },
   "disegno": "",
   "in_gioco": "",
-  "fatto": [],
+  "fatto": [
+    {
+      "nome": "Togliere una spina",
+      "testo": "La prima prova giocabile, a forme semplici: tieni premuto, rilasci al momento giusto e il milione comincia a scendere.",
+      "asset": "",
+      "immagine": "08_test/screenshot/prototipo_spina/03_tieni_premuto.png"
+    }
+  ],
   "in_corso": [
+    {
+      "nome": "La mano",
+      "testo": "Modellata in diretta con i vostri consigli: manetta, catena spezzata e dita che possono cambiare presa.",
+      "asset": "SM_Mano",
+      "immagine": "07_progetti/blender/mano/render/b9_pinza_v_concept.png"
+    },
     {
       "nome": "Il deserto",
       "testo": "L'immagine che decide lo stile di tutto il gioco, scelta insieme alla chat.",

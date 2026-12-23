@@ -1,0 +1,67 @@
+// Tutti i numeri del gesto della spina, in un posto solo.
+// Si cambiano mentre si gioca (pannello, tasto Tab), in Project Settings > Game, o in Config/DefaultGame.ini.
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Engine/DeveloperSettings.h"
+#include "ParametriSpina.generated.h"
+
+UCLASS(config=Game, defaultconfig, meta=(DisplayName="Damn Cactus: gesto della spina"))
+class UParametriSpina : public UDeveloperSettings
+{
+	GENERATED_BODY()
+
+public:
+	virtual FName GetCategoryName() const override { return TEXT("Game"); }
+
+	/** Secondi per riempire il cerchio intero */
+	UPROPERTY(config, EditAnywhere, Category="Tempo") float TempoPiccola = 0.75f;
+	UPROPERTY(config, EditAnywhere, Category="Tempo") float TempoMedia = 1.1f;
+	UPROPERTY(config, EditAnywhere, Category="Tempo") float TempoGrande = 1.7f;
+
+	/** Larghezza della zona buona, come parte del cerchio (0.2 = un quinto) */
+	UPROPERTY(config, EditAnywhere, Category="Zona buona") float ZonaPiccola = 0.22f;
+	UPROPERTY(config, EditAnywhere, Category="Zona buona") float ZonaMedia = 0.13f;
+	UPROPERTY(config, EditAnywhere, Category="Zona buona") float ZonaGrande = 0.08f;
+	/** Quanta parte della zona buona, al centro, vale "perfetto" */
+	UPROPERTY(config, EditAnywhere, Category="Zona buona") float PartePerfetta = 0.4f;
+	/** La zona buona cade in un punto a caso fra questi due */
+	UPROPERTY(config, EditAnywhere, Category="Zona buona") float CentroMinimo = 0.62f;
+	UPROPERTY(config, EditAnywhere, Category="Zona buona") float CentroMassimo = 0.86f;
+
+	/** Ogni perfetto di fila accelera di tanto, fino al massimo */
+	UPROPERTY(config, EditAnywhere, Category="Ritmo") float RitmoPerPerfetto = 0.08f;
+	UPROPERTY(config, EditAnywhere, Category="Ritmo") float RitmoMassimo = 1.8f;
+
+	/** Bonus: ogni tante perfette il premio sale di uno (x2, x3...), fino al massimo */
+	UPROPERTY(config, EditAnywhere, Category="Bonus e malus") float PerfettePerPremio = 3.f;
+	UPROPERTY(config, EditAnywhere, Category="Bonus e malus") float PremioMassimo = 5.f;
+	/** Malus: spine perse a ogni puntura */
+	UPROPERTY(config, EditAnywhere, Category="Bonus e malus") float PersePerPuntura = 10.f;
+	/** Malus: ogni spina nella mano stringe la zona buona di tanto (0.12 = 12%) */
+	UPROPERTY(config, EditAnywhere, Category="Bonus e malus") float StringePerPuntura = 0.12f;
+
+	/** Quanto vale una spina, per grandezza */
+	UPROPERTY(config, EditAnywhere, Category="Valore") float ValorePiccola = 1.f;
+	UPROPERTY(config, EditAnywhere, Category="Valore") float ValoreMedia = 2.f;
+	UPROPERTY(config, EditAnywhere, Category="Valore") float ValoreGrande = 5.f;
+
+	/** Lunghezza delle spine in centimetri */
+	UPROPERTY(config, EditAnywhere, Category="Aspetto") float LunghezzaPiccola = 5.f;
+	UPROPERTY(config, EditAnywhere, Category="Aspetto") float LunghezzaMedia = 8.f;
+	UPROPERTY(config, EditAnywhere, Category="Aspetto") float LunghezzaGrande = 13.f;
+	UPROPERTY(config, EditAnywhere, Category="Aspetto") float RaggioCerchio = 60.f;
+	UPROPERTY(config, EditAnywhere, Category="Aspetto") float DistanzaCamera = 78.f;
+
+	float Tempo(int32 T) const { return FMath::Max(0.1f, T == 0 ? TempoPiccola : T == 1 ? TempoMedia : TempoGrande); }
+	float Zona(int32 T) const { return FMath::Clamp(T == 0 ? ZonaPiccola : T == 1 ? ZonaMedia : ZonaGrande, 0.02f, 0.6f); }
+	int32 Valore(int32 T) const { return FMath::RoundToInt(T == 0 ? ValorePiccola : T == 1 ? ValoreMedia : ValoreGrande); }
+	float Lunghezza(int32 T) const { return T == 0 ? LunghezzaPiccola : T == 1 ? LunghezzaMedia : LunghezzaGrande; }
+
+	int32 Salto() const { return FMath::Max(1, FMath::RoundToInt(PerfettePerPremio)); }
+	int32 Tetto() const { return FMath::Max(1, FMath::RoundToInt(PremioMassimo)); }
+
+	/** Voci del pannello in gioco */
+	struct FVoce { const TCHAR* Nome; float UParametriSpina::* Campo; float Passo, Min, Max; };
+	static const TArray<FVoce>& Voci();
+};

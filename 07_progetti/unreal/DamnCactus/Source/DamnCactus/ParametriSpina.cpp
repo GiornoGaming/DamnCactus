@@ -1,0 +1,24 @@
+#include "ParametriSpina.h"
+
+const TArray<UParametriSpina::FVoce>& UParametriSpina::Voci()
+{
+	using P = UParametriSpina;
+	static const TArray<FVoce> V = {
+		{ TEXT("Tempo, spina piccola (s)"), &P::TempoPiccola, 0.05f, 0.2f, 5.f },
+		{ TEXT("Tempo, spina media (s)"),   &P::TempoMedia,   0.05f, 0.2f, 5.f },
+		{ TEXT("Tempo, spina grande (s)"),  &P::TempoGrande,  0.05f, 0.2f, 5.f },
+		{ TEXT("Zona buona, piccola"),      &P::ZonaPiccola,  0.01f, 0.02f, 0.6f },
+		{ TEXT("Zona buona, media"),        &P::ZonaMedia,    0.01f, 0.02f, 0.6f },
+		{ TEXT("Zona buona, grande"),       &P::ZonaGrande,   0.01f, 0.02f, 0.6f },
+		{ TEXT("Parte perfetta"),           &P::PartePerfetta, 0.05f, 0.05f, 1.f },
+		{ TEXT("Accelera a ogni perfetto"), &P::RitmoPerPerfetto, 0.01f, 0.f, 0.5f },
+		{ TEXT("Velocità massima"),        &P::RitmoMassimo, 0.1f, 1.f, 4.f },
+		{ TEXT("Perfette per alzare il premio"), &P::PerfettePerPremio, 1.f, 1.f, 20.f },
+		{ TEXT("Premio massimo (x)"),       &P::PremioMassimo, 1.f, 1.f, 20.f },
+		{ TEXT("Spine perse se ti pungi"),  &P::PersePerPuntura, 5.f, 0.f, 200.f },
+		{ TEXT("Zona più stretta per puntura"), &P::StringePerPuntura, 0.02f, 0.f, 0.3f },
+		{ TEXT("Grandezza del cerchio"),    &P::RaggioCerchio, 2.f, 16.f, 160.f },
+		{ TEXT("Distanza della camera (cm)"), &P::DistanzaCamera, 2.f, 45.f, 160.f },
+	};
+	return V;
+}

@@ -1,0 +1,148 @@
+{
+ "versione": 1,
+ "pezzo": "Mano",
+ "contesto": [
+  "Manetta"
+ ],
+ "esito": "verde",
+ "rosso": [],
+ "avvisi": [
+  "facce_stirate"
+ ],
+ "misure": {
+  "pezzo": "Mano",
+  "facce": 513737,
+  "triangoli": 1027462,
+  "quota_quad": 1.0,
+  "facce_oltre_quattro_lati": 0,
+  "spigoli_oltre_due_facce": 0,
+  "spigoli_sciolti": 0,
+  "vertici_sciolti": 0,
+  "facce_doppie": 0,
+  "facce_area_zero": 0,
+  "normali_incoerenti": 0,
+  "pezzi_staccati": 0,
+  "ventagli": 0,
+  "facce_stirate": 72,
+  "spigoli_lunghi": 0,
+  "bocche_aperte": 0,
+  "compenetrazioni_proprie": 0,
+  "compenetrazioni_contesto": 0,
+  "infilati": 0,
+  "compenetrazioni_per_pezzo": {
+   "Manetta": 0
+  },
+  "ingombro_min_m": [
+   -0.1435,
+   -0.0818,
+   -0.1129
+  ],
+  "ingombro_max_m": [
+   0.1469,
+   0.1022,
+   0.1804
+  ]
+ },
+ "controlli": [
+  {
+   "nome": "facce_oltre_quattro_lati",
+   "valore": 0,
+   "livello": "blocco",
+   "passa": true
+  },
+  {
+   "nome": "spigoli_oltre_due_facce",
+   "valore": 0,
+   "livello": "blocco",
+   "passa": true
+  },
+  {
+   "nome": "vertici_sciolti",
+   "valore": 0,
+   "livello": "blocco",
+   "passa": true
+  },
+  {
+   "nome": "spigoli_sciolti",
+   "valore": 0,
+   "livello": "blocco",
+   "passa": true
+  },
+  {
+   "nome": "facce_doppie",
+   "valore": 0,
+   "livello": "blocco",
+   "passa": true
+  },
+  {
+   "nome": "facce_area_zero",
+   "valore": 0,
+   "livello": "blocco",
+   "passa": true
+  },
+  {
+   "nome": "compenetrazioni_contesto",
+   "valore": 0,
+   "livello": "blocco",
+   "passa": true
+  },
+  {
+   "nome": "compenetrazioni_proprie",
+   "valore": 0,
+   "livello": "avviso",
+   "passa": true
+  },
+  {
+   "nome": "infilati",
+   "valore": 0,
+   "livello": "avviso",
+   "passa": true
+  },
+  {
+   "nome": "pezzi_staccati",
+   "valore": 0,
+   "livello": "avviso",
+   "passa": true
+  },
+  {
+   "nome": "quota_quad",
+   "valore": 1.0,
+   "livello": "avviso",
+   "passa": true
+  },
+  {
+   "nome": "ventagli",
+   "valore": 0,
+   "livello": "avviso",
+   "passa": true
+  },
+  {
+   "nome": "facce_stirate",
+   "valore": 72,
+   "livello": "avviso",
+   "passa": false
+  },
+  {
+   "nome": "spigoli_lunghi",
+   "valore": 0,
+   "livello": "avviso",
+   "passa": true
+  },
+  {
+   "nome": "bocche_aperte",
+   "valore": 0,
+   "livello": "avviso",
+   "passa": true
+  },
+  {
+   "nome": "normali_incoerenti",
+   "valore": 0,
+   "livello": "avviso",
+   "passa": true
+  }
+ ],
+ "da_guardare": [],
+ "fogli": {
+  "8x3": "08_test/cancelli/SM_Mano/controllo_pezzo/Mano_8x3.png"
+ }
+}
