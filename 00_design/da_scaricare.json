@@ -2,7 +2,7 @@
  "gioco": "DamnCactus",
  "unreal": "5.9",
  "progetto": "07_progetti/unreal/DamnCactus/DamnCactus.uproject",
- "mappa": "",
+ "mappa": "/Game/DamnCactus/Maps/L_ProvaSpina",
  "dal_motore": [],
  "pacchetti": [],
  "ricette": []

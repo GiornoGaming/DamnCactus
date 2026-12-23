@@ -4,6 +4,16 @@ Una riga per decisione, la più recente in alto. Una decisione superata non si c
 
 | Data | Decisione | Motivo | Stato |
 |---|---|---|---|
+| 2026-12-23 | Il clic risponde sempre: tolte le pause dopo ogni spina e dopo la puntura; le scritte sono solo un effetto | Prova dell'utente: sembrava un comando che non risponde. Restano gli altri malus (10 spine perse, serie azzerata, zona più stretta) | Attiva |
+| 2026-12-23 | Mano, manetta e catena modellate da noi sul concept, senza base di partenza | Scelta dell'utente: è l'unico modo per averla uguale al disegno | Attiva |
+| 2026-12-23 | La mano nasce aperta, con le dita staccate fino al palmo; ogni presa si fa con le ossa. Dita e pollice più magri del concept, unghie precise | Scelta dell'utente e della community: la mano cambia presa a ogni oggetto | Attiva |
+| 2026-12-23 | Animali definitivi. Aiutanti: picchio, armadillo, cinghiale. Pericoli: serpente, scorpione, formiche. Fuori scimmia, elefante, vespe, avvoltoio; il cinghiale prende il posto del pecari | Scelta dell'utente; su Fab niente lo soddisfa, quindi Tripo, dopo aver guardato la sua libreria | Attiva |
+| 2026-12-23 | Venditore: una prova con Tripo | Scelta dell'utente | Attiva |
+| 2026-12-23 | Sega e motosega anche come attrezzi di gioco, al posto di quelli che non si trovano gratis (coltellino, forbici, cesoie) | Scelta dell'utente | Attiva |
+| 2026-12-23 | Dune scolpite in Unreal; Stylized Desert Oasis (Fab, a pagamento) come riferimento, da cui prendere solo fili d'erba, pietre e rocce | Scelta dell'utente; acquisto da confermare | Attiva |
+| 2026-12-23 | Bonus e malus del gesto più forti: premio fino a x5 con le perfette, ogni puntura toglie 10 spine e restringe la zona buona | Prova dell'utente: si sentivano poco. I numeri sono una proposta di Claude | Da provare |
+| 2026-12-23 | Prototipo in C++, con i numeri del gesto in `Config/DefaultGame.ini` e modificabili in gioco con Tab | È testo: si legge e si corregge da chiunque, e il repository pubblico non contiene file di Epic | Attiva |
+| 2026-12-23 | Base del prototipo: struttura del template in prima persona di Unreal, gesto scritto da noi. Scartati su Fab Radial Skill Check, Gentry Timing Skill Check, EasyFishing | Sono tutti "premi al momento giusto", nessuno "tieni e rilascia"; e non si possono ridistribuire | Attiva |
 | 2026-12-22 | Il disegno del finale resta visibile nel repository e sul sito | Scelta dell'utente | Attiva |
 | 2026-12-22 | Repository pubblico | Scelta dell'utente | Attiva |
 | 2026-12-22 | Togliere una spina: tieni premuto il sinistro, un cerchio si riempie, rilasci al momento giusto; dipende dalla grandezza della spina; ogni attrezzo ha una variante | Idea dell'utente; la difficoltà sta nel gesto, come nei giochi di pesca | Attiva, da provare nel prototipo |
