@@ -22,10 +22,11 @@ Sei condannato a togliere un milione di spine nel deserto, una alla volta, a man
 ## Regole e sistemi
 - **Spine = moneta e pena.** Ogni spina depositata scala la condanna, anche se poi la spendi.
 - **Acqua = vita e baratto.** Il venditore vuole acqua: bere o comprare è una scelta.
-- **Taglio.** Si tagliano solo le parti già spinate. Più grande è il pezzo, più acqua dà.
+- **Cannuccia.** È il primo oggetto che serve per sopravvivere: senza, l'acqua dei cactus non si beve.
+- **Taglio.** Si tagliano solo le parti già spinate, e i rami tagliati compaiono solo con un attrezzo da taglio. Più grande è il pezzo, più acqua dà.
 - **Ombra.** Un cactus intero ripara dal sole. Tagliare il fusto toglie l'ombra per sempre.
 - **Togliere una spina.** Tieni premuto e rilascia al momento giusto: vedi sotto.
-- **Pungersi.** Se strappi, le spine restano nella mano e rallentano. Si tolgono con lo stesso gesto.
+- **Pungersi.** Se strappi, le spine restano nella mano e rallentano. Si tolgono con lo stesso gesto, in qualsiasi momento, anche esplorando. Ogni puntura lascia un graffio.
 - **Svenire.** Si perdono le spine non depositate e ci si risveglia all'ultima macchinetta.
 
 ### Togliere una spina
@@ -33,7 +34,7 @@ Sei condannato a togliere un milione di spine nel deserto, una alla volta, a man
 
 **Deciso dall'utente (2026-12-22)**
 1. Si seleziona il cactus e la camera va da sola in una sua zona. Quante e quali zone dipende dalla grandezza del cactus.
-2. A mani nude si lavora solo sui rami piccoli.
+2. A mani nude si lavora solo sui rami piccoli: il tronco ha spine troppo grosse. Le spine chiare si prendono, quelle scure no: sono scure quelle del tronco e quelle basse, finte, piccole e sottili.
 3. Si tiene premuto il tasto sinistro del mouse: a schermo un cerchio si riempie. Va rilasciato al momento giusto.
 4. Velocità di riempimento o grandezza del cerchio cambiano con la grandezza della spina.
 5. Ogni attrezzo avrà un gesto suo, simile a questo.

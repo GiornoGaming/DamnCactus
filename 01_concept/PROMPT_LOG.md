@@ -11,6 +11,42 @@ Una voce per generazione tenuta, la più recente in alto. Serve a rifare o varia
 - Esito: approvato / scartato / da rifare — nota
 ```
 
+### 2026-12-24 — personaggi/venditore_tavola_destra_it02.png e venditore_tavola_sinistra_it03.png
+- Modello: nessuno, ritocco locale (`_sandbox/AssetFurnaceProva/ritocca_lato.py`, `prepara_viste.py`)
+- Riferimenti inviati: nessuno
+- Prompt: nessuno. Da destra_it01 tolti i fantasmi; sinistra_it03 e' il lato destro specchiato con la fascia della cintura di sinistra_it02; stessa altezza del fronte
+- Esito: in prova
+
+### 2026-12-24 — personaggi/venditore_tavola_sinistra_it02.png
+- Modello: gemini-3-pro-image
+- Riferimenti inviati: ../../_sandbox/AssetFurnaceProva/ingresso/v_specchio.png
+- Prompt: Small local edit of this exact image, a strict side profile. Change only the objects on the belt: replace the golden tweezers at the front of the waist with a thin bent silver drinking straw seen from the side, and add a second identical corked glass jar right behind the first one, partly behind the thumb, with a small matte red ball touching it. Everything else stays pixel-identical: the camera stays exactly at 90 degrees, the hood opening points to the left edge and its inside stays hidden, only one arm is visible, same silhouette, same feet, same size, same position, same light, same flat grey background.
+- Esito: superato da it03. Profilo giusto; cannuccia troppo alta e pallina troppo grande
+
+### 2026-12-24 — personaggi/venditore_tavola_sinistra_it01.png
+- Modello: gemini-3-pro-image
+- Riferimenti inviati: ../../_sandbox/AssetFurnaceProva/ingresso/v_specchio.png, personaggi/venditore_tavola_fronte_it01.png
+- Prompt: Edit the first reference image. It is the left side profile of a character, facing the left edge of the picture. Keep the figure, silhouette, pose, hood, cloak, hand, feet, size, position, light and flat grey background exactly as they are. Change only the goods hanging from the belt on this hip: instead of one jar and the golden tweezers, there are two corked glass jars side by side with a small red ball touching the rear jar, and at the very front of the belt the bent silver straw. The second reference image shows the front of the same character and how these goods look.
+- Esito: scartato. E' un tre quarti, non un profilo: due riferimenti insieme fanno girare la figura
+
+### 2026-12-24 — personaggi/venditore_tavola_retro_it01.png
+- Modello: gemini-3-pro-image
+- Riferimenti inviati: personaggi/venditore_tavola_fronte_it01.png
+- Prompt: The same subject as in the reference image, seen from directly behind: the camera has moved 180 degrees around it. Same A-pose, same proportions, same size and same position in the frame. The outline matches the reference mirrored: the same width at every height, both arms at the same angle with the hands at the same height. The torn cloak hangs straight down and covers the back, the back of the hood is one closed rounded cloth. Keep the colours, materials and design consistent with the reference. Soft flat even lighting, plain light grey background.
+- Esito: in prova. Combacia con il fronte (scarto di scala 1%)
+
+### 2026-12-24 — personaggi/venditore_tavola_destra_it01.png
+- Modello: gemini-3-pro-image
+- Riferimenti inviati: personaggi/venditore_tavola_fronte_it01.png
+- Prompt: The side view from a turnaround sheet of the same subject as in the reference image: seen exactly from its right side, in strict orthographic profile, its front pointing to the right edge of the picture and its back to the left edge, nothing of its front turned to the camera. Same A-pose: the near arm hangs in the plane of the body, seen from the side, the hand at the same height as in the reference. Same proportions, same size, hood top and feet at the same heights in the frame. The hood opening faces right, the cloak hangs straight down behind the back on the left. On the near hip hangs one corked glass jar, with the golden tweezers just in front of it. Keep the colours, materials and design consistent with the reference. Soft flat even lighting, plain light grey background.
+- Esito: superato da it02. Profilo giusto, ma restano i fantasmi delle braccia frontali
+
+### 2026-12-24 — personaggi/venditore_tavola_fronte_it01.png
+- Modello: gemini-3-pro-image
+- Riferimenti inviati: personaggi/venditore_it01.png
+- Prompt: Edit the reference character into a model sheet front view for 3D modelling. Keep the same character: same chunky stylised proportions, same deep hood with an empty dark hollow and no face, same layered torn cloth on the shoulders, same wrapped torso, torn skirt, bandaged arms, legs and feet, same goods hanging from the belt (three corked glass jars, golden tweezers, bent silver straw, small red ball). Change only this: strict orthographic front view at chest height, perfectly symmetrical relaxed A-pose, both arms straight and angled down about 45 degrees, clearly separated from the body and from the cloak, both hands empty and open with fingers slightly spread, feet at shoulder width and pointing at the camera. The cloak hangs straight down behind the back, still, narrow enough that the arms and hands are fully visible against the background. The cloth is charcoal grey-black, light enough that every fold and bandage is readable. Soft even studio lighting without coloured light, no rim light, no cast shadow, no glow. Plain flat light grey background, whole figure from hood to feet inside the frame, filling 85 percent of the height. No lantern, no text.
+- Esito: in prova. Posa ad A, luce piatta, identita' tenuta; palmi verso il corpo, non in basso
+
 ### 2026-12-22 — props/cactus_famiglia_it03.png
 - Modello: gemini-3-pro-image
 - Riferimenti inviati: _bibbia/chiave_miniatura_it01.png, props/cactus_famiglia_it02.png

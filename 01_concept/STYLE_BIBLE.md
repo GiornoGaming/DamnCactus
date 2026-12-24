@@ -9,11 +9,12 @@ Stato: fissato dall'utente il 2026-12-22 con la scena chiave C, approvata così 
 - Forme: da pupazzo in stop-motion fatto a mano, volumi pieni e un po' fuori scala, pieghe scolpite, leggeri segni di attrezzo, spine lunghe e sottili.
 - Palette: sabbia arancio, cactus verde petrolio, cielo blu pieno con nuvole enormi.
 - Luce: un solo sole duro, rimbalzo caldo dalla sabbia, riempimento freddo dal cielo, contact shadows nette, foschia leggera.
+- Spine: chiare e sottili quelle che si possono prendere, scure e grosse quelle che no. Il colore dice sempre la verità, su ogni cactus.
 - Materiali: PBR. Buccia cerosa con subsurface scattering, spine traslucide, metallo graffiato, vernice impolverata.
 - Cosa evitare: contorni neri, ombre piatte a due toni, superfici di plastica, scritte nelle immagini.
 
 ### La mano
-Vale la mano della scena chiave: una sola mano che entra da destra, pelle arancio-bruna con graffi e pieghe, manetta di acciaio con un pezzo di catena arrugginita e un corto moncone arrotondato dietro. Mai un braccio che continua, una manica o un corpo. Con un attrezzo in uso si vede solo l'attrezzo.
+Vale la mano della scena chiave: una sola mano che entra da destra, pelle bruna, meno arancione del disegno (scelta dell'utente del 2026-12-24), con grana leggera, graffi e pieghe, manetta di acciaio con un pezzo di catena arrugginita e un corto moncone arrotondato dietro. Mai un braccio che continua, una manica o un corpo. Con un attrezzo in uso si vede solo l'attrezzo.
 
 ### Tre colori con un significato
 | Colore | Vuol dire | Dove si usa |

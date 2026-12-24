@@ -118,7 +118,7 @@ def mappa(m):
     forma("Cube", "Scatola_vetro", (1112, -636, 115), (0.06, 0.7, 1.1), grigio, (0, 0, 24))
 
     cactus = unreal.load_class(None, "/Script/DamnCactus.CactusProva")
-    for i, (x, y, rami, gr, giro) in enumerate(((260, 0, 2, 0.8, 150), (620, 330, 3, 1.0, 200), (900, -160, 4, 1.35, 170))):
+    for i, (x, y, rami, gr, giro) in enumerate(((340, 0, 3, 1.25, 180), (800, 400, 3, 1.5, 200), (1130, -210, 4, 1.75, 170))):
         c = metti(cactus, f"Cactus_{i + 1}", (x, y, 0), (0, 0, giro))
         c.set_editor_property("rami", rami)
         c.set_editor_property("grandezza", gr)

@@ -77,6 +77,7 @@ DerivedDataCache/
 08_test/ripristino/
 08_test/**/*.mp4
 08_test/**/*.mov
+09_delivery/trailer/*.mp4
 # log delle prove: pesanti e pieni di percorsi della macchina; l'esito .json/.md basta
 *.log
 06_audio/_scaricati/

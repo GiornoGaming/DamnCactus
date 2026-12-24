@@ -1,0 +1,331 @@
+{
+ "versione": 1,
+ "pezzo": "SM_Rametto_A",
+ "contesto": [],
+ "esito": "verde",
+ "rosso": [],
+ "avvisi": [
+  "compenetrazioni_proprie",
+  "pezzi_staccati",
+  "quota_quad",
+  "ventagli",
+  "facce_stirate",
+  "bocche_aperte"
+ ],
+ "misure": {
+  "pezzo": "SM_Rametto_A",
+  "facce": 5544,
+  "triangoli": 10248,
+  "quota_quad": 0.8485,
+  "facce_oltre_quattro_lati": 0,
+  "spigoli_oltre_due_facce": 0,
+  "spigoli_sciolti": 0,
+  "vertici_sciolti": 0,
+  "facce_doppie": 0,
+  "facce_area_zero": 0,
+  "normali_incoerenti": 0,
+  "pezzi_staccati": 58,
+  "ventagli": 60,
+  "facce_stirate": 288,
+  "spigoli_lunghi": 0,
+  "bocche_aperte": 58,
+  "compenetrazioni_proprie": 825,
+  "compenetrazioni_contesto": 0,
+  "infilati": 0,
+  "compenetrazioni_per_pezzo": {},
+  "ingombro_min_m": [
+   0.0558,
+   -0.6319,
+   0.3392
+  ],
+  "ingombro_max_m": [
+   0.3977,
+   -0.1914,
+   0.8591
+  ]
+ },
+ "controlli": [
+  {
+   "nome": "facce_oltre_quattro_lati",
+   "valore": 0,
+   "livello": "blocco",
+   "passa": true
+  },
+  {
+   "nome": "spigoli_oltre_due_facce",
+   "valore": 0,
+   "livello": "blocco",
+   "passa": true
+  },
+  {
+   "nome": "vertici_sciolti",
+   "valore": 0,
+   "livello": "blocco",
+   "passa": true
+  },
+  {
+   "nome": "spigoli_sciolti",
+   "valore": 0,
+   "livello": "blocco",
+   "passa": true
+  },
+  {
+   "nome": "facce_doppie",
+   "valore": 0,
+   "livello": "blocco",
+   "passa": true
+  },
+  {
+   "nome": "facce_area_zero",
+   "valore": 0,
+   "livello": "blocco",
+   "passa": true
+  },
+  {
+   "nome": "compenetrazioni_contesto",
+   "valore": 0,
+   "livello": "blocco",
+   "passa": true
+  },
+  {
+   "nome": "compenetrazioni_proprie",
+   "valore": 825,
+   "livello": "avviso",
+   "passa": false
+  },
+  {
+   "nome": "infilati",
+   "valore": 0,
+   "livello": "avviso",
+   "passa": true
+  },
+  {
+   "nome": "pezzi_staccati",
+   "valore": 58,
+   "livello": "avviso",
+   "passa": false
+  },
+  {
+   "nome": "quota_quad",
+   "valore": 0.8485,
+   "livello": "avviso",
+   "passa": false
+  },
+  {
+   "nome": "ventagli",
+   "valore": 60,
+   "livello": "avviso",
+   "passa": false
+  },
+  {
+   "nome": "facce_stirate",
+   "valore": 288,
+   "livello": "avviso",
+   "passa": false
+  },
+  {
+   "nome": "spigoli_lunghi",
+   "valore": 0,
+   "livello": "avviso",
+   "passa": true
+  },
+  {
+   "nome": "bocche_aperte",
+   "valore": 58,
+   "livello": "avviso",
+   "passa": false
+  },
+  {
+   "nome": "normali_incoerenti",
+   "valore": 0,
+   "livello": "avviso",
+   "passa": true
+  }
+ ],
+ "da_guardare": [
+  {
+   "cosa": "si attraversa",
+   "dove_m": [
+    0.222,
+    -0.577,
+    0.8
+   ],
+   "quanti": 17
+  },
+  {
+   "cosa": "si attraversa",
+   "dove_m": [
+    0.201,
+    -0.497,
+    0.385
+   ],
+   "quanti": 16
+  },
+  {
+   "cosa": "si attraversa",
+   "dove_m": [
+    0.319,
+    -0.595,
+    0.505
+   ],
+   "quanti": 16
+  },
+  {
+   "cosa": "si attraversa",
+   "dove_m": [
+    0.254,
+    -0.607,
+    0.512
+   ],
+   "quanti": 16
+  },
+  {
+   "cosa": "si attraversa",
+   "dove_m": [
+    0.34,
+    -0.619,
+    0.655
+   ],
+   "quanti": 16
+  },
+  {
+   "cosa": "si attraversa",
+   "dove_m": [
+    0.21,
+    -0.59,
+    0.683
+   ],
+   "quanti": 16
+  },
+  {
+   "cosa": "si attraversa",
+   "dove_m": [
+    0.269,
+    -0.627,
+    0.661
+   ],
+   "quanti": 16
+  },
+  {
+   "cosa": "si attraversa",
+   "dove_m": [
+    0.384,
+    -0.493,
+    0.607
+   ],
+   "quanti": 16
+  },
+  {
+   "cosa": "si attraversa",
+   "dove_m": [
+    0.377,
+    -0.49,
+    0.563
+   ],
+   "quanti": 16
+  },
+  {
+   "cosa": "si attraversa",
+   "dove_m": [
+    0.368,
+    -0.483,
+    0.524
+   ],
+   "quanti": 16
+  },
+  {
+   "cosa": "si attraversa",
+   "dove_m": [
+    0.202,
+    -0.58,
+    0.55
+   ],
+   "quanti": 16
+  },
+  {
+   "cosa": "si attraversa",
+   "dove_m": [
+    0.276,
+    -0.616,
+    0.791
+   ],
+   "quanti": 16
+  },
+  {
+   "cosa": "si attraversa",
+   "dove_m": [
+    0.256,
+    -0.511,
+    0.85
+   ],
+   "quanti": 16
+  },
+  {
+   "cosa": "si attraversa",
+   "dove_m": [
+    0.356,
+    -0.535,
+    0.477
+   ],
+   "quanti": 15
+  },
+  {
+   "cosa": "si attraversa",
+   "dove_m": [
+    0.279,
+    -0.524,
+    0.398
+   ],
+   "quanti": 15
+  },
+  {
+   "cosa": "si attraversa",
+   "dove_m": [
+    0.196,
+    -0.568,
+    0.512
+   ],
+   "quanti": 15
+  },
+  {
+   "cosa": "si attraversa",
+   "dove_m": [
+    0.185,
+    -0.542,
+    0.471
+   ],
+   "quanti": 15
+  },
+  {
+   "cosa": "si attraversa",
+   "dove_m": [
+    0.393,
+    -0.492,
+    0.694
+   ],
+   "quanti": 15
+  },
+  {
+   "cosa": "si attraversa",
+   "dove_m": [
+    0.391,
+    -0.563,
+    0.715
+   ],
+   "quanti": 15
+  },
+  {
+   "cosa": "si attraversa",
+   "dove_m": [
+    0.211,
+    -0.587,
+    0.729
+   ],
+   "quanti": 15
+  }
+ ],
+ "fogli": {
+  "8x3": "08_test/cancelli/SM_Rametto_A/controllo_pezzo/SM_Rametto_A_8x3.png",
+  "primi_piani": "08_test/cancelli/SM_Rametto_A/controllo_pezzo/SM_Rametto_A_primi_piani.png"
+ }
+}
