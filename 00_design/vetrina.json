@@ -11,6 +11,18 @@
   "in_gioco": "",
   "fatto": [
     {
+      "nome": "Il primo cactus",
+      "testo": "Alto quasi due metri, con i rametti da spinare a mani nude. Le spine chiare si prendono, quelle scure no.",
+      "asset": "SM_Cactus",
+      "immagine": "08_test/screenshot/prototipo_spina/02_ramo.png"
+    },
+    {
+      "nome": "La mano",
+      "testo": "Modellata in diretta con i vostri consigli: pizzica, tira, strappa e getta la spina. Se sbagli ti pungi, e il graffio resta.",
+      "asset": "SM_Mano",
+      "immagine": "08_test/screenshot/prototipo_spina/09_spina_fra_le_dita.png"
+    },
+    {
       "nome": "Togliere una spina",
       "testo": "La prima prova giocabile, a forme semplici: tieni premuto, rilasci al momento giusto e il milione comincia a scendere.",
       "asset": "",
@@ -19,12 +31,6 @@
   ],
   "in_corso": [
     {
-      "nome": "La mano",
-      "testo": "Modellata in diretta con i vostri consigli: manetta, catena spezzata e dita che possono cambiare presa.",
-      "asset": "SM_Mano",
-      "immagine": "07_progetti/blender/mano/render/b9_pinza_v_concept.png"
-    },
-    {
       "nome": "Il deserto",
       "testo": "L'immagine che decide lo stile di tutto il gioco, scelta insieme alla chat.",
       "asset": "AMB_Deserto",
@@ -32,7 +38,7 @@
     },
     {
       "nome": "I cactus",
-      "testo": "Cinque famiglie, dal più piccolo al saguaro: ognuna ha le sue spine.",
+      "testo": "Cinque famiglie, dal più piccolo al saguaro. Il primo è nel gioco, quello a botte è pronto per i livelli più avanti.",
       "asset": "SM_Cactus",
       "immagine": "01_concept/props/cactus_famiglia_it03.png"
     },

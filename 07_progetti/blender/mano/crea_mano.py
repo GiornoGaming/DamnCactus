@@ -43,19 +43,24 @@ APERTURA = {"index": -15, "middle": -3, "ring": 9, "pinky": 22}      # gradi fra
 CURVA = {"index": (6, 12, 8), "middle": (8, 13, 8), "ring": (10, 14, 9), "pinky": (12, 14, 9)}
 
 
+# v010 (2026-12-24, l'utente: "alla base delle dita sembra che fuoriescano delle ossa", unghie, pollice)
+RADICE = {"index": .90, "middle": .88, "ring": .92, "pinky": .98, "thumb": 1.0}      # attaccatura del dito, piu' sottile: non sporge dal dorso
+TORSIONE = 42      # gradi: il pollice nasce gia' girato, polpastrello verso l'indice. Nessuna torsione della pelle nelle clip
+
+
 def riposo():
     """Le stesse lunghezze della pinza, ma dita distese: {dito: ([punti], [dorso di ogni falange])}"""
     fuori = {}
     for nome, p in PINZA.items():
         lun = [(_v(b) - _v(a)).length for a, b in zip(p, p[1:])]
         if nome == "thumb":
-            d = (AVANTI * 0.62 - LARGO * 0.62 - DORSO * 0.42).normalized(); su = (-LARGO * 0.62 + DORSO * 0.75 - AVANTI * 0.15); piega = (0, -8, 14)
+            d = (AVANTI * 0.62 - LARGO * 0.62 - DORSO * 0.42).normalized(); su = (-LARGO * 0.62 + DORSO * 0.75 - AVANTI * 0.15); piega = (0, -8, 14); su = (su - d.normalized() * su.dot(d)).normalized(); su = Matrix.Rotation(math.radians(TORSIONE), 3, d) @ su
         else:
             t = math.radians(APERTURA[nome]); d = AVANTI * math.cos(t) + LARGO * math.sin(t); su = DORSO; piega = CURVA[nome]
         su = (su - d * su.dot(d)).normalized(); q = [_v(p[0])]; dorsi = []
         for l, g in zip(lun, piega):
             R = Matrix.Rotation(math.radians(g), 3, d.cross(-su)); d = R @ d; su = R @ su; q.append(q[-1] + d * l); dorsi.append(su.copy())
-        fuori[nome] = (q, dorsi, [x[3] for x in p])
+        fuori[nome] = (q, dorsi, [x[3] * (RADICE[nome] if i == 0 else 1) for i, x in enumerate(p)])
     return fuori
 
 
@@ -254,23 +259,44 @@ def mano(passo=4, dettagli=True):
     del t, ru, rv, n
     moncone = smax(smax(sez, a - 464 + 9 * ((u / 190) ** 2 + (v / 170) ** 2), 78), -a - 60, 60); del sez, a, u, v
     base = smin(palmo, moncone, 60); del palmo, moncone
+    # ogni dito continua sotto la pelle del dorso e affonda piano verso il polso: la nocca nasce dal palmo, non ci sta appoggiata sopra
+    for nome, (q, dorsi, rr) in riposo().items():
+        if nome == "thumb": continue
+        ind = (q[0] - _v(POLSO)).normalized(); a = q[0] - ind * 26 - DORSO * 3; b = q[0] - ind * 190 - DORSO * 40; t, sl = g.riquadro([a, b], 170)
+        base[sl] = smin(base[sl], t.cono((a.x, a.z, a.y), (b.x, b.z, b.y), rr[0] * .97, rr[0] * .72), 46)
     # dita: ognuna morbida verso il palmo, ma netta contro la vicina
     d = base.copy(); pelle = materiale("Pelle", (0.78, 0.17, 0.035), 0.45, 0, 0.2); dita = riposo(); campi = {}; usura(pelle, (0.66, 0.10, 0.03), 0.5, 11, 0.10, False, (0.4, 0.52))
     for nome, (q, dorsi, rr) in dita.items():
         t, sl = g.riquadro(q, 150); f = t.dito(q, dorsi, rr); campi[nome] = (t, sl, f)
-        d[sl] = np.minimum(d[sl], smin(base[sl], f, {"thumb": 62, "index": 32}.get(nome, 25)))
+        k = 62
+        if nome != "thumb":
+            # l'attaccatura e' morbida sopra e sotto, netto solo di lato, contro le dita vicine
+            a0 = (q[1] - q[0]).normalized(); lat = np.abs(t.in_terna((q[0].x, q[0].z, q[0].y), a0.cross(dorsi[0]).normalized(), a0, dorsi[0])[0]); w = np.clip((lat / rr[0] - .35) / .65, 0, 1); w = w * w * (3 - 2 * w); k = 44 - 20 * w
+        d[sl] = np.minimum(d[sl], smin(base[sl], f, k))
     del base
+    # un passaggio di "pennello liscia" sulle attaccature, solo dal lato del dorso
+    def sfuma(a, sig):
+        n = max(1, int(round(3 * sig / passo))); w = np.exp(-.5 * (np.arange(-n, n + 1) * passo / sig) ** 2).astype(OSSO); w /= w.sum()
+        for ax_ in range(3):
+            p = np.pad(a, [(n, n) if i == ax_ else (0, 0) for i in range(3)], mode='edge'); fuori = np.zeros_like(a)
+            for i, x in enumerate(w): fuori += x * np.take(p, range(i, i + a.shape[ax_]), axis=ax_)
+            a = fuori
+        return a
+    for nome, (q, dorsi, rr) in dita.items():
+        if nome == "thumb": continue
+        ind = (q[0] - _v(POLSO)).normalized(); c = q[0] - ind * 24 + DORSO * rr[0] * .95; t, sl = g.riquadro([c], 95)
+        w = np.clip(1 - np.sqrt((t.x - c.x) ** 2 + (t.y - c.y) ** 2 + (t.z - c.z) ** 2) / 88, 0, 1); w = np.clip(w * 1.7, 0, 1); w = w * w * (3 - 2 * w); loc = d[sl].copy(); d[sl] = loc + (sfuma(loc, 17) - loc) * w
     if dettagli:
         lisc = d.copy(); ung = np.full_like(d, 50)
         for nome, (q, dorsi, rr) in dita.items():
             t, sl, f = campi[nome]; loc = d[sl]; dir3 = (q[3] - q[2]).normalized(); n3 = dorsi[2]
             # unghia: incassata sul dorso della punta
-            la = rr[3] * 0.66; lu = rr[3] * (1.02 if nome == "thumb" else 0.94)
+            la = rr[3] * 0.62; lu = rr[3] * (1.00 if nome == "thumb" else 0.90)
             c = q[3] + dir3 * rr[3] * 0.10 + n3 * rr[3] * 0.92; nn = (n3 * 0.97 + dir3 * 0.24).normalized(); vv = (dir3 - nn * nn.dot(dir3)).normalized(); ll = nn.cross(vv)
             a, b, h = t.in_terna((c.x, c.z, c.y), vv, ll, nn)
             largo = la * (1 + 0.10 * np.clip(a / lu, -1, 1))            # un po' piu' stretta alla radice
             s_ = np.maximum(((np.abs(a / lu) ** 3 + np.abs(b / largo) ** 3 + 1e-6) ** (1 / 3) - 1) * la, np.abs(h) - 0.8 * rr[3])
-            loc = smax(loc, -np.maximum(s_ - 4, -(f + 6)), 3); ung[sl] = np.minimum(ung[sl], smax(f + 1, s_, 3.5))
+            loc = smax(loc, -np.maximum(s_ - 1.5, -(f + 4.5)), 5); ung[sl] = np.minimum(ung[sl], smax(f - 0.6, s_, 6))      # incassata appena, bordo morbido: niente solco nero attorno
             # pieghe: due archi sul dorso della nocca, uno sull'ultima; solchi dal lato palmo dove il dito si piega
             for i, archi in (((2, ((-7, 34, 4, 3.6), (8, 24, 3.2, 2.8))),) if nome == "thumb" else ((1, ((-8, 26, 3.6, 3), (7, 38, 4.4, 4))), (2, ((0, 28, 3.4, 3),)))):
                 u = (q[i] - q[i - 1]).normalized() + (q[i + 1] - q[i]).normalized(); u.normalize(); su = (dorsi[i - 1] + dorsi[i]).normalized(); lat = u.cross(su)
@@ -391,7 +417,7 @@ def scheletro():
             for i in range(3):
                 A, B = np.array(q[i]), np.array(q[i + 1]); t = np.clip((P - A) @ (B - A) / ((B - A) @ (B - A)), 0, 1); m = np.minimum(m, np.linalg.norm(P - A - t[:, None] * (B - A), axis=1) - (rr[i] + (rr[i + 1] - rr[i]) * t))
                 u = (q[i + 1] - q[i]).normalized() + ((q[i] - q[i - 1]).normalized() if i else (AVANTI if nome != "thumb" else (q[1] - q[0]).normalized())); u.normalize()
-                l = rr[i] * ((0.75 if nome != "thumb" else 0.9) if i == 0 else 0.42); a.append(sm(((P - A) @ np.array(u) + l * (0.55 if i == 0 else 1)) / (2 * l)))
+                l = rr[i] * ((1.15 if nome != "thumb" else 0.9) if i == 0 else 0.50); a.append(sm(((P - A) @ np.array(u) + l * (0.55 if i == 0 else 1)) / (2 * l)))
             dist[nome] = m; pesi[nome] = (a[0] * (1 - a[1]), a[0] * a[1] * (1 - a[2]), a[0] * a[1] * a[2])
         E = np.stack([np.exp(-np.clip(dist[k], -60, 400) / 9) for k in dita], 1); E /= E.sum(1, keepdims=True)
         x.vertex_groups.clear(); tot = np.zeros(n); G = {}

@@ -1,4 +1,6 @@
-// Cactus a blocchi grigi: un tronco e qualche ramo piccolo. Ogni ramo e' una "zona" su cui va la camera.
+// I cactus del gioco, con le spine staccate messe dove le ha messe Blender.
+// Tondo (primo livello, SpineTondo.inl): tronco con spine grosse, che a mani nude non si toccano, e rametti da spinare. Ogni rametto e' una "zona" su cui va la camera.
+// Botte (zona 4, SpineBotte.inl): corpo solo con un braccio tagliato; il giro e' diviso in sei lati, sopra e sotto.
 #pragma once
 
 #include "CoreMinimal.h"
@@ -9,6 +11,9 @@ class UStaticMesh;
 class UStaticMeshComponent;
 class UMaterialInstanceDynamic;
 
+UENUM()
+enum class ETipoCactus : uint8 { Tondo, Botte };
+
 /** Una spina: dov'e' piantata, dove punta, quanto e' grande (0 piccola, 1 media, 2 grande) */
 USTRUCT()
 struct FSpina
@@ -16,12 +21,14 @@ struct FSpina
 	GENERATED_BODY()
 	UPROPERTY() TObjectPtr<UStaticMeshComponent> Mesh = nullptr;
 	UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> Mat = nullptr;
-	FVector Base = FVector::ZeroVector;
+	FVector Base = FVector::ZeroVector;	// nel mondo
 	FVector Dir = FVector::UpVector;
 	float Lunghezza = 5.f;
 	float Centro = 0.75f;	// dove cade la zona buona sul cerchio
-	int32 Taglia = 0;
-	int32 Zona = 0;
+	FVector Piega = FVector::ZeroVector;	// si scansa dalle dita
+	int32 Taglia = 0;		// -1 = finta: piccola e sottile, solo di contorno
+	int32 Zona = 0;			// -1 = non si puo' prendere a mani nude
+	float Giro = 0.f;		// attorno a se stessa, in radianti
 	bool bTolta = false;
 };
 
@@ -46,21 +53,31 @@ public:
 	int32 Rimaste(int32 Zona) const;
 	int32 RimasteTotali() const;
 
+	UPROPERTY(EditAnywhere, Category="Cactus") ETipoCactus Tipo = ETipoCactus::Tondo;
 	UPROPERTY(EditAnywhere, Category="Cactus", meta=(ClampMin=1, ClampMax=6)) int32 Rami = 3;
 	UPROPERTY(EditAnywhere, Category="Cactus") float Grandezza = 1.f;
 	UPROPERTY(EditAnywhere, Category="Cactus") int32 Seme = 1;
 
 	UPROPERTY(Transient) TArray<FSpina> Spine;
 	TArray<FZonaCactus> Zone;
+	/** Sfere che riempiono tronco e rametti (centro nel mondo, raggio): la mano ci gira attorno invece di entrarci */
+	TArray<FVector4> Solidi;
 
-	/** Pezzi semplici, usati anche dalla mano */
-	static UStaticMeshComponent* Pezzo(AActor* Di, USceneComponent* Padre, const TCHAR* Forma, const FTransform& Rel, const FLinearColor& Colore, bool bUrta);
-	/** Un tubo con le estremita' tonde fra due punti (coordinate del padre) */
-	static void Tubo(AActor* Di, USceneComponent* Padre, FVector A, FVector B, float Raggio, const FLinearColor& Colore, bool bUrta, TArray<TObjectPtr<UStaticMeshComponent>>* Elenco = nullptr);
-	/** Mette il cono della spina: Estratta = centimetri gia' usciti */
+	/** Un pezzo del gioco, usato anche dalla catena della mano */
+	static UStaticMeshComponent* Pezzo(AActor* Di, USceneComponent* Padre, const TCHAR* Percorso, const FTransform& Rel, bool bUrta);
+	/** Mette la spina al suo posto: Estratta = centimetri gia' usciti */
 	static void Posa(const FSpina& S, float Estratta, const FVector& Tremito = FVector::ZeroVector);
+	/** Il modello della spina e' lungo 10 cm, con la base nell'origine e la punta su Z. Parte: 0 = base, 1 = punta */
+	static FVector Punto(const UStaticMeshComponent* M, float Parte);
+	static FVector Scala(float Lunghezza);
+	/** La buccia che si tende attorno alla spina tirata, in centimetri (materiale M_CactusBotte) */
+	void Tendi(const FVector& Dove, const FVector& Verso, float Cm);
 
 private:
-	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Pezzi;
-	void NuovaSpina(const FVector& Base, const FVector& Dir, int32 Taglia, int32 Zona, FRandomStream& Caso);
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Corpi;
+	UPROPERTY(Transient) TArray<TObjectPtr<UMaterialInstanceDynamic>> Bucce;
+	void NuovoCorpo(const TCHAR* Percorso, const FTransform& Rel);
+	void NuovaSpina(const struct FPosto& X, const FTransform& Dove, int32 Zona, FRandomStream& Caso);
+	void FaiTondo(FRandomStream& Caso);
+	void FaiBotte(FRandomStream& Caso);
 };

@@ -128,7 +128,7 @@ int32 SInterfaccia::OnPaint(const FPaintArgs&, const FGeometry& G, const FSlateR
 	// il cerchio, sulla spina scelta
 	const FSpina* S = D->Scelta();
 	FVector2D C;
-	if (D->bLavora && S && D->Miscela > 0.9f && D->PuntoSpina(*S, C))
+	if (D->Gesti() && S && D->Inquadrata() && D->PuntoSpina(*S, C))
 	{
 		C *= Pix;
 		const float R = P->RaggioCerchio * U * (S->Taglia == 0 ? 0.8f : S->Taglia == 1 ? 1.f : 1.3f);
@@ -152,14 +152,14 @@ int32 SInterfaccia::OnPaint(const FPaintArgs&, const FGeometry& G, const FSlateR
 
 	// puntatore
 	float MX = 0.f, MY = 0.f;
-	if (D->bLavora && !D->bPreme && PC->GetMousePosition(MX, MY))
+	if (D->Gesti() && !D->bPreme && PC->GetMousePosition(MX, MY))
 	{
 		N.Arco(FVector2D(MX, MY) * Pix, 4 * U, 0.f, 1.f, 3 * U, Panna); ++Livello;
 	}
-	else if (!D->bLavora)
+	else if (!D->Gesti())
 	{
 		N.Arco(Dim * 0.5, 3 * U, 0.f, 1.f, 2.5f * U, Panna.CopyWithNewOpacity(D->CactusVicino() ? 1.f : 0.4f)); ++Livello;
-		if (D->CactusVicino() && D->Miscela < 0.05f) { N.Testo(TEXT("Clicca per togliere le spine"), Dim * 0.5 + FVector2D(0, 26 * U), 17, Panna, 0.5f); Livello += 2; }
+		if (D->CactusVicino() && D->Miscela < 0.05f) { N.Testo(TEXT("Clicca per spinare i rametti"), Dim * 0.5 + FVector2D(0, 26 * U), 17, Panna, 0.5f); Livello += 2; }
 	}
 
 	for (const FScoppio& B : D->Scoppi)
@@ -192,12 +192,14 @@ int32 SInterfaccia::OnPaint(const FPaintArgs&, const FGeometry& G, const FSlateR
 
 	// comandi
 	FString Guida = TEXT("WASD cammina   Mouse guarda   Clic scegli il cactus   R fa ricrescere le spine   Tab numeri");
+	if (!D->Gesti() && D->Punture() > 0) Guida = TEXT("WASD cammina   Mouse guarda   Clic scegli il cactus   Q togli le spine dalla mano   Tab numeri");
+	if (!D->bLavora && D->bMano) Guida = TEXT("Tieni premuto e rilascia   WASD cammina   Q abbassa la mano");
 	if (D->bLavora)
 	{
-		Guida = D->bMano ? TEXT("Tieni premuto e rilascia   Q torna al cactus") : TEXT("Tieni premuto e rilascia   A / D cambia ramo   Q la tua mano   Tasto destro esci   Tab numeri");
+		Guida = D->bMano ? TEXT("Tieni premuto e rilascia   Q torna al cactus") : TEXT("Tieni premuto e rilascia   A / D cambia rametto   Q la tua mano   Tasto destro esci   Tab numeri");
 		if (const ACactusProva* K = D->CactusAttivo())
 		{
-			N.Testo(FString::Printf(TEXT("Ramo %d di %d   spine rimaste: %d"), D->ZonaAttiva() + 1, K->Zone.Num(), K->Rimaste(D->ZonaAttiva())), FVector2D(36 * U, 28 * U), 17, Panna);
+			N.Testo(FString::Printf(TEXT("Rametto %d di %d   spine rimaste: %d"), D->ZonaAttiva() + 1, K->Zone.Num(), K->Rimaste(D->ZonaAttiva())), FVector2D(36 * U, 28 * U), 17, Panna);
 			Livello += 2;
 		}
 	}
