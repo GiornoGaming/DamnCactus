@@ -1,0 +1,169 @@
+{
+  "strumento": "mesh.py",
+  "versione": 1,
+  "file": "02_modelli/props/rasoio/SM_Rasoio.fbx",
+  "data": "2026-12-26T16:22:40",
+  "blender": "5.3.1",
+  "esito": "verde",
+  "bloccanti": [],
+  "avvisi": [
+    "scala_oggetto"
+  ],
+  "controlli": [
+    {
+      "nome": "quota_quad",
+      "valore": 0.7689,
+      "soglia": ">= 0.0",
+      "livello": "avviso",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "facce_oltre_quattro_lati",
+      "valore": 0,
+      "soglia": "0",
+      "livello": "blocco",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "spigoli_oltre_due_facce",
+      "valore": 0,
+      "soglia": "0",
+      "livello": "blocco",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "spigoli_di_bordo",
+      "valore": 0,
+      "soglia": "0",
+      "livello": "avviso",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "spigoli_sciolti",
+      "valore": 0,
+      "soglia": "0",
+      "livello": "blocco",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "vertici_sciolti",
+      "valore": 0,
+      "soglia": "0",
+      "livello": "blocco",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "facce_doppie",
+      "valore": 0,
+      "soglia": "0",
+      "livello": "blocco",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "facce_area_zero",
+      "valore": 0,
+      "soglia": "0",
+      "livello": "blocco",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "normali_incoerenti",
+      "valore": 0,
+      "soglia": "0",
+      "livello": "avviso",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "budget_triangoli",
+      "valore": 4976,
+      "soglia": "<= 4976",
+      "livello": "avviso",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "scala_oggetto",
+      "valore": 1,
+      "soglia": "scala 1 su tutti gli oggetti",
+      "livello": "avviso",
+      "passa": false,
+      "oggetti": [
+        "SM_Rasoio"
+      ]
+    },
+    {
+      "nome": "dimensione_plausibile",
+      "valore": 0.2761,
+      "soglia": "lato maggiore tra 0.01 e 100.0 m",
+      "livello": "avviso",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "origine",
+      "valore": 0,
+      "soglia": "origine: base, entro 0.005 m",
+      "livello": "avviso",
+      "passa": true,
+      "oggetti": []
+    }
+  ],
+  "oggetti": [
+    {
+      "nome": "SM_Rasoio",
+      "facce": 2813,
+      "quad": 2163,
+      "triangoli_facce": 650,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.7689,
+      "triangoli": 4976,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        -0.0552,
+        -0.0111,
+        0.0
+      ],
+      "massimo_m": [
+        0.0552,
+        0.0263,
+        0.2761
+      ],
+      "dimensioni_m": [
+        0.1104,
+        0.0374,
+        0.2761
+      ]
+    }
+  ],
+  "collisioni_escluse": [],
+  "armatura": false,
+  "non_misurato": [
+    "pezzi volanti",
+    "compenetrazioni"
+  ]
+}

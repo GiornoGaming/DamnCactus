@@ -1,0 +1,6 @@
+da lontano, E premuto: distanza 630 cm, invito a schermo no, puo' vendere no
+dopo E da lontano: distanza 630 cm, invito a schermo no, puo' vendere no
+da vicino: distanza 201 cm, invito a schermo si, puo' vendere si
+dopo E da vicino: distanza 201 cm, invito a schermo no, puo' vendere no
+un attimo prima della fine: distanza 201 cm, invito a schermo no, puo' vendere no
+finita la vendita: distanza 201 cm, invito a schermo si, puo' vendere si

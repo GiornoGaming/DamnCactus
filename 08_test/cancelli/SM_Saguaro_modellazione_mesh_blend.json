@@ -1,0 +1,169 @@
+{
+  "strumento": "mesh.py",
+  "versione": 1,
+  "file": "07_progetti/blender/cactus/cactus_saguaro_v001.blend",
+  "data": "2026-12-26T19:06:11",
+  "blender": "5.3.1",
+  "esito": "verde",
+  "bloccanti": [],
+  "avvisi": [
+    "spigoli_di_bordo"
+  ],
+  "controlli": [
+    {
+      "nome": "quota_quad",
+      "valore": 0.8084,
+      "soglia": ">= 0.0",
+      "livello": "avviso",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "facce_oltre_quattro_lati",
+      "valore": 0,
+      "soglia": "0",
+      "livello": "blocco",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "spigoli_oltre_due_facce",
+      "valore": 0,
+      "soglia": "0",
+      "livello": "blocco",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "spigoli_di_bordo",
+      "valore": 4200,
+      "soglia": "0",
+      "livello": "avviso",
+      "passa": false,
+      "oggetti": [
+        "A_fusto"
+      ]
+    },
+    {
+      "nome": "spigoli_sciolti",
+      "valore": 0,
+      "soglia": "0",
+      "livello": "blocco",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "vertici_sciolti",
+      "valore": 0,
+      "soglia": "0",
+      "livello": "blocco",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "facce_doppie",
+      "valore": 0,
+      "soglia": "0",
+      "livello": "blocco",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "facce_area_zero",
+      "valore": 0,
+      "soglia": "0",
+      "livello": "blocco",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "normali_incoerenti",
+      "valore": 0,
+      "soglia": "0",
+      "livello": "avviso",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "budget_triangoli",
+      "valore": 39648,
+      "soglia": "<= 39648",
+      "livello": "avviso",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "scala_oggetto",
+      "valore": 0,
+      "soglia": "scala 1 su tutti gli oggetti",
+      "livello": "avviso",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "dimensione_plausibile",
+      "valore": 2.6357,
+      "soglia": "lato maggiore tra 0.01 e 100.0 m",
+      "livello": "avviso",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "origine",
+      "valore": 0,
+      "soglia": "origine: libera, entro 0.005 m",
+      "livello": "avviso",
+      "passa": true,
+      "oggetti": []
+    }
+  ],
+  "oggetti": [
+    {
+      "nome": "A_fusto",
+      "facce": 21924,
+      "quad": 17724,
+      "triangoli_facce": 4200,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.8084,
+      "triangoli": 39648,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 4200,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0106,
+        0.0039,
+        0.42
+      ],
+      "minimo_m": [
+        -0.2173,
+        -0.2181,
+        0.42
+      ],
+      "massimo_m": [
+        0.2131,
+        0.2062,
+        3.0557
+      ],
+      "dimensioni_m": [
+        0.4305,
+        0.4243,
+        2.6357
+      ]
+    }
+  ],
+  "collisioni_escluse": [],
+  "armatura": false,
+  "non_misurato": [
+    "pezzi volanti",
+    "compenetrazioni"
+  ]
+}

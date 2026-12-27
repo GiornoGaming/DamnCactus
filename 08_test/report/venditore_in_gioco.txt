@@ -1,0 +1,3 @@
+strappo piu' grande nel moto del corpo: 0.19 cm tra un fotogramma e il successivo
+foot_l: scivola al massimo a 3.9 cm/s in appoggio, scende al massimo -0.65 cm rispetto a fermo
+foot_r: scivola al massimo a 1.5 cm/s in appoggio, scende al massimo -0.45 cm rispetto a fermo

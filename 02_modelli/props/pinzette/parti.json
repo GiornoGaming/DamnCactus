@@ -1,0 +1,45 @@
+{
+ "nota": "posizione_cm: in Unreal, dal padre (Y gia' cambiata di segno). corsa_blender: gradi in Blender; il verso in Unreal si prova al primo import. usa: al posto di quel pezzo va il modello indicato, con posizione, quaternione (assi di Unreal) e scala.",
+ "pezzi": {
+  "SM_Pinzette": {
+   "triangoli": 100,
+   "materiali": [
+    "Corpo"
+   ]
+  },
+  "SM_Pinzette_BraccioDx": {
+   "triangoli": 2460,
+   "materiali": [
+    "Corpo"
+   ],
+   "padre": "SM_Pinzette",
+   "posizione_cm": [
+    0.2,
+    -0.0,
+    2.0
+   ],
+   "asse": "Y",
+   "corsa_blender": [
+    0,
+    -2.4
+   ]
+  },
+  "SM_Pinzette_BraccioSx": {
+   "triangoli": 2460,
+   "materiali": [
+    "Corpo"
+   ],
+   "padre": "SM_Pinzette",
+   "posizione_cm": [
+    -0.2,
+    -0.0,
+    2.0
+   ],
+   "asse": "Y",
+   "corsa_blender": [
+    0,
+    2.4
+   ]
+  }
+ }
+}

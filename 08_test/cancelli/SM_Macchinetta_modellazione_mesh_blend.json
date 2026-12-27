@@ -1,0 +1,2729 @@
+{
+  "strumento": "mesh.py",
+  "versione": 1,
+  "file": "07_progetti/blender/macchinetta/macchinetta_v002_uv.blend",
+  "data": "2026-12-26T13:36:22",
+  "blender": "5.3.1",
+  "esito": "verde",
+  "bloccanti": [],
+  "avvisi": [
+    "origine"
+  ],
+  "controlli": [
+    {
+      "nome": "quota_quad",
+      "valore": 0.8115,
+      "soglia": ">= 0.0",
+      "livello": "avviso",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "facce_oltre_quattro_lati",
+      "valore": 0,
+      "soglia": "0",
+      "livello": "blocco",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "spigoli_oltre_due_facce",
+      "valore": 0,
+      "soglia": "0",
+      "livello": "blocco",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "spigoli_di_bordo",
+      "valore": 0,
+      "soglia": "0",
+      "livello": "avviso",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "spigoli_sciolti",
+      "valore": 0,
+      "soglia": "0",
+      "livello": "blocco",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "vertici_sciolti",
+      "valore": 0,
+      "soglia": "0",
+      "livello": "blocco",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "facce_doppie",
+      "valore": 0,
+      "soglia": "0",
+      "livello": "blocco",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "facce_area_zero",
+      "valore": 0,
+      "soglia": "0",
+      "livello": "blocco",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "normali_incoerenti",
+      "valore": 0,
+      "soglia": "0",
+      "livello": "avviso",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "budget_triangoli",
+      "valore": 42754,
+      "soglia": "<= 42754",
+      "livello": "avviso",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "scala_oggetto",
+      "valore": 0,
+      "soglia": "scala 1 su tutti gli oggetti",
+      "livello": "avviso",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "dimensione_plausibile",
+      "valore": 2.1602,
+      "soglia": "lato maggiore tra 0.01 e 100.0 m",
+      "livello": "avviso",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "origine",
+      "valore": 60,
+      "soglia": "origine: base, entro 0.005 m",
+      "livello": "avviso",
+      "passa": false,
+      "oggetti": [
+        "sportello",
+        "gomma",
+        "interno",
+        "fondo_cassetto",
+        "stipite",
+        "stipite_cassetto",
+        "vetro",
+        "cornice",
+        "cornice_cassetto",
+        "sportellino",
+        "cerniera_su",
+        "ala_sportello_su",
+        "ala_corpo_su",
+        "cerniera_giu",
+        "ala_sportello_giu",
+        "ala_corpo_giu",
+        "piastra_retro",
+        "griglia",
+        "ripiani",
+        "molle",
+        "pinzetta",
+        "pettine",
+        "nastro",
+        "anima",
+        "linguetta",
+        "manico",
+        "ceppo",
+        "lama",
+        "rivetti",
+        "ganci",
+        "colonna",
+        "fessura",
+        "tasca",
+        "tastiera",
+        "tasti",
+        "cappuccio",
+        "mensola",
+        "base_contatore",
+        "viti",
+        "rullo_1",
+        "rullo_2",
+        "rullo_3",
+        "guance",
+        "manovella",
+        "pomolo",
+        "imbuto",
+        "staffa",
+        "bulloni",
+        "braccio_staffa",
+        "fondo_spine",
+        "spine_sopra",
+        "spine_sotto",
+        "spine_terra",
+        "telaio",
+        "celle",
+        "retro_pannello",
+        "filo",
+        "puntelli",
+        "staffe_tetto",
+        "gancio"
+      ]
+    }
+  ],
+  "oggetti": [
+    {
+      "nome": "sportello",
+      "facce": 1898,
+      "quad": 1586,
+      "triangoli_facce": 312,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.8356,
+      "triangoli": 3484,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        -0.6246,
+        -0.4407,
+        0.0
+      ],
+      "massimo_m": [
+        0.6187,
+        -0.2803,
+        1.7506
+      ],
+      "dimensioni_m": [
+        1.2433,
+        0.1604,
+        1.7506
+      ]
+    },
+    {
+      "nome": "corpo",
+      "facce": 2491,
+      "quad": 2227,
+      "triangoli_facce": 264,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.894,
+      "triangoli": 4718,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        -0.6214,
+        -0.2906,
+        0.002
+      ],
+      "massimo_m": [
+        0.6234,
+        0.4425,
+        1.7487
+      ],
+      "dimensioni_m": [
+        1.2448,
+        0.7331,
+        1.7467
+      ]
+    },
+    {
+      "nome": "gomma",
+      "facce": 410,
+      "quad": 310,
+      "triangoli_facce": 100,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.7561,
+      "triangoli": 720,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        -0.6034,
+        -0.2984,
+        0.0197
+      ],
+      "massimo_m": [
+        0.5994,
+        -0.2675,
+        1.7307
+      ],
+      "dimensioni_m": [
+        1.2028,
+        0.0309,
+        1.711
+      ]
+    },
+    {
+      "nome": "interno",
+      "facce": 136,
+      "quad": 92,
+      "triangoli_facce": 44,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.6765,
+      "triangoli": 228,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        -0.485,
+        -0.285,
+        0.502
+      ],
+      "massimo_m": [
+        0.275,
+        0.176,
+        1.614
+      ],
+      "dimensioni_m": [
+        0.76,
+        0.461,
+        1.112
+      ]
+    },
+    {
+      "nome": "fondo_cassetto",
+      "facce": 136,
+      "quad": 92,
+      "triangoli_facce": 44,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.6765,
+      "triangoli": 228,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        -0.399,
+        -0.285,
+        0.175
+      ],
+      "massimo_m": [
+        0.205,
+        -0.194,
+        0.333
+      ],
+      "dimensioni_m": [
+        0.604,
+        0.091,
+        0.158
+      ]
+    },
+    {
+      "nome": "stipite",
+      "facce": 136,
+      "quad": 104,
+      "triangoli_facce": 32,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.7647,
+      "triangoli": 240,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        -0.485,
+        -0.433,
+        0.502
+      ],
+      "massimo_m": [
+        0.275,
+        -0.288,
+        1.614
+      ],
+      "dimensioni_m": [
+        0.76,
+        0.145,
+        1.112
+      ]
+    },
+    {
+      "nome": "stipite_cassetto",
+      "facce": 136,
+      "quad": 104,
+      "triangoli_facce": 32,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.7647,
+      "triangoli": 240,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        -0.399,
+        -0.426,
+        0.175
+      ],
+      "massimo_m": [
+        0.205,
+        -0.288,
+        0.333
+      ],
+      "dimensioni_m": [
+        0.604,
+        0.138,
+        0.158
+      ]
+    },
+    {
+      "nome": "vetro",
+      "facce": 96,
+      "quad": 60,
+      "triangoli_facce": 36,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.625,
+      "triangoli": 156,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        -0.4816,
+        -0.425,
+        0.5065
+      ],
+      "massimo_m": [
+        0.2716,
+        -0.42,
+        1.6095
+      ],
+      "dimensioni_m": [
+        0.7532,
+        0.005,
+        1.103
+      ]
+    },
+    {
+      "nome": "cornice",
+      "facce": 408,
+      "quad": 408,
+      "triangoli_facce": 0,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 1.0,
+      "triangoli": 816,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        -0.5181,
+        -0.457,
+        0.47
+      ],
+      "massimo_m": [
+        0.3081,
+        -0.43,
+        1.646
+      ],
+      "dimensioni_m": [
+        0.8262,
+        0.027,
+        1.1761
+      ]
+    },
+    {
+      "nome": "cornice_cassetto",
+      "facce": 360,
+      "quad": 360,
+      "triangoli_facce": 0,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 1.0,
+      "triangoli": 720,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        -0.4336,
+        -0.454,
+        0.1384
+      ],
+      "massimo_m": [
+        0.2396,
+        -0.43,
+        0.3696
+      ],
+      "dimensioni_m": [
+        0.6732,
+        0.024,
+        0.2312
+      ]
+    },
+    {
+      "nome": "sportellino",
+      "facce": 100,
+      "quad": 72,
+      "triangoli_facce": 28,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.72,
+      "triangoli": 172,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        -0.391,
+        -0.4227,
+        0.1872
+      ],
+      "massimo_m": [
+        0.197,
+        -0.4002,
+        0.326
+      ],
+      "dimensioni_m": [
+        0.588,
+        0.0225,
+        0.1388
+      ]
+    },
+    {
+      "nome": "cerniera_su",
+      "facce": 372,
+      "quad": 284,
+      "triangoli_facce": 88,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.7634,
+      "triangoli": 656,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        -0.639,
+        -0.303,
+        1.342
+      ],
+      "massimo_m": [
+        -0.609,
+        -0.273,
+        1.484
+      ],
+      "dimensioni_m": [
+        0.03,
+        0.03,
+        0.142
+      ]
+    },
+    {
+      "nome": "ala_sportello_su",
+      "facce": 26,
+      "quad": 18,
+      "triangoli_facce": 8,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.6923,
+      "triangoli": 44,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        -0.6205,
+        -0.316,
+        1.346
+      ],
+      "massimo_m": [
+        -0.611,
+        -0.293,
+        1.478
+      ],
+      "dimensioni_m": [
+        0.0095,
+        0.023,
+        0.132
+      ]
+    },
+    {
+      "nome": "ala_corpo_su",
+      "facce": 26,
+      "quad": 18,
+      "triangoli_facce": 8,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.6923,
+      "triangoli": 44,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        -0.6205,
+        -0.283,
+        1.346
+      ],
+      "massimo_m": [
+        -0.611,
+        -0.26,
+        1.478
+      ],
+      "dimensioni_m": [
+        0.0095,
+        0.023,
+        0.132
+      ]
+    },
+    {
+      "nome": "cerniera_giu",
+      "facce": 372,
+      "quad": 284,
+      "triangoli_facce": 88,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.7634,
+      "triangoli": 656,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        -0.639,
+        -0.303,
+        0.298
+      ],
+      "massimo_m": [
+        -0.609,
+        -0.273,
+        0.44
+      ],
+      "dimensioni_m": [
+        0.03,
+        0.03,
+        0.142
+      ]
+    },
+    {
+      "nome": "ala_sportello_giu",
+      "facce": 26,
+      "quad": 18,
+      "triangoli_facce": 8,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.6923,
+      "triangoli": 44,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        -0.6205,
+        -0.316,
+        0.302
+      ],
+      "massimo_m": [
+        -0.611,
+        -0.293,
+        0.434
+      ],
+      "dimensioni_m": [
+        0.0095,
+        0.023,
+        0.132
+      ]
+    },
+    {
+      "nome": "ala_corpo_giu",
+      "facce": 26,
+      "quad": 18,
+      "triangoli_facce": 8,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.6923,
+      "triangoli": 44,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        -0.6205,
+        -0.283,
+        0.302
+      ],
+      "massimo_m": [
+        -0.611,
+        -0.26,
+        0.434
+      ],
+      "dimensioni_m": [
+        0.0095,
+        0.023,
+        0.132
+      ]
+    },
+    {
+      "nome": "piastra_retro",
+      "facce": 96,
+      "quad": 60,
+      "triangoli_facce": 36,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.625,
+      "triangoli": 156,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        -0.28,
+        0.42,
+        1.06
+      ],
+      "massimo_m": [
+        0.28,
+        0.443,
+        1.36
+      ],
+      "dimensioni_m": [
+        0.56,
+        0.023,
+        0.3
+      ]
+    },
+    {
+      "nome": "griglia",
+      "facce": 462,
+      "quad": 286,
+      "triangoli_facce": 176,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.619,
+      "triangoli": 748,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        -0.2637,
+        0.44,
+        1.0763
+      ],
+      "massimo_m": [
+        0.2637,
+        0.4544,
+        1.3437
+      ],
+      "dimensioni_m": [
+        0.5274,
+        0.0144,
+        0.2674
+      ]
+    },
+    {
+      "nome": "piedini",
+      "facce": 416,
+      "quad": 336,
+      "triangoli_facce": 80,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.8077,
+      "triangoli": 752,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        -0.554,
+        -0.228,
+        -0.002
+      ],
+      "massimo_m": [
+        0.554,
+        0.38,
+        0.008
+      ],
+      "dimensioni_m": [
+        1.108,
+        0.608,
+        0.01
+      ]
+    },
+    {
+      "nome": "ripiani",
+      "facce": 156,
+      "quad": 108,
+      "triangoli_facce": 48,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.6923,
+      "triangoli": 264,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        -0.474,
+        -0.354,
+        0.724
+      ],
+      "massimo_m": [
+        0.264,
+        0.166,
+        1.358
+      ],
+      "dimensioni_m": [
+        0.738,
+        0.52,
+        0.634
+      ]
+    },
+    {
+      "nome": "molle",
+      "facce": 3252,
+      "quad": 3180,
+      "triangoli_facce": 72,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.9779,
+      "triangoli": 6432,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        -0.389,
+        -0.326,
+        0.505
+      ],
+      "massimo_m": [
+        0.213,
+        -0.118,
+        1.5042
+      ],
+      "dimensioni_m": [
+        0.6021,
+        0.208,
+        0.9992
+      ]
+    },
+    {
+      "nome": "pinzetta",
+      "facce": 222,
+      "quad": 198,
+      "triangoli_facce": 24,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.8919,
+      "triangoli": 420,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        -0.4042,
+        -0.394,
+        0.9893
+      ],
+      "massimo_m": [
+        -0.334,
+        -0.382,
+        1.3681
+      ],
+      "dimensioni_m": [
+        0.0702,
+        0.012,
+        0.3789
+      ]
+    },
+    {
+      "nome": "pettine",
+      "facce": 743,
+      "quad": 413,
+      "triangoli_facce": 330,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.5559,
+      "triangoli": 1156,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        -0.2115,
+        -0.394,
+        1.05
+      ],
+      "massimo_m": [
+        -0.0981,
+        -0.384,
+        1.3659
+      ],
+      "dimensioni_m": [
+        0.1135,
+        0.01,
+        0.3159
+      ]
+    },
+    {
+      "nome": "nastro",
+      "facce": 336,
+      "quad": 336,
+      "triangoli_facce": 0,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 1.0,
+      "triangoli": 672,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        -0.197,
+        -0.412,
+        0.784
+      ],
+      "massimo_m": [
+        0.015,
+        -0.34,
+        0.996
+      ],
+      "dimensioni_m": [
+        0.212,
+        0.072,
+        0.212
+      ]
+    },
+    {
+      "nome": "anima",
+      "facce": 176,
+      "quad": 176,
+      "triangoli_facce": 0,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 1.0,
+      "triangoli": 352,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        -0.1504,
+        -0.4135,
+        0.83
+      ],
+      "massimo_m": [
+        -0.0316,
+        -0.3385,
+        0.95
+      ],
+      "dimensioni_m": [
+        0.1188,
+        0.075,
+        0.12
+      ]
+    },
+    {
+      "nome": "linguetta",
+      "facce": 58,
+      "quad": 34,
+      "triangoli_facce": 24,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.5862,
+      "triangoli": 92,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        -0.262,
+        -0.41,
+        0.8764
+      ],
+      "massimo_m": [
+        -0.092,
+        -0.342,
+        0.9998
+      ],
+      "dimensioni_m": [
+        0.17,
+        0.068,
+        0.1234
+      ]
+    },
+    {
+      "nome": "manico",
+      "facce": 116,
+      "quad": 108,
+      "triangoli_facce": 8,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.931,
+      "triangoli": 224,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        0.0588,
+        -0.4022,
+        1.1221
+      ],
+      "massimo_m": [
+        0.1705,
+        -0.3698,
+        1.3608
+      ],
+      "dimensioni_m": [
+        0.1117,
+        0.0324,
+        0.2386
+      ]
+    },
+    {
+      "nome": "ceppo",
+      "facce": 83,
+      "quad": 49,
+      "triangoli_facce": 34,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.5904,
+      "triangoli": 132,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        0.0623,
+        -0.401,
+        1.0853
+      ],
+      "massimo_m": [
+        0.1661,
+        -0.371,
+        1.155
+      ],
+      "dimensioni_m": [
+        0.1038,
+        0.03,
+        0.0698
+      ]
+    },
+    {
+      "nome": "lama",
+      "facce": 393,
+      "quad": 219,
+      "triangoli_facce": 174,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.5573,
+      "triangoli": 612,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        0.057,
+        -0.3885,
+        0.782
+      ],
+      "massimo_m": [
+        0.1614,
+        -0.3835,
+        1.0927
+      ],
+      "dimensioni_m": [
+        0.1045,
+        0.005,
+        0.3107
+      ]
+    },
+    {
+      "nome": "rivetti",
+      "facce": 184,
+      "quad": 128,
+      "triangoli_facce": 56,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.6957,
+      "triangoli": 312,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        0.0809,
+        -0.404,
+        1.1045
+      ],
+      "massimo_m": [
+        0.1488,
+        -0.399,
+        1.1193
+      ],
+      "dimensioni_m": [
+        0.0678,
+        0.005,
+        0.0148
+      ]
+    },
+    {
+      "nome": "ganci",
+      "facce": 254,
+      "quad": 230,
+      "triangoli_facce": 24,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.9055,
+      "triangoli": 484,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        -0.3647,
+        -0.4246,
+        0.9388
+      ],
+      "massimo_m": [
+        0.122,
+        -0.3457,
+        1.3785
+      ],
+      "dimensioni_m": [
+        0.4867,
+        0.0789,
+        0.4397
+      ]
+    },
+    {
+      "nome": "colonna",
+      "facce": 379,
+      "quad": 241,
+      "triangoli_facce": 138,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.6359,
+      "triangoli": 620,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        0.371,
+        -0.462,
+        0.499
+      ],
+      "massimo_m": [
+        0.563,
+        -0.43,
+        1.289
+      ],
+      "dimensioni_m": [
+        0.192,
+        0.032,
+        0.79
+      ]
+    },
+    {
+      "nome": "fessura",
+      "facce": 136,
+      "quad": 92,
+      "triangoli_facce": 44,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.6765,
+      "triangoli": 228,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        0.4065,
+        -0.444,
+        1.1475
+      ],
+      "massimo_m": [
+        0.5295,
+        -0.369,
+        1.1785
+      ],
+      "dimensioni_m": [
+        0.123,
+        0.075,
+        0.031
+      ]
+    },
+    {
+      "nome": "tasca",
+      "facce": 136,
+      "quad": 92,
+      "triangoli_facce": 44,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.6765,
+      "triangoli": 228,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        0.4235,
+        -0.448,
+        0.6005
+      ],
+      "massimo_m": [
+        0.5225,
+        -0.324,
+        0.6995
+      ],
+      "dimensioni_m": [
+        0.099,
+        0.124,
+        0.099
+      ]
+    },
+    {
+      "nome": "tastiera",
+      "facce": 68,
+      "quad": 40,
+      "triangoli_facce": 28,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.5882,
+      "triangoli": 108,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        0.402,
+        -0.452,
+        0.816
+      ],
+      "massimo_m": [
+        0.534,
+        -0.442,
+        1.076
+      ],
+      "dimensioni_m": [
+        0.132,
+        0.01,
+        0.26
+      ]
+    },
+    {
+      "nome": "tasti",
+      "facce": 1740,
+      "quad": 1080,
+      "triangoli_facce": 660,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.6207,
+      "triangoli": 2820,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        0.4125,
+        -0.4645,
+        0.8395
+      ],
+      "massimo_m": [
+        0.5235,
+        -0.45,
+        1.0545
+      ],
+      "dimensioni_m": [
+        0.111,
+        0.0145,
+        0.215
+      ]
+    },
+    {
+      "nome": "cappuccio",
+      "facce": 136,
+      "quad": 80,
+      "triangoli_facce": 56,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.5882,
+      "triangoli": 216,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        0.3926,
+        -0.4955,
+        1.1789
+      ],
+      "massimo_m": [
+        0.5413,
+        -0.456,
+        1.233
+      ],
+      "dimensioni_m": [
+        0.1487,
+        0.0395,
+        0.0541
+      ]
+    },
+    {
+      "nome": "mensola",
+      "facce": 85,
+      "quad": 51,
+      "triangoli_facce": 34,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.6,
+      "triangoli": 136,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        0.3858,
+        -0.5232,
+        0.7023
+      ],
+      "massimo_m": [
+        0.5622,
+        -0.454,
+        0.7302
+      ],
+      "dimensioni_m": [
+        0.1763,
+        0.0692,
+        0.0279
+      ]
+    },
+    {
+      "nome": "base_contatore",
+      "facce": 116,
+      "quad": 80,
+      "triangoli_facce": 36,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.6897,
+      "triangoli": 196,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        0.2808,
+        -0.453,
+        0.211
+      ],
+      "massimo_m": [
+        0.6092,
+        -0.41,
+        0.421
+      ],
+      "dimensioni_m": [
+        0.3283,
+        0.043,
+        0.21
+      ]
+    },
+    {
+      "nome": "viti",
+      "facce": 376,
+      "quad": 256,
+      "triangoli_facce": 120,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.6809,
+      "triangoli": 632,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        0.2879,
+        -0.4615,
+        0.2181
+      ],
+      "massimo_m": [
+        0.6021,
+        -0.452,
+        0.4139
+      ],
+      "dimensioni_m": [
+        0.3142,
+        0.0095,
+        0.1959
+      ]
+    },
+    {
+      "nome": "rullo_1",
+      "facce": 248,
+      "quad": 196,
+      "triangoli_facce": 52,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.7903,
+      "triangoli": 444,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        0.336,
+        -0.557,
+        0.251
+      ],
+      "massimo_m": [
+        0.407,
+        -0.415,
+        0.393
+      ],
+      "dimensioni_m": [
+        0.071,
+        0.142,
+        0.142
+      ]
+    },
+    {
+      "nome": "rullo_2",
+      "facce": 248,
+      "quad": 196,
+      "triangoli_facce": 52,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.7903,
+      "triangoli": 444,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        0.4105,
+        -0.557,
+        0.251
+      ],
+      "massimo_m": [
+        0.4815,
+        -0.415,
+        0.393
+      ],
+      "dimensioni_m": [
+        0.071,
+        0.142,
+        0.142
+      ]
+    },
+    {
+      "nome": "rullo_3",
+      "facce": 248,
+      "quad": 196,
+      "triangoli_facce": 52,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.7903,
+      "triangoli": 444,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        0.485,
+        -0.557,
+        0.251
+      ],
+      "massimo_m": [
+        0.556,
+        -0.415,
+        0.393
+      ],
+      "dimensioni_m": [
+        0.071,
+        0.142,
+        0.142
+      ]
+    },
+    {
+      "nome": "guance",
+      "facce": 564,
+      "quad": 484,
+      "triangoli_facce": 80,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.8582,
+      "triangoli": 1048,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        0.303,
+        -0.5632,
+        0.244
+      ],
+      "massimo_m": [
+        0.589,
+        -0.4088,
+        0.4
+      ],
+      "dimensioni_m": [
+        0.286,
+        0.1544,
+        0.156
+      ]
+    },
+    {
+      "nome": "manovella",
+      "facce": 92,
+      "quad": 84,
+      "triangoli_facce": 8,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.913,
+      "triangoli": 176,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        0.5847,
+        -0.5007,
+        0.2352
+      ],
+      "massimo_m": [
+        0.6645,
+        -0.4786,
+        0.3299
+      ],
+      "dimensioni_m": [
+        0.0798,
+        0.0221,
+        0.0947
+      ]
+    },
+    {
+      "nome": "pomolo",
+      "facce": 216,
+      "quad": 180,
+      "triangoli_facce": 36,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.8333,
+      "triangoli": 396,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        0.654,
+        -0.5092,
+        0.2272
+      ],
+      "massimo_m": [
+        0.724,
+        -0.4788,
+        0.2588
+      ],
+      "dimensioni_m": [
+        0.07,
+        0.0303,
+        0.0316
+      ]
+    },
+    {
+      "nome": "imbuto",
+      "facce": 578,
+      "quad": 578,
+      "triangoli_facce": 0,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 1.0,
+      "triangoli": 1156,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        -0.3315,
+        -0.9605,
+        0.146
+      ],
+      "massimo_m": [
+        0.1195,
+        -0.5115,
+        0.4418
+      ],
+      "dimensioni_m": [
+        0.4509,
+        0.449,
+        0.2958
+      ]
+    },
+    {
+      "nome": "staffa",
+      "facce": 136,
+      "quad": 100,
+      "triangoli_facce": 36,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.7353,
+      "triangoli": 236,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        -0.274,
+        -0.446,
+        0.399
+      ],
+      "massimo_m": [
+        -0.178,
+        -0.431,
+        0.457
+      ],
+      "dimensioni_m": [
+        0.096,
+        0.015,
+        0.058
+      ]
+    },
+    {
+      "nome": "bulloni",
+      "facce": 216,
+      "quad": 160,
+      "triangoli_facce": 56,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.7407,
+      "triangoli": 376,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        -0.2648,
+        -0.455,
+        0.4192
+      ],
+      "massimo_m": [
+        -0.1872,
+        -0.445,
+        0.4368
+      ],
+      "dimensioni_m": [
+        0.0777,
+        0.01,
+        0.0177
+      ]
+    },
+    {
+      "nome": "braccio_staffa",
+      "facce": 56,
+      "quad": 48,
+      "triangoli_facce": 8,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.8571,
+      "triangoli": 104,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        -0.2347,
+        -0.5589,
+        0.4008
+      ],
+      "massimo_m": [
+        -0.1826,
+        -0.4417,
+        0.4397
+      ],
+      "dimensioni_m": [
+        0.0521,
+        0.1172,
+        0.0388
+      ]
+    },
+    {
+      "nome": "fondo_spine",
+      "facce": 140,
+      "quad": 112,
+      "triangoli_facce": 28,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.8,
+      "triangoli": 252,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        -0.249,
+        -0.879,
+        0.334
+      ],
+      "massimo_m": [
+        0.037,
+        -0.593,
+        0.344
+      ],
+      "dimensioni_m": [
+        0.286,
+        0.286,
+        0.01
+      ]
+    },
+    {
+      "nome": "spine_sopra",
+      "facce": 1120,
+      "quad": 880,
+      "triangoli_facce": 240,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.7857,
+      "triangoli": 2000,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        -0.4035,
+        -1.07,
+        0.3193
+      ],
+      "massimo_m": [
+        0.2348,
+        -0.4197,
+        0.7308
+      ],
+      "dimensioni_m": [
+        0.6383,
+        0.6504,
+        0.4115
+      ]
+    },
+    {
+      "nome": "spine_sotto",
+      "facce": 504,
+      "quad": 396,
+      "triangoli_facce": 108,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.7857,
+      "triangoli": 900,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        -0.2154,
+        -0.8499,
+        0.0064
+      ],
+      "massimo_m": [
+        0.0219,
+        -0.6137,
+        0.2058
+      ],
+      "dimensioni_m": [
+        0.2373,
+        0.2362,
+        0.1994
+      ]
+    },
+    {
+      "nome": "spine_terra",
+      "facce": 728,
+      "quad": 572,
+      "triangoli_facce": 156,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.7857,
+      "triangoli": 1300,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        -0.1192,
+        -1.203,
+        -0.0045
+      ],
+      "massimo_m": [
+        0.5346,
+        -0.5994,
+        0.0399
+      ],
+      "dimensioni_m": [
+        0.6538,
+        0.6036,
+        0.0444
+      ]
+    },
+    {
+      "nome": "telaio",
+      "facce": 260,
+      "quad": 212,
+      "triangoli_facce": 48,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.8154,
+      "triangoli": 472,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        -0.2266,
+        -0.3651,
+        1.7647
+      ],
+      "massimo_m": [
+        0.5121,
+        0.0221,
+        2.1492
+      ],
+      "dimensioni_m": [
+        0.7387,
+        0.3872,
+        0.3845
+      ]
+    },
+    {
+      "nome": "celle",
+      "facce": 68,
+      "quad": 40,
+      "triangoli_facce": 28,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.5882,
+      "triangoli": 108,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        -0.2053,
+        -0.3434,
+        1.7976
+      ],
+      "massimo_m": [
+        0.4909,
+        -0.011,
+        2.1275
+      ],
+      "dimensioni_m": [
+        0.6961,
+        0.3324,
+        0.33
+      ]
+    },
+    {
+      "nome": "retro_pannello",
+      "facce": 68,
+      "quad": 40,
+      "triangoli_facce": 28,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.5882,
+      "triangoli": 108,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        -0.2054,
+        -0.3362,
+        1.7878
+      ],
+      "massimo_m": [
+        0.4908,
+        -0.001,
+        2.1205
+      ],
+      "dimensioni_m": [
+        0.6962,
+        0.3352,
+        0.3328
+      ]
+    },
+    {
+      "nome": "filo",
+      "facce": 500,
+      "quad": 468,
+      "triangoli_facce": 32,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.936,
+      "triangoli": 968,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        -0.2385,
+        -0.3651,
+        1.755
+      ],
+      "massimo_m": [
+        0.523,
+        0.0276,
+        2.1557
+      ],
+      "dimensioni_m": [
+        0.7616,
+        0.3926,
+        0.4008
+      ]
+    },
+    {
+      "nome": "puntelli",
+      "facce": 52,
+      "quad": 36,
+      "triangoli_facce": 16,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.6923,
+      "triangoli": 88,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        -0.1201,
+        -0.029,
+        1.7322
+      ],
+      "massimo_m": [
+        0.4193,
+        -0.003,
+        2.0728
+      ],
+      "dimensioni_m": [
+        0.5394,
+        0.026,
+        0.3406
+      ]
+    },
+    {
+      "nome": "staffe_tetto",
+      "facce": 104,
+      "quad": 72,
+      "triangoli_facce": 32,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.6923,
+      "triangoli": 176,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        -0.13,
+        -0.342,
+        1.735
+      ],
+      "massimo_m": [
+        0.44,
+        -0.172,
+        1.766
+      ],
+      "dimensioni_m": [
+        0.57,
+        0.17,
+        0.031
+      ]
+    },
+    {
+      "nome": "gancio",
+      "facce": 182,
+      "quad": 174,
+      "triangoli_facce": 8,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.956,
+      "triangoli": 356,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        0.0473,
+        -0.4716,
+        1.5936
+      ],
+      "massimo_m": [
+        0.1548,
+        -0.3302,
+        1.8013
+      ],
+      "dimensioni_m": [
+        0.1075,
+        0.1415,
+        0.2078
+      ]
+    }
+  ],
+  "collisioni_escluse": [],
+  "armatura": false,
+  "non_misurato": [
+    "pezzi volanti",
+    "compenetrazioni"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+ "unita": "centimetri, guarda +Y in Unreal prima del giro di -90 gradi",
+ "scala": 100.0,
+ "misure": [
+  [
+   149.3,
+   52.94,
+   189.25
+  ]
+ ],
+ "triangoli": 47800,
+ "ossa": 71,
+ "clip": {
+  "attesa": {
+   "secondi": 37.0833,
+   "ciclo": true
+  },
+  "vendita": {
+   "secondi": 8.6667,
+   "ciclo": false,
+   "porge_s": 3.533,
+   "riceve_s": 5.1
+  }
+ }
+}

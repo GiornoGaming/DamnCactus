@@ -1,0 +1,15 @@
+  passaggio a parte: il corpo si sposta di 0.04 cm in un fotogramma, prima 0.05
+  passaggio a camminata: il corpo si sposta di 1.17 cm in un fotogramma, prima 1.21
+  passaggio a ferma: il corpo si sposta di 1.13 cm in un fotogramma, prima 1.14
+  passaggio a mangia: il corpo si sposta di 0.04 cm in un fotogramma, prima 0.05
+  passaggio a parte: il corpo si sposta di 0.03 cm in un fotogramma, prima 0.05
+  passaggio a camminata: il corpo si sposta di 1.17 cm in un fotogramma, prima 1.21
+  passaggio a trotto: il corpo si sposta di 1.13 cm in un fotogramma, prima 1.14
+  passaggio a camminata: il corpo si sposta di 3.69 cm in un fotogramma, prima 3.56
+  passaggio a ferma: il corpo si sposta di 1.13 cm in un fotogramma, prima 1.15
+  passaggio a attesa: il corpo si sposta di 0.04 cm in un fotogramma, prima 0.05
+strappo piu' grande nel moto del corpo: 0.56 cm tra un fotogramma e il successivo
+hand_l: scivola al massimo a 6.2 cm/s in appoggio, scende al massimo -0.66 cm rispetto a fermo
+hand_r: scivola al massimo a 3.1 cm/s in appoggio, scende al massimo -1.38 cm rispetto a fermo
+foot_l: scivola al massimo a 15.6 cm/s in appoggio, scende al massimo -0.10 cm rispetto a fermo
+foot_r: scivola al massimo a 12.9 cm/s in appoggio, scende al massimo -0.01 cm rispetto a fermo

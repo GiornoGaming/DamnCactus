@@ -1,0 +1,336 @@
+{
+ "nome": "Mangianastri",
+ "lavoro": "mangianastri_v001",
+ "tipo": "prop",
+ "altezza_m": 0.047,
+ "px_cima": 0,
+ "px_terra": 470,
+ "px_asse": 1300,
+ "px_immagine": 2600,
+ "dettaglio_gioco": 0.8,
+ "risoluzione": 2048,
+ "davanti_mm": 0,
+ "immagini": {},
+ "graffi": 0,
+ "scheggiature": 0,
+ "bordi_fitti": true,
+ "seme": 31,
+ "classi": [
+  {
+   "nome": "Oliva",
+   "tipo": "gomma",
+   "colore": [
+    104,
+    100,
+    78
+   ],
+   "roughness": 0.55,
+   "sporco": 0.4,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.139,
+     0.128,
+     0.074
+    ],
+    "metallo": 0,
+    "rough": 0.55
+   }
+  },
+  {
+   "nome": "Nero",
+   "tipo": "gomma",
+   "colore": [
+    48,
+    46,
+    42
+   ],
+   "roughness": 0.6,
+   "sporco": 0.4,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.025,
+     0.023,
+     0.019
+    ],
+    "metallo": 0,
+    "rough": 0.6
+   }
+  },
+  {
+   "nome": "Griglia",
+   "tipo": "gomma",
+   "colore": [
+    74,
+    72,
+    62
+   ],
+   "roughness": 0.5,
+   "sporco": 0.4,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.066,
+     0.062,
+     0.045
+    ],
+    "metallo": 0,
+    "rough": 0.5
+   }
+  },
+  {
+   "nome": "Tasti",
+   "tipo": "gomma",
+   "colore": [
+    66,
+    64,
+    58
+   ],
+   "roughness": 0.45,
+   "sporco": 0.4,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.051,
+     0.048,
+     0.038
+    ],
+    "metallo": 0,
+    "rough": 0.45
+   }
+  },
+  {
+   "nome": "Rosso",
+   "tipo": "gomma",
+   "colore": [
+    168,
+    52,
+    38
+   ],
+   "roughness": 0.42,
+   "sporco": 0.4,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.399,
+     0.03,
+     0.015
+    ],
+    "metallo": 0,
+    "rough": 0.42
+   }
+  },
+  {
+   "nome": "Cassetta",
+   "tipo": "gomma",
+   "colore": [
+    196,
+    184,
+    154
+   ],
+   "roughness": 0.45,
+   "sporco": 0.4,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.56,
+     0.488,
+     0.33
+    ],
+    "metallo": 0,
+    "rough": 0.45
+   }
+  },
+  {
+   "nome": "Bobine",
+   "tipo": "gomma",
+   "colore": [
+    226,
+    218,
+    200
+   ],
+   "roughness": 0.4,
+   "sporco": 0.4,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.767,
+     0.708,
+     0.586
+    ],
+    "metallo": 0,
+    "rough": 0.4
+   }
+  },
+  {
+   "nome": "Etichetta",
+   "tipo": "gomma",
+   "colore": [
+    228,
+    214,
+    178
+   ],
+   "roughness": 0.85,
+   "sporco": 0.4,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.782,
+     0.68,
+     0.453
+    ],
+    "metallo": 0,
+    "rough": 0.85
+   }
+  },
+  {
+   "nome": "Adesivo",
+   "tipo": "gomma",
+   "colore": [
+    226,
+    206,
+    168
+   ],
+   "roughness": 0.6,
+   "sporco": 0.4,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.767,
+     0.625,
+     0.399
+    ],
+    "metallo": 0,
+    "rough": 0.6
+   }
+  },
+  {
+   "nome": "Acciaio",
+   "tipo": "metallo",
+   "colore": [
+    150,
+    146,
+    140
+   ],
+   "roughness": 0.35,
+   "sporco": 0.5,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.311,
+     0.293,
+     0.267
+    ],
+    "metallo": 0.9,
+    "rough": 0.35
+   }
+  },
+  {
+   "nome": "Gomma",
+   "tipo": "gomma",
+   "colore": [
+    38,
+    36,
+    34
+   ],
+   "roughness": 0.8,
+   "sporco": 0.4,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.015,
+     0.013,
+     0.012
+    ],
+    "metallo": 0,
+    "rough": 0.8
+   }
+  }
+ ],
+ "parti": [
+  {
+   "nome": "BobinaSx",
+   "pezzi": [
+    "bobina_l"
+   ],
+   "perno": [
+    -21.2,
+    14,
+    38.4
+   ],
+   "asse": "Z",
+   "prova": [
+    0,
+    330
+   ]
+  },
+  {
+   "nome": "BobinaDx",
+   "pezzi": [
+    "bobina_r"
+   ],
+   "perno": [
+    21.2,
+    14,
+    38.4
+   ],
+   "asse": "Z",
+   "prova": [
+    0,
+    330
+   ]
+  },
+  {
+   "nome": "Play",
+   "pezzi": [
+    "tasto_play",
+    "orlo1"
+   ],
+   "perno": [
+    -66.5,
+    50,
+    34
+   ],
+   "asse": "X",
+   "prova": [
+    0,
+    5
+   ]
+  }
+ ],
+ "primi_piani": [
+  {
+   "nome": "davanti",
+   "occhio": [
+    -0.12,
+    -0.42,
+    0.3
+   ],
+   "mira": [
+    0,
+    0,
+    0.02
+   ],
+   "lente": 60
+  },
+  {
+   "nome": "cassetta",
+   "occhio": [
+    0.05,
+    -0.16,
+    0.26
+   ],
+   "mira": [
+    0,
+    -0.01,
+    0.04
+   ],
+   "lente": 60
+  }
+ ],
+ "densita": {
+  "etichetta": 3,
+  "adesivo": 3
+ }
+}

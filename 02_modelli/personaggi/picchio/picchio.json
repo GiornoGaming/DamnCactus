@@ -1,0 +1,24 @@
+{
+ "unita": "centimetri, assi di Unreal prima del giro di -90 gradi (il picchio guarda +Y)",
+ "altezza": 45.0,
+ "scala": 28.070840844495418,
+ "tronco": 11.228336337798169,
+ "becco_al_colpo": [
+  0.0,
+  11.565184768164835,
+  32.902640897975644
+ ],
+ "colpi_s": [
+  0.36666666666666664,
+  0.6,
+  0.8333333333333334
+ ],
+ "strappo_s": 1.3166666666666667,
+ "clip": {
+  "volo": 1.33,
+  "posa": 0.93,
+  "attesa": 3.0,
+  "beccata": 1.8,
+  "decollo": 0.73
+ }
+}

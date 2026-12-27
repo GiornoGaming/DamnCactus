@@ -1,0 +1,73 @@
+{
+ "nota": "posizione_cm: in Unreal, dal padre (Y gia' cambiata di segno). corsa_blender: gradi in Blender; il verso in Unreal si prova al primo import. usa: al posto di quel pezzo va il modello indicato, con posizione, quaternione (assi di Unreal) e scala.",
+ "pezzi": {
+  "SM_AspiraspineBocca": {
+   "triangoli": 16600,
+   "materiali": [
+    "Corpo"
+   ]
+  },
+  "SM_AspiraspineBocca_Canna": {
+   "triangoli": 7580,
+   "materiali": [
+    "Corpo"
+   ],
+   "padre": "SM_AspiraspineBocca",
+   "posizione_cm": [
+    0.0,
+    -0.0,
+    20.6
+   ],
+   "asse": null,
+   "corsa_blender": null
+  },
+  "SM_AspiraspineBocca_Spine": {
+   "triangoli": 736,
+   "materiali": [
+    "Corpo"
+   ],
+   "padre": "SM_AspiraspineBocca_Canna",
+   "posizione_cm": [
+    0.0,
+    -0.0,
+    38.4
+   ],
+   "asse": null,
+   "corsa_blender": null
+  },
+  "SM_AspiraspineBocca_Leva": {
+   "triangoli": 896,
+   "materiali": [
+    "Corpo"
+   ],
+   "padre": "SM_AspiraspineBocca",
+   "posizione_cm": [
+    0.0,
+    -2.15,
+    31.5
+   ],
+   "asse": "X",
+   "corsa_blender": [
+    0,
+    -7
+   ]
+  },
+  "SM_AspiraspineBocca_Lancetta": {
+   "triangoli": 392,
+   "materiali": [
+    "Corpo"
+   ],
+   "padre": "SM_AspiraspineBocca",
+   "posizione_cm": [
+    0.0,
+    5.9,
+    33.3
+   ],
+   "asse": "Z",
+   "corsa_blender": [
+    0,
+    260
+   ]
+  }
+ }
+}

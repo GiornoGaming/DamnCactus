@@ -1,0 +1,337 @@
+{
+ "nome": "Decespugliatore",
+ "lavoro": "decespugliatore_v001",
+ "tipo": "prop",
+ "altezza_m": 1.13,
+ "px_cima": 0,
+ "px_terra": 11300,
+ "px_asse": 5650,
+ "px_immagine": 12430,
+ "dettaglio_gioco": 0.9,
+ "risoluzione": 4096,
+ "davanti_mm": 0,
+ "immagini": {},
+ "classi": [
+  {
+   "nome": "Scocca",
+   "tipo": "gomma",
+   "colore": [
+    204,
+    182,
+    78
+   ],
+   "roughness": 0.42,
+   "sporco": 0.5,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.6,
+     0.46,
+     0.075
+    ],
+    "metallo": 0,
+    "rough": 0.42
+   }
+  },
+  {
+   "nome": "Acciaio",
+   "tipo": "metallo",
+   "colore": [
+    176,
+    168,
+    162
+   ],
+   "roughness": 0.34,
+   "sporco": 0.5,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.43,
+     0.39,
+     0.36
+    ],
+    "metallo": 0.8,
+    "rough": 0.35
+   }
+  },
+  {
+   "nome": "Ferro",
+   "tipo": "metallo",
+   "colore": [
+    128,
+    116,
+    108
+   ],
+   "roughness": 0.45,
+   "sporco": 0.6,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.22,
+     0.18,
+     0.15
+    ],
+    "metallo": 0.7,
+    "rough": 0.45
+   }
+  },
+  {
+   "nome": "Gomma",
+   "tipo": "gomma",
+   "colore": [
+    62,
+    58,
+    56
+   ],
+   "roughness": 0.6,
+   "sporco": 0.4,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.048,
+     0.042,
+     0.039
+    ],
+    "metallo": 0,
+    "rough": 0.6
+   }
+  },
+  {
+   "nome": "Nastro",
+   "tipo": "gomma",
+   "colore": [
+    158,
+    158,
+    160
+   ],
+   "roughness": 0.34,
+   "sporco": 0.35,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.349,
+     0.349,
+     0.359
+    ],
+    "metallo": 0.3,
+    "rough": 0.3
+   }
+  },
+  {
+   "nome": "Legno",
+   "tipo": "legno",
+   "colore": [
+    170,
+    122,
+    78
+   ],
+   "roughness": 0.7,
+   "sporco": 0.5,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.4,
+     0.19,
+     0.075
+    ],
+    "metallo": 0,
+    "rough": 0.7
+   }
+  },
+  {
+   "nome": "Plastica",
+   "tipo": "gomma",
+   "colore": [
+    186,
+    184,
+    170
+   ],
+   "roughness": 0.45,
+   "sporco": 0.4,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.49,
+     0.47,
+     0.4
+    ],
+    "metallo": 0,
+    "rough": 0.45
+   }
+  },
+  {
+   "nome": "Rosso",
+   "tipo": "gomma",
+   "colore": [
+    170,
+    44,
+    34
+   ],
+   "roughness": 0.4,
+   "sporco": 0.5,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.4,
+     0.025,
+     0.016
+    ],
+    "metallo": 0,
+    "rough": 0.4
+   }
+  },
+  {
+   "nome": "Spine",
+   "tipo": "legno",
+   "colore": [
+    214,
+    184,
+    126
+   ],
+   "roughness": 0.6,
+   "sporco": 0.2,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.67,
+     0.48,
+     0.21
+    ],
+    "metallo": 0,
+    "rough": 0.6
+   }
+  }
+ ],
+ "graffi": 0,
+ "scheggiature": 0,
+ "bordi_fitti": true,
+ "seme": 28,
+ "parti": [
+  {
+   "nome": "Testina",
+   "pezzi": [
+    "rocchetto",
+    "coste",
+    "occhielli",
+    "fili"
+   ],
+   "perno": [
+    0,
+    -17,
+    976
+   ]
+  },
+  {
+   "nome": "Grilletto",
+   "pezzi": [
+    "grilletto"
+   ],
+   "perno": [
+    0,
+    -20,
+    353
+   ],
+   "asse": "X",
+   "prova": [
+    0,
+    -6
+   ]
+  },
+  {
+   "nome": "Maniglia",
+   "pezzi": [
+    "corda",
+    "maniglia"
+   ],
+   "perno": [
+    -56.2,
+    6,
+    42
+   ]
+  },
+  {
+   "nome": "Spine",
+   "pezzi": [
+    "spine"
+   ],
+   "perno": [
+    0,
+    -17,
+    976
+   ]
+  }
+ ],
+ "primi_piani": [
+  {
+   "nome": "motore",
+   "occhio": [
+    -0.62,
+    -0.85,
+    0.52
+   ],
+   "mira": [
+    0,
+    -0.02,
+    0.13
+   ],
+   "lente": 62
+  },
+  {
+   "nome": "motore_b",
+   "occhio": [
+    0.75,
+    -0.7,
+    0.45
+   ],
+   "mira": [
+    0,
+    -0.02,
+    0.13
+   ],
+   "lente": 62
+  },
+  {
+   "nome": "testa",
+   "occhio": [
+    0.55,
+    -0.95,
+    1.12
+   ],
+   "mira": [
+    0,
+    0.05,
+    0.95
+   ],
+   "lente": 62
+  },
+  {
+   "nome": "testa_sotto",
+   "occhio": [
+    -0.55,
+    0.85,
+    1.35
+   ],
+   "mira": [
+    0,
+    0.04,
+    0.96
+   ],
+   "lente": 62
+  },
+  {
+   "nome": "impugnatura",
+   "occhio": [
+    0.75,
+    -0.55,
+    0.55
+   ],
+   "mira": [
+    0,
+    -0.02,
+    0.46
+   ],
+   "lente": 50
+  }
+ ],
+ "foto_parti": []
+}

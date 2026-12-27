@@ -1,0 +1,31 @@
+{
+ "ao": "{'FINISHED'}",
+ "ao_su": "OPTIX",
+ "sovrapposti_pct": 0.002,
+ "problemi": {},
+ "sepolte": 238,
+ "area": 0.512,
+ "verdetto": "['6 flipped UV faces', 'coverage 51% < 70% (Gambrell >70, Huge Menace 75% studio minimum)', 'island gap 6.0 px < required 8 px (res/128)', 'texel density spread between islands 3.33 (> 1.25; Gambrell: 10-20% is invisible)', '7024 hard edges inside islands (bake seams): seam them or smooth them', 'islands smaller than 4x4 px: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]']",
+ "qa": {
+  "tex_res": 4096,
+  "faces": 23602,
+  "islands": 954,
+  "td_px_per_m": 554.7,
+  "td_face_spread_p95_p05": 3.39,
+  "td_island_spread_p95_p05": 3.33,
+  "angle_err_mean_deg": 3.16,
+  "angle_err_p95_deg": 10.52,
+  "area_stretch_p95_log2": 4.86,
+  "flipped_faces": 6,
+  "zero_area_faces": 0,
+  "overlap_px_pct": 0.002,
+  "overlapping_island_pairs": 0,
+  "faces_crossing_tiles": 0,
+  "min_gap_px": 6.0,
+  "gap_required_px": 8,
+  "sharp_edges_not_on_seams": 7024,
+  "flat_shaded_share": 0.0,
+  "mirror_stacked_hint": false
+ },
+ "tri": 42754
+}

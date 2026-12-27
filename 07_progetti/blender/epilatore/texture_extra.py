@@ -1,0 +1,13 @@
+"""Plastica crema ingiallita con le giunte dei gusci, etichetta rosa consumata, sporco di terra; nastro argentato; testina bianca e acciaio."""
+cr, rs, vi, te, ac, na, sc_ = (cl == classe(k) for k in ("Crema", "Rosa", "Viola", "Testina", "Acciaio", "Nastro", "Scuro")); T_ = lambda m, c, t: mix(C, lin(np.array(c, float)), m * np.clip(t, 0, 1)); mx, mz = pos[:, 0] * 1e4, Z * 1e4; dav = nor[:, 1] < -.25; cor = ob == nomi.index("corpo")
+C = np.where(cr[:, None], lin(np.array([[236, 214, 190.]])) * (1 + .10 * (largo - .5) + .04 * (fine - .5))[:, None], C); C = T_(cr, (222, 176, 150), sm(330, 480, np.abs(mx)) * .45 + sm(420, 60, mz) * .40); g2, g3 = fbm(pr, 70, 73, 4), fbm(pr, 600, 77, 3)
+def riga(d, w=2.6): return sm(w, w * .35, np.abs(d))      # giunta larga circa mezzo millimetro
+testa_ = riga(mz - (1165 - 37 * np.cos(np.clip(mx / 480, -1, 1) * np.pi / 2))); lati_ = riga(np.abs(mx) - (324 + (1337 - mz) * .045)) * (mz > 490) * dav
+el = np.hypot(mx / 362, (mz - 490) / 232); fondo_ = riga((el - 1) * 260) * (mz <= 490) * dav; giunte = np.maximum(np.maximum(testa_, lati_), fondo_) * cor; C = T_(cr, (104, 72, 62), giunte * .85)
+dx, dz = (mx + 20) / 150, (mz - 366) / 74; eti = (np.abs(dx) ** 5 + np.abs(dz) ** (2 + 3 * (dz < 0))) ** .2; bordo_ = .06 * (g3 - .5) * 3; et = sm(1.03, .95, eti + bordo_) * (.70 + .3 * (g2 < .55)); righe_ = sm(.52, .60, g3) * (np.abs(mz - 462) < 14) * (np.abs(mx + 20) < 120) * (np.sin(mz * .55) > .1)
+C = T_(cr & cor & dav, (222, 150, 178), np.maximum(et * .85, righe_ * .55))
+C = T_(cr, (168, 118, 84), sm(.56, .84, g2 + .30 * (g3 - .5) + .03 * sm(500, 50, mz)) * .36); C = T_(cr, (150, 104, 80), sm(.80, .40, ao) * .45); C = T_(cr, (248, 234, 216), sm(.0009, .0001, dist) * .4)
+C = np.where(rs[:, None], lin(np.array([[208, 122, 150.]])) * (.88 + .24 * largo)[:, None], C); C = np.where(vi[:, None], lin(np.array([[196, 130, 188.]])) * (.88 + .24 * largo)[:, None], C); C = T_(vi, (226, 176, 196), sm(95, 20, np.hypot(mx, mz - 892)) * .55); C = T_(rs | vi, (140, 90, 90), sm(.62, .78, g2) * .4)
+C = np.where(te[:, None], lin(np.array([[240, 230, 216.]])) * (.9 + .15 * medio)[:, None], C); C = T_(te | ac, (92, 62, 50), sm(.85, .35, ao) * .75); C = T_(ac, (120, 84, 64), sm(.52, .72, g2) * .4)
+grinze = np.maximum(sm(.60, .80, fbm(pr * [.35, .35, 2.4], 150, 51, 3)), sm(.62, .80, fbm((pos @ np.array([[.8, 0, .6], [0, 1, 0], [-.6, 0, .8]])) * [.25, .6, 2.2], 170, 53, 3))); C = np.where(na[:, None], lin(np.array([[160, 160, 164.]])) * (.86 + .30 * largo + .05 * fine)[:, None], C); C = T_(na, (112, 110, 114), grinze * .38); C = T_(na, (216, 214, 210), sm(.54, .74, fbm(pr, 65, 55, 3)) * .55); C = T_(na, (118, 88, 70), sm(.0012, .0002, dist) * .45)
+sporco = np.where(na, sporco * .4, sporco * .55)

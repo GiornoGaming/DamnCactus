@@ -1,0 +1,74 @@
+{
+ "nome": "Pettine",
+ "lavoro": "pettine_v001",
+ "tipo": "prop",
+ "altezza_m": 0.2,
+ "px_cima": 0,
+ "px_terra": 2000,
+ "px_asse": 1000,
+ "px_immagine": 2200,
+ "dettaglio_gioco": 0.9,
+ "risoluzione": 2048,
+ "davanti_mm": 0,
+ "immagini": {},
+ "classi": [
+  {
+   "nome": "Acciaio",
+   "tipo": "metallo",
+   "colore": [
+    134,
+    132,
+    138
+   ],
+   "roughness": 0.42,
+   "sporco": 0.5,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.243,
+     0.235,
+     0.259
+    ],
+    "metallo": 0.7,
+    "rough": 0.4
+   },
+   "usura": 0,
+   "usura_base": 0.0002
+  }
+ ],
+ "graffi": 0,
+ "scheggiature": 0,
+ "seme": 14,
+ "cuciture_gradi": {},
+ "primi_piani": [
+  {
+   "nome": "denti",
+   "occhio": [
+    -0.16,
+    -0.24,
+    0.24
+   ],
+   "mira": [
+    -0.01,
+    0,
+    0.15
+   ],
+   "lente": 85
+  },
+  {
+   "nome": "manico",
+   "occhio": [
+    0.14,
+    -0.26,
+    0.12
+   ],
+   "mira": [
+    0.005,
+    0,
+    0.05
+   ],
+   "lente": 85
+  }
+ ],
+ "bordi_fitti": true
+}

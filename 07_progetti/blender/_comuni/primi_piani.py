@@ -1,0 +1,10 @@
+"""Primi piani di un personaggio in posa. blender -b <anim.blend> --factory-startup -P primi_piani.py -- <Nome> <uscita.jpg> "clip:fotogramma:x,y,z:largo:azimut:altezza" ...   (azimut 0 = da davanti, -90 = dalla sua destra)"""
+import bpy,sys,math,numpy as np,tempfile
+from mathutils import Vector
+N,O,*V=sys.argv[sys.argv.index("--")+1:]; sc=bpy.context.scene; ob=bpy.data.objects[f"SK_{N}_Rig"]; T=tempfile.mkdtemp(); S=560; r=sc.render; r.engine="BLENDER_EEVEE"; r.resolution_x=r.resolution_y=S; sc.view_settings.view_transform="Standard"; r.image_settings.file_format="PNG"
+w=bpy.data.worlds.new("w"); sc.world=w; w.use_nodes=True; g=next(x for x in w.node_tree.nodes if x.type=="BACKGROUND"); g.inputs[0].default_value=(.75,.8,.9,1); c=bpy.data.cameras.new("c"); cam=bpy.data.objects.new("c",c); sc.collection.objects.link(cam); sc.camera=cam; c.clip_start=.005; c.angle=math.radians(24); l=bpy.data.lights.new("l","SUN"); l.energy=3; o=bpy.data.objects.new("l",l); sc.collection.objects.link(o); o.parent=cam; o.rotation_euler=(math.radians(-35),math.radians(30),0); fs=[]
+for i,v in enumerate(V):
+    n,f,p,la,az,el=v.split(":"); a=bpy.data.actions[f"A_{N}_{n}"]; ob.animation_data.action=a; ob.animation_data.action_slot=a.slots[0]; sc.frame_set(int(f)); x,e=math.radians(float(az)),math.radians(float(el)); q=Vector((math.sin(x)*math.cos(e),-math.cos(x)*math.cos(e),math.sin(e))); m=ob.pose.bones[p].head if p in ob.pose.bones else Vector([float(t) for t in p.split(",")]); cam.location=m+q*float(la)/2/math.tan(math.radians(12)); cam.rotation_euler=(-q).to_track_quat("-Z","Y").to_euler(); r.filepath=f"{T}/{i}.png"; bpy.ops.render.render(write_still=True); fs.append(r.filepath)
+co=min(4,len(fs)); ri=-(-len(fs)//co); t=np.ones((ri*S,co*S,4),"f4")
+for i,f in enumerate(fs): im=bpy.data.images.load(f); q=np.empty(S*S*4,"f4"); im.pixels.foreach_get(q); y,x=i//co,i%co; t[(ri-1-y)*S:(ri-y)*S,x*S:(x+1)*S]=q.reshape(S,S,4)
+u=bpy.data.images.new("u",co*S,ri*S); u.pixels.foreach_set(t.ravel()); u.filepath_raw=O; u.file_format="JPEG"; u.save(); print("PRIMI",O)

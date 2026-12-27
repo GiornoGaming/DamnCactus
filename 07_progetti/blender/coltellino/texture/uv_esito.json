@@ -1,0 +1,31 @@
+{
+ "ao": "{'FINISHED'}",
+ "ao_su": "OPTIX",
+ "sovrapposti_pct": 0.0,
+ "problemi": {},
+ "sepolte": 13,
+ "area": 0.413,
+ "verdetto": "['coverage 41% < 70% (Gambrell >70, Huge Menace 75% studio minimum)', '2164 hard edges inside islands (bake seams): seam them or smooth them', 'islands smaller than 4x4 px: [17, 18, 23, 24, 25, 26, 27, 28, 29, 37, 38, 49, 55]']",
+ "qa": {
+  "tex_res": 2048,
+  "faces": 5242,
+  "islands": 57,
+  "td_px_per_m": 6618.9,
+  "td_face_spread_p95_p05": 1.18,
+  "td_island_spread_p95_p05": 1.0,
+  "angle_err_mean_deg": 2.55,
+  "angle_err_p95_deg": 11.81,
+  "area_stretch_p95_log2": 3.46,
+  "flipped_faces": 0,
+  "zero_area_faces": 0,
+  "overlap_px_pct": 0.0,
+  "overlapping_island_pairs": 0,
+  "faces_crossing_tiles": 0,
+  "min_gap_px": 7.0,
+  "gap_required_px": 8,
+  "sharp_edges_not_on_seams": 2164,
+  "flat_shaded_share": 0.0,
+  "mirror_stacked_hint": false
+ },
+ "tri": 9130
+}

@@ -1,0 +1,31 @@
+{
+ "ao": "{'FINISHED'}",
+ "ao_su": "OPTIX",
+ "sovrapposti_pct": 0.0,
+ "problemi": {},
+ "sepolte": 5,
+ "area": 0.741,
+ "verdetto": "['texel density spread between islands 3.33 (> 1.25; Gambrell: 10-20% is invisible)', '843 hard edges inside islands (bake seams): seam them or smooth them']",
+ "qa": {
+  "tex_res": 2048,
+  "faces": 5751,
+  "islands": 40,
+  "td_px_per_m": 5833.3,
+  "td_face_spread_p95_p05": 3.74,
+  "td_island_spread_p95_p05": 3.33,
+  "angle_err_mean_deg": 1.93,
+  "angle_err_p95_deg": 8.36,
+  "area_stretch_p95_log2": 3.5,
+  "flipped_faces": 0,
+  "zero_area_faces": 0,
+  "overlap_px_pct": 0.0,
+  "overlapping_island_pairs": 0,
+  "faces_crossing_tiles": 0,
+  "min_gap_px": 7.0,
+  "gap_required_px": 8,
+  "sharp_edges_not_on_seams": 843,
+  "flat_shaded_share": 0.0,
+  "mirror_stacked_hint": false
+ },
+ "tri": 10682
+}

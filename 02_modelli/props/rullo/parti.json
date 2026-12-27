@@ -1,0 +1,42 @@
+{
+ "nota": "posizione_cm: in Unreal, dal padre (Y gia' cambiata di segno). corsa_blender: gradi in Blender; il verso in Unreal si prova al primo import. usa: al posto di quel pezzo va il modello indicato, con posizione, quaternione (assi di Unreal) e scala.",
+ "pezzi": {
+  "SM_Rullo": {
+   "triangoli": 2760,
+   "materiali": [
+    "Corpo"
+   ]
+  },
+  "SM_Rullo_Rullo": {
+   "triangoli": 3344,
+   "materiali": [
+    "Corpo"
+   ],
+   "padre": "SM_Rullo",
+   "posizione_cm": [
+    -2.0,
+    -0.0,
+    23.4
+   ],
+   "asse": "X",
+   "corsa_blender": [
+    0,
+    330
+   ]
+  },
+  "SM_Rullo_Colla": {
+   "triangoli": 4578,
+   "materiali": [
+    "Corpo"
+   ],
+   "padre": "SM_Rullo_Rullo",
+   "posizione_cm": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "asse": null,
+   "corsa_blender": null
+  }
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "nota": "posizione_cm: in Unreal, dal padre (Y gia' cambiata di segno). corsa_blender: gradi in Blender; il verso in Unreal si prova al primo import. usa: al posto di quel pezzo va il modello indicato, con posizione, quaternione (assi di Unreal) e scala.",
+ "pezzi": {
+  "SM_Mangianastri": {
+   "triangoli": 14855,
+   "materiali": [
+    "Corpo"
+   ]
+  },
+  "SM_Mangianastri_BobinaSx": {
+   "triangoli": 832,
+   "materiali": [
+    "Corpo"
+   ],
+   "padre": "SM_Mangianastri",
+   "posizione_cm": [
+    -2.12,
+    1.4,
+    3.84
+   ],
+   "asse": "Z",
+   "corsa_blender": [
+    0,
+    330
+   ]
+  },
+  "SM_Mangianastri_BobinaDx": {
+   "triangoli": 832,
+   "materiali": [
+    "Corpo"
+   ],
+   "padre": "SM_Mangianastri",
+   "posizione_cm": [
+    2.12,
+    1.4,
+    3.84
+   ],
+   "asse": "Z",
+   "corsa_blender": [
+    0,
+    330
+   ]
+  },
+  "SM_Mangianastri_Play": {
+   "triangoli": 372,
+   "materiali": [
+    "Corpo"
+   ],
+   "padre": "SM_Mangianastri",
+   "posizione_cm": [
+    -6.65,
+    5.0,
+    3.4
+   ],
+   "asse": "X",
+   "corsa_blender": [
+    0,
+    5
+   ]
+  }
+ }
+}
