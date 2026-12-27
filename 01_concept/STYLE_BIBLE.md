@@ -21,7 +21,7 @@ Vale la mano della scena chiave: una sola mano che entra da destra, pelle bruna,
 |---|---|---|
 | Arancio carcere | la pena | macchinette, cavigliera |
 | Nero | il venditore | solo lui |
-| Strisce rosse e crema | Konver | mongolfiera, stoffe, resti del circo |
+| Strisce rosse e crema | Konver | mongolfiera, stoffe, resti del circo. Il rosso pieno si può usare sugli attrezzi, ma mai insieme alla crema |
 
 ### Riferimento
 Drink the Ocean (Fizzbox): camera, attrezzo in primo piano, forme e inquadratura pulita. Le sue immagini non si mandano al generatore: si descrive a parole.
@@ -43,6 +43,6 @@ File in `_bibbia/`. Si aggiunge solo dopo approvazione esplicita.
 Le otto immagini del giro 2 sono approvate come concept dei loro asset e restano nelle loro cartelle. Nella bibbia resta solo la scena chiave, perché ogni immagine messa qui viene allegata a tutte le richieste.
 
 ## Modello e impostazioni
-- Modello: Nano Banana Pro (`gemini-3-pro-image`), da `_tools/concept.py`
+- Modello: Nano Banana 3 (`gemini-nano-banana-3`), da `_tools/concept.py`
 - Risoluzione: 2K
 - Formato: 16:9; 3:4 per la macchinetta

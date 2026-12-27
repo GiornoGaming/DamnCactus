@@ -1,5 +1,5 @@
 """Pelle del cactus a botte: i colori di AssetFurnace, ripuliti e raddrizzati sulle nostre coste.
-Uso: <python con numpy e cv2> pelle.py      (va bene quello di AssetFurnace)
+Uso: <python con numpy e cv2> pelle.py
 Ingresso: sorgenti/pelle_furnace_svolta.npz = il modello di Furnace guardato dal suo asse, un raggio per punto (righe dal basso, colonne = angolo).
 Passi: 1 segue le creste  2 toglie spine e buchi  3 toglie luce e ombre dipinte  4 raddrizza: una colonna = una posizione sulla costa  5 grana e rilievo
 Esce: texture/T_CactusBotte_BC.png, _N.png (DirectX), _ORM.png e sorgenti/creste.npz (angoli delle creste, letti da crea_botte.py)"""

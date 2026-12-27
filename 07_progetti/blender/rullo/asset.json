@@ -1,0 +1,188 @@
+{
+ "nome": "Rullo",
+ "lavoro": "rullo_v001",
+ "tipo": "prop",
+ "altezza_m": 0.262,
+ "px_cima": 0,
+ "px_terra": 2620,
+ "px_asse": 1310,
+ "px_immagine": 2882,
+ "dettaglio_gioco": 0.9,
+ "risoluzione": 2048,
+ "davanti_mm": 0,
+ "immagini": {},
+ "classi": [
+  {
+   "nome": "Rosso",
+   "tipo": "gomma",
+   "colore": [
+    196,
+    62,
+    44
+   ],
+   "roughness": 0.42,
+   "sporco": 0.5,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.56,
+     0.045,
+     0.021
+    ],
+    "metallo": 0,
+    "rough": 0.4
+   }
+  },
+  {
+   "nome": "Ferro",
+   "tipo": "metallo",
+   "colore": [
+    168,
+    160,
+    154
+   ],
+   "roughness": 0.36,
+   "sporco": 0.4,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.399,
+     0.359,
+     0.33
+    ],
+    "metallo": 0.8,
+    "rough": 0.35
+   }
+  },
+  {
+   "nome": "Nastro",
+   "tipo": "gomma",
+   "colore": [
+    158,
+    158,
+    160
+   ],
+   "roughness": 0.32,
+   "sporco": 0.35,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.349,
+     0.349,
+     0.359
+    ],
+    "metallo": 0.3,
+    "rough": 0.3
+   }
+  },
+  {
+   "nome": "Lana",
+   "tipo": "legno",
+   "colore": [
+    222,
+    198,
+    148
+   ],
+   "roughness": 0.95,
+   "sporco": 0.3,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.737,
+     0.573,
+     0.302
+    ],
+    "metallo": 0,
+    "rough": 0.95
+   }
+  },
+  {
+   "nome": "Colla",
+   "tipo": "gomma",
+   "colore": [
+    206,
+    152,
+    42
+   ],
+   "roughness": 0.12,
+   "sporco": 0.05,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.625,
+     0.32,
+     0.019
+    ],
+    "metallo": 0,
+    "rough": 0.12
+   }
+  }
+ ],
+ "graffi": 0,
+ "scheggiature": 0,
+ "bordi_fitti": true,
+ "seme": 21,
+ "parti": [
+  {
+   "nome": "Rullo",
+   "pezzi": [
+    "lana",
+    "tappo_dx",
+    "tappo_sx"
+   ],
+   "perno": [
+    -20,
+    0,
+    234
+   ],
+   "asse": "X",
+   "prova": [
+    0,
+    330
+   ]
+  },
+  {
+   "nome": "Colla",
+   "pezzi": [
+    "colla",
+    "gocce"
+   ],
+   "padre": "Rullo",
+   "perno": [
+    -20,
+    0,
+    234
+   ]
+  }
+ ],
+ "primi_piani": [
+  {
+   "nome": "colla",
+   "occhio": [
+    -0.16,
+    -0.42,
+    0.33
+   ],
+   "mira": [
+    -0.03,
+    0,
+    0.225
+   ],
+   "lente": 70
+  },
+  {
+   "nome": "manico",
+   "occhio": [
+    0.12,
+    -0.36,
+    0.12
+   ],
+   "mira": [
+    0,
+    0,
+    0.075
+   ],
+   "lente": 75
+  }
+ ]
+}

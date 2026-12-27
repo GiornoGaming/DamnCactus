@@ -1,0 +1,217 @@
+{
+ "nome": "Epilatore",
+ "lavoro": "epilatore_v001",
+ "tipo": "prop",
+ "altezza_m": 0.136,
+ "px_cima": 0,
+ "px_terra": 1360,
+ "px_asse": 680,
+ "px_immagine": 1496,
+ "dettaglio_gioco": 0.9,
+ "risoluzione": 2048,
+ "davanti_mm": 0,
+ "immagini": {},
+ "classi": [
+  {
+   "nome": "Crema",
+   "tipo": "gomma",
+   "colore": [
+    232,
+    208,
+    184
+   ],
+   "roughness": 0.4,
+   "sporco": 0.5,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.812,
+     0.639,
+     0.488
+    ],
+    "metallo": 0,
+    "rough": 0.4
+   }
+  },
+  {
+   "nome": "Rosa",
+   "tipo": "gomma",
+   "colore": [
+    206,
+    122,
+    150
+   ],
+   "roughness": 0.35,
+   "sporco": 0.3,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.625,
+     0.198,
+     0.311
+    ],
+    "metallo": 0,
+    "rough": 0.35
+   }
+  },
+  {
+   "nome": "Viola",
+   "tipo": "gomma",
+   "colore": [
+    190,
+    126,
+    184
+   ],
+   "roughness": 0.35,
+   "sporco": 0.3,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.523,
+     0.212,
+     0.488
+    ],
+    "metallo": 0,
+    "rough": 0.35
+   }
+  },
+  {
+   "nome": "Testina",
+   "tipo": "gomma",
+   "colore": [
+    236,
+    226,
+    212
+   ],
+   "roughness": 0.4,
+   "sporco": 0.6,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.843,
+     0.767,
+     0.666
+    ],
+    "metallo": 0,
+    "rough": 0.4
+   }
+  },
+  {
+   "nome": "Acciaio",
+   "tipo": "metallo",
+   "colore": [
+    176,
+    170,
+    166
+   ],
+   "roughness": 0.3,
+   "sporco": 0.5,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.442,
+     0.41,
+     0.389
+    ],
+    "metallo": 0.9,
+    "rough": 0.3
+   }
+  },
+  {
+   "nome": "Nastro",
+   "tipo": "gomma",
+   "colore": [
+    158,
+    158,
+    160
+   ],
+   "roughness": 0.32,
+   "sporco": 0.35,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.349,
+     0.349,
+     0.359
+    ],
+    "metallo": 0.3,
+    "rough": 0.3
+   }
+  },
+  {
+   "nome": "Scuro",
+   "tipo": "gomma",
+   "colore": [
+    62,
+    52,
+    56
+   ],
+   "roughness": 0.6,
+   "sporco": 0.3,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.045,
+     0.03,
+     0.036
+    ],
+    "metallo": 0,
+    "rough": 0.6
+   }
+  }
+ ],
+ "graffi": 0,
+ "scheggiature": 0,
+ "bordi_fitti": true,
+ "seme": 23,
+ "parti": [
+  {
+   "nome": "Testina",
+   "pezzi": [
+    "rulli",
+    "pinzette",
+    "asse"
+   ],
+   "perno": [
+    0,
+    7.5,
+    129.8
+   ],
+   "asse": "X",
+   "prova": [
+    0,
+    330
+   ]
+  }
+ ],
+ "primi_piani": [
+  {
+   "nome": "testina",
+   "occhio": [
+    0.08,
+    -0.26,
+    0.24
+   ],
+   "mira": [
+    0,
+    0,
+    0.115
+   ],
+   "lente": 80
+  },
+  {
+   "nome": "lato",
+   "occhio": [
+    0.24,
+    -0.2,
+    0.12
+   ],
+   "mira": [
+    0.01,
+    0,
+    0.07
+   ],
+   "lente": 70
+  }
+ ]
+}

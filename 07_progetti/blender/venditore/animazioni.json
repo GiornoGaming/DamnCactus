@@ -1,0 +1,18 @@
+{
+ "clip": {
+  "attesa": {
+   "fotogrammi": 2225,
+   "secondi": 37.0833,
+   "ciclo": true,
+   "zampa_manca": 0
+  },
+  "vendita": {
+   "fotogrammi": 520,
+   "secondi": 8.6667,
+   "ciclo": false,
+   "zampa_manca": 0,
+   "porge_s": 3.533,
+   "riceve_s": 5.1
+  }
+ }
+}

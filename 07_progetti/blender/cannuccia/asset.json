@@ -1,0 +1,68 @@
+{
+ "nome": "Cannuccia",
+ "lavoro": "cannuccia_v001",
+ "tipo": "prop",
+ "altezza_m": 0.28,
+ "px_cima": 0,
+ "px_terra": 2800,
+ "px_asse": 1400,
+ "px_immagine": 3080,
+ "dettaglio_gioco": 0.9,
+ "risoluzione": 2048,
+ "davanti_mm": 0,
+ "immagini": {},
+ "classi": [
+  {
+   "nome": "Carta",
+   "tipo": "vetro",
+   "colore": [
+    240,
+    202,
+    96
+   ],
+   "roughness": 0.55,
+   "sporco": 0.5,
+   "vista": {
+    "colore": [
+     0.86,
+     0.58,
+     0.11
+    ],
+    "rough": 0.55
+   }
+  }
+ ],
+ "graffi": 0,
+ "scheggiature": 0,
+ "seme": 11,
+ "primi_piani": [
+  {
+   "nome": "piega",
+   "occhio": [
+    -0.16,
+    -0.42,
+    0.36
+   ],
+   "mira": [
+    0.015,
+    0,
+    0.232
+   ],
+   "lente": 110
+  },
+  {
+   "nome": "fondo",
+   "occhio": [
+    -0.12,
+    -0.36,
+    -0.06
+   ],
+   "mira": [
+    0,
+    0,
+    0.03
+   ],
+   "lente": 110
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+eq=saturation=1.22:contrast=1.04

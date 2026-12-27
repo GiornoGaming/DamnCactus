@@ -1,0 +1,246 @@
+{
+ "nome": "Aspiraspine",
+ "lavoro": "aspiraspine_v001",
+ "tipo": "prop",
+ "altezza_m": 0.32,
+ "px_cima": 0,
+ "px_terra": 3200,
+ "px_asse": 1600,
+ "px_immagine": 3520,
+ "dettaglio_gioco": 0.9,
+ "risoluzione": 4096,
+ "davanti_mm": 0,
+ "immagini": {},
+ "classi": [
+  {
+   "nome": "Acciaio",
+   "tipo": "metallo",
+   "colore": [
+    176,
+    168,
+    162
+   ],
+   "roughness": 0.34,
+   "sporco": 0.5,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.43,
+     0.39,
+     0.36
+    ],
+    "metallo": 0.8,
+    "rough": 0.35
+   }
+  },
+  {
+   "nome": "Ferro",
+   "tipo": "metallo",
+   "colore": [
+    128,
+    116,
+    108
+   ],
+   "roughness": 0.45,
+   "sporco": 0.6,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.22,
+     0.18,
+     0.15
+    ],
+    "metallo": 0.7,
+    "rough": 0.45
+   }
+  },
+  {
+   "nome": "Tubo",
+   "tipo": "metallo",
+   "colore": [
+    118,
+    106,
+    102
+   ],
+   "roughness": 0.42,
+   "sporco": 0.5,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.18,
+     0.145,
+     0.135
+    ],
+    "metallo": 0.7,
+    "rough": 0.4
+   }
+  },
+  {
+   "nome": "Nastro",
+   "tipo": "gomma",
+   "colore": [
+    158,
+    158,
+    160
+   ],
+   "roughness": 0.34,
+   "sporco": 0.35,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.349,
+     0.349,
+     0.359
+    ],
+    "metallo": 0.3,
+    "rough": 0.3
+   }
+  },
+  {
+   "nome": "Nero",
+   "tipo": "gomma",
+   "colore": [
+    52,
+    50,
+    48
+   ],
+   "roughness": 0.6,
+   "sporco": 0.4,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.035,
+     0.032,
+     0.03
+    ],
+    "metallo": 0,
+    "rough": 0.6
+   }
+  },
+  {
+   "nome": "Rosso",
+   "tipo": "gomma",
+   "colore": [
+    170,
+    44,
+    34
+   ],
+   "roughness": 0.4,
+   "sporco": 0.5,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.4,
+     0.025,
+     0.016
+    ],
+    "metallo": 0,
+    "rough": 0.4
+   }
+  },
+  {
+   "nome": "Cuoio",
+   "tipo": "legno",
+   "colore": [
+    104,
+    62,
+    44
+   ],
+   "roughness": 0.7,
+   "sporco": 0.5,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.138,
+     0.048,
+     0.025
+    ],
+    "metallo": 0,
+    "rough": 0.7
+   }
+  },
+  {
+   "nome": "Spine",
+   "tipo": "legno",
+   "colore": [
+    214,
+    184,
+    126
+   ],
+   "roughness": 0.6,
+   "sporco": 0.2,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.67,
+     0.48,
+     0.21
+    ],
+    "metallo": 0,
+    "rough": 0.6
+   }
+  }
+ ],
+ "graffi": 0,
+ "scheggiature": 0,
+ "bordi_fitti": true,
+ "seme": 24,
+ "parti": [
+  {
+   "nome": "Spine",
+   "pezzi": [
+    "letto",
+    "spine"
+   ],
+   "perno": [
+    -25.5,
+    0,
+    144
+   ]
+  }
+ ],
+ "primi_piani": [
+  {
+   "nome": "cassetta",
+   "occhio": [
+    -0.1,
+    -0.62,
+    0.36
+   ],
+   "mira": [
+    -0.02,
+    -0.03,
+    0.17
+   ],
+   "lente": 70
+  },
+  {
+   "nome": "bombola",
+   "occhio": [
+    0.42,
+    -0.5,
+    0.3
+   ],
+   "mira": [
+    0.05,
+    0,
+    0.17
+   ],
+   "lente": 62
+  },
+  {
+   "nome": "dietro",
+   "occhio": [
+    -0.4,
+    0.55,
+    0.34
+   ],
+   "mira": [
+    -0.01,
+    0,
+    0.16
+   ],
+   "lente": 60
+  }
+ ]
+}

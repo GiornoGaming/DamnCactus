@@ -1,0 +1,127 @@
+{
+ "nome": "Rasoio",
+ "lavoro": "rasoio_v001",
+ "tipo": "prop",
+ "altezza_m": 0.27,
+ "px_cima": 0,
+ "px_terra": 1800,
+ "px_asse": 900,
+ "px_immagine": 1980,
+ "dettaglio_gioco": 0.9,
+ "risoluzione": 2048,
+ "davanti_mm": 0,
+ "immagini": {},
+ "classi": [
+  {
+   "nome": "Acciaio",
+   "tipo": "metallo",
+   "colore": [
+    170,
+    164,
+    160
+   ],
+   "roughness": 0.34,
+   "sporco": 0.4,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.41,
+     0.379,
+     0.359
+    ],
+    "metallo": 0.8,
+    "rough": 0.35
+   }
+  },
+  {
+   "nome": "Lama",
+   "tipo": "metallo",
+   "colore": [
+    206,
+    206,
+    206
+   ],
+   "roughness": 0.2,
+   "sporco": 0.15,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.625,
+     0.625,
+     0.625
+    ],
+    "metallo": 0.9,
+    "rough": 0.2
+   }
+  },
+  {
+   "nome": "Scuro",
+   "tipo": "metallo",
+   "colore": [
+    60,
+    52,
+    48
+   ],
+   "roughness": 0.6,
+   "sporco": 0.3,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.041,
+     0.03,
+     0.025
+    ],
+    "metallo": 0.5,
+    "rough": 0.6
+   }
+  }
+ ],
+ "graffi": 0,
+ "scheggiature": 0,
+ "bordi_fitti": true,
+ "seme": 22,
+ "primi_piani": [
+  {
+   "nome": "testa",
+   "occhio": [
+    0.1125,
+    -0.2625,
+    0.2325
+   ],
+   "mira": [
+    0.0,
+    0.0,
+    0.249
+   ],
+   "lente": 60
+  },
+  {
+   "nome": "lama",
+   "occhio": [
+    -0.12,
+    0.165,
+    0.3525
+   ],
+   "mira": [
+    0.0,
+    0.0,
+    0.255
+   ],
+   "lente": 50
+  },
+  {
+   "nome": "manico",
+   "occhio": [
+    0.105,
+    -0.255,
+    0.1125
+   ],
+   "mira": [
+    0.0,
+    0.0,
+    0.0825
+   ],
+   "lente": 55
+  }
+ ]
+}

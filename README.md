@@ -11,6 +11,8 @@ Un gioco fatto in diretta per la serie YouTube **"Creo il mio gioco in IA"** di 
 2. Doppio clic su `PREPARA.bat`: ti dice quali pacchetti gratuiti prendere su Fab, con anteprima e link.
 3. Presi i pacchetti, rilancia `PREPARA.bat`: rifà da solo le nostre modifiche. Quando dice "Tutto pronto", apri il progetto e premi Play.
 
+Il livello `L_Vetrina` raccoglie tutti i modelli in un posto solo, da girare a piedi. Qui il venditore resta fermo in posa: i suoi movimenti derivano da animazioni che non possiamo ridistribuire (`00_design/TERZI.md`).
+
 ## Partecipare
 Leggi [`CONTRIBUTING.md`](CONTRIBUTING.md). In breve:
 1. clona `giochi` e, dentro, questo repository;
@@ -19,7 +21,7 @@ Leggi [`CONTRIBUTING.md`](CONTRIBUTING.md). In breve:
 4. chiudi il passaggio con il cancello (`_tools/cancello.ps1`) e apri una PR con l'esito allegato, firmando i commit (`git commit -s`).
 
 ## Fatto con l'IA
-Parte di concept, modelli e testi è fatta con strumenti di intelligenza artificiale (per esempio Nano Banana per i concept, Tripo per i modelli), poi lavorata a mano: retopologia, UV, texture, rig, scelte. Strumento, piano e data di ogni asset sono in `01_concept/PROMPT_LOG.md` e nelle PR.
+Parte di concept, modelli e testi è fatta con strumenti di intelligenza artificiale (per esempio Nano Banana per i concept, Pixal3D e TRELLIS.2 in locale per le forme degli animali), poi lavorata a mano: retopologia, UV, texture, rig, scelte. Strumento, piano e data di ogni asset sono in `01_concept/PROMPT_LOG.md` e nelle PR.
 
 ## Licenze
 - **Codice:** MIT (`LICENSE`).

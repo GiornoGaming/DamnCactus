@@ -1,0 +1,25 @@
+{
+ "nota": "posizione_cm: in Unreal, dal padre (Y gia' cambiata di segno). corsa_blender: gradi in Blender; il verso in Unreal si prova al primo import. usa: al posto di quel pezzo va il modello indicato, con posizione, quaternione (assi di Unreal) e scala.",
+ "pezzi": {
+  "SM_Aspiraspine": {
+   "triangoli": 26506,
+   "materiali": [
+    "Corpo"
+   ]
+  },
+  "SM_Aspiraspine_Spine": {
+   "triangoli": 5688,
+   "materiali": [
+    "Corpo"
+   ],
+   "padre": "SM_Aspiraspine",
+   "posizione_cm": [
+    -2.55,
+    -0.0,
+    14.4
+   ],
+   "asse": null,
+   "corsa_blender": null
+  }
+ }
+}

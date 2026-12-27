@@ -1,0 +1,39 @@
+{
+ "tronco_y": -0.4,
+ "becco_al_colpo": [
+  0.0,
+  -0.4119999408721924,
+  1.1721287965774536
+ ],
+ "clip": {
+  "volo": {
+   "fotogrammi": 80,
+   "secondi": 1.33,
+   "gamba_manca": 0
+  },
+  "posa": {
+   "fotogrammi": 56,
+   "secondi": 0.93,
+   "gamba_manca": 0.0063,
+   "becco_oltre_il_cactus": -0.008
+  },
+  "attesa": {
+   "fotogrammi": 180,
+   "secondi": 3.0,
+   "gamba_manca": 0.0,
+   "becco_oltre_il_cactus": -0.0398
+  },
+  "beccata": {
+   "fotogrammi": 108,
+   "secondi": 1.8,
+   "gamba_manca": 0.0098,
+   "becco_oltre_il_cactus": 0.012
+  },
+  "decollo": {
+   "fotogrammi": 44,
+   "secondi": 0.73,
+   "gamba_manca": 0.007,
+   "becco_oltre_il_cactus": -0.008
+  }
+ }
+}

@@ -1,0 +1,169 @@
+{
+  "strumento": "mesh.py",
+  "versione": 1,
+  "file": "07_progetti/blender/cactus/cactus_cholla_v001.blend",
+  "data": "2026-12-26T18:46:52",
+  "blender": "5.3.1",
+  "esito": "verde",
+  "bloccanti": [],
+  "avvisi": [
+    "spigoli_di_bordo"
+  ],
+  "controlli": [
+    {
+      "nome": "quota_quad",
+      "valore": 0.8315,
+      "soglia": ">= 0.0",
+      "livello": "avviso",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "facce_oltre_quattro_lati",
+      "valore": 0,
+      "soglia": "0",
+      "livello": "blocco",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "spigoli_oltre_due_facce",
+      "valore": 0,
+      "soglia": "0",
+      "livello": "blocco",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "spigoli_di_bordo",
+      "valore": 1664,
+      "soglia": "0",
+      "livello": "avviso",
+      "passa": false,
+      "oggetti": [
+        "A_t"
+      ]
+    },
+    {
+      "nome": "spigoli_sciolti",
+      "valore": 0,
+      "soglia": "0",
+      "livello": "blocco",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "vertici_sciolti",
+      "valore": 0,
+      "soglia": "0",
+      "livello": "blocco",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "facce_doppie",
+      "valore": 0,
+      "soglia": "0",
+      "livello": "blocco",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "facce_area_zero",
+      "valore": 0,
+      "soglia": "0",
+      "livello": "blocco",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "normali_incoerenti",
+      "valore": 0,
+      "soglia": "0",
+      "livello": "avviso",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "budget_triangoli",
+      "valore": 19392,
+      "soglia": "<= 19392",
+      "livello": "avviso",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "scala_oggetto",
+      "valore": 0,
+      "soglia": "scala 1 su tutti gli oggetti",
+      "livello": "avviso",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "dimensione_plausibile",
+      "valore": 0.9852,
+      "soglia": "lato maggiore tra 0.01 e 100.0 m",
+      "livello": "avviso",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "origine",
+      "valore": 0,
+      "soglia": "origine: libera, entro 0.005 m",
+      "livello": "avviso",
+      "passa": true,
+      "oggetti": []
+    }
+  ],
+  "oggetti": [
+    {
+      "nome": "A_t",
+      "facce": 10588,
+      "quad": 8804,
+      "triangoli_facce": 1784,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.8315,
+      "triangoli": 19392,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 1664,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        -0.0734,
+        -0.0815,
+        -0.06
+      ],
+      "massimo_m": [
+        0.0787,
+        0.0786,
+        0.9252
+      ],
+      "dimensioni_m": [
+        0.1521,
+        0.16,
+        0.9852
+      ]
+    }
+  ],
+  "collisioni_escluse": [],
+  "armatura": false,
+  "non_misurato": [
+    "pezzi volanti",
+    "compenetrazioni"
+  ]
+}

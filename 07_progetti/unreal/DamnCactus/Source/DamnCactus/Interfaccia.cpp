@@ -160,6 +160,7 @@ int32 SInterfaccia::OnPaint(const FPaintArgs&, const FGeometry& G, const FSlateR
 	{
 		N.Arco(Dim * 0.5, 3 * U, 0.f, 1.f, 2.5f * U, Panna.CopyWithNewOpacity(D->CactusVicino() ? 1.f : 0.4f)); ++Livello;
 		if (D->CactusVicino() && D->Miscela < 0.05f) { N.Testo(TEXT("Clicca per spinare i rametti"), Dim * 0.5 + FVector2D(0, 26 * U), 17, Panna, 0.5f); Livello += 2; }
+		else if (D->MercanteVicino()) { N.Testo(TEXT("E per comprare"), Dim * 0.5 + FVector2D(0, 26 * U), 17, Panna, 0.5f); Livello += 2; }
 	}
 
 	for (const FScoppio& B : D->Scoppi)

@@ -11,6 +11,42 @@
   "in_gioco": "",
   "fatto": [
     {
+      "nome": "Tutti gli attrezzi",
+      "testo": "Tredici, dalla cannuccia di carta all'aspiraspine a zaino: prima a mano, poi a motore. Rulli, lame e grilletti si muovono davvero.",
+      "asset": "SM_Attrezzi",
+      "immagine": "08_test/screenshot/vetrina/bacheca_attrezzi.png"
+    },
+    {
+      "nome": "La macchinetta",
+      "testo": "Paghi in spine e compri il prossimo attrezzo. Sportello, manovella e numeri si muovono.",
+      "asset": "SM_Macchinetta",
+      "immagine": "08_test/screenshot/vetrina/bacheca_macchinetta.png"
+    },
+    {
+      "nome": "La famiglia dei cactus",
+      "testo": "Fico d'India, cholla e saguaro sono pronti accanto ai primi due. Più vai avanti, più sono alti e pieni di spine.",
+      "asset": "SM_Cactus",
+      "immagine": "08_test/screenshot/vetrina/bacheca_cactus.png"
+    },
+    {
+      "nome": "Il picchio",
+      "testo": "Vola sul saguaro, si aggrappa e strappa un ciuffo di spine alla volta. Sarà il tuo primo aiutante.",
+      "asset": "SK_Picchio",
+      "immagine": "08_test/screenshot/vetrina/bacheca_picchio.png"
+    },
+    {
+      "nome": "L'armadillo",
+      "testo": "Raccoglie le spine e se le porta via sulla schiena.",
+      "asset": "SK_Armadillo",
+      "immagine": "08_test/screenshot/vetrina/bacheca_armadillo.png"
+    },
+    {
+      "nome": "Il venditore",
+      "testo": "Non parla, non ha un viso, e vuole la tua acqua. Ti segue con lo sguardo e cerca la merce sotto il mantello.",
+      "asset": "SK_Venditore",
+      "immagine": "08_test/screenshot/vetrina/bacheca_venditore.png"
+    },
+    {
       "nome": "Il primo cactus",
       "testo": "Alto quasi due metri, con i rametti da spinare a mani nude. Le spine chiare si prendono, quelle scure no.",
       "asset": "SM_Cactus",
@@ -37,28 +73,22 @@
       "immagine": "01_concept/_bibbia/chiave_miniatura_it01.png"
     },
     {
-      "nome": "I cactus",
-      "testo": "Cinque famiglie, dal più piccolo al saguaro. Il primo è nel gioco, quello a botte è pronto per i livelli più avanti.",
-      "asset": "SM_Cactus",
-      "immagine": "01_concept/props/cactus_famiglia_it03.png"
+      "nome": "Il cinghiale",
+      "testo": "Mangia le pale di fico d'India in tre morsi. Anche lui lavorerà per te.",
+      "asset": "SK_Cinghiale",
+      "immagine": "08_test/screenshot/vetrina/bacheca_cinghiale.png"
     },
     {
-      "nome": "La macchinetta",
-      "testo": "Paghi in spine e compri il prossimo attrezzo.",
-      "asset": "SM_Macchinetta",
-      "immagine": "01_concept/props/macchinetta_it01.png"
+      "nome": "I pericoli",
+      "testo": "Un serpente a sonagli, uno scorpione e una fila di formiche ladre. Si muovono già, devono ancora imparare a darti fastidio.",
+      "asset": "SK_Pericoli",
+      "immagine": "08_test/screenshot/vetrina/bacheca_serpente.png"
     },
     {
-      "nome": "Il venditore",
-      "testo": "Non parla, non ha un viso, e vuole la tua acqua.",
-      "asset": "SK_Venditore",
-      "immagine": "01_concept/personaggi/venditore_it01.png"
-    },
-    {
-      "nome": "Gli attrezzi",
-      "testo": "Dalla cannuccia di carta al phon a reazione.",
-      "asset": "SM_Attrezzi",
-      "immagine": "01_concept/props/attrezzi_fila_it01.png"
+      "nome": "La sopravvivenza",
+      "testo": "La sete e la cannuccia per bere dai cactus: è il prossimo passo di gioco.",
+      "asset": "SM_Cannuccia",
+      "immagine": "08_test/screenshot/vetrina/bacheca_cannuccia.png"
     }
   ]
 }

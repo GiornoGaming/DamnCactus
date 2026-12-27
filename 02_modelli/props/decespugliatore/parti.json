@@ -1,0 +1,70 @@
+{
+ "nota": "posizione_cm: in Unreal, dal padre (Y gia' cambiata di segno). corsa_blender: gradi in Blender; il verso in Unreal si prova al primo import. usa: al posto di quel pezzo va il modello indicato, con posizione, quaternione (assi di Unreal) e scala.",
+ "pezzi": {
+  "SM_Decespugliatore": {
+   "triangoli": 29366,
+   "materiali": [
+    "Corpo"
+   ]
+  },
+  "SM_Decespugliatore_Testina": {
+   "triangoli": 2998,
+   "materiali": [
+    "Corpo"
+   ],
+   "padre": "SM_Decespugliatore",
+   "posizione_cm": [
+    0.0,
+    -1.7,
+    97.6
+   ],
+   "asse": null,
+   "corsa_blender": null
+  },
+  "SM_Decespugliatore_Grilletto": {
+   "triangoli": 492,
+   "materiali": [
+    "Corpo"
+   ],
+   "padre": "SM_Decespugliatore",
+   "posizione_cm": [
+    0.0,
+    -2.0,
+    35.3
+   ],
+   "asse": "X",
+   "corsa_blender": [
+    0,
+    -6
+   ]
+  },
+  "SM_Decespugliatore_Maniglia": {
+   "triangoli": 420,
+   "materiali": [
+    "Corpo"
+   ],
+   "padre": "SM_Decespugliatore",
+   "posizione_cm": [
+    -5.62,
+    0.6,
+    4.2
+   ],
+   "asse": null,
+   "corsa_blender": null
+  },
+  "SM_Decespugliatore_Spine": {
+   "triangoli": 690,
+   "materiali": [
+    "Corpo"
+   ],
+   "padre": "SM_Decespugliatore",
+   "posizione_cm": [
+    0.0,
+    -1.7,
+    97.6
+   ],
+   "asse": null,
+   "corsa_blender": null
+  }
+ }
+}

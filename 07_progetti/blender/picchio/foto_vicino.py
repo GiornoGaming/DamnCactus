@@ -1,0 +1,7 @@
+"""Primi piani dei punti che si piegano. blender -b picchio_anim_v001.blend -P foto_vicino.py -- cartella"""
+import bpy,sys,math; from mathutils import Vector
+O=sys.argv[-1]; sc=bpy.context.scene; ob=bpy.data.objects["SK_Picchio_Rig"]; r=sc.render; r.engine="BLENDER_EEVEE"; r.resolution_x=r.resolution_y=600; r.image_settings.file_format="JPEG"; sc.view_settings.view_transform="Standard"
+w=bpy.data.worlds.new("w"); sc.world=w; w.use_nodes=True; g=next(x for x in w.node_tree.nodes if x.type=="BACKGROUND"); g.inputs[0].default_value=(.5,.55,.62,1); g.inputs[1].default_value=.8
+l=bpy.data.lights.new("s","SUN"); l.energy=2; so=bpy.data.objects.new("s",l); sc.collection.objects.link(so); c=bpy.data.cameras.new("c"); cam=bpy.data.objects.new("c",c); sc.collection.objects.link(cam); sc.camera=cam; c.type="ORTHO"
+for i,(n,f,os,az,el,q) in enumerate((("volo",0,"thigh_l",60,-35,.8),("volo",7,"thigh_l",120,-10,.8),("volo",7,"upperarm_l",150,30,.9),("volo",0,"upperarm_l",40,-20,.9),("attesa",0,"thigh_l",75,0,.7),("attesa",0,"upperarm_l",110,20,.8),("beccata",17,"neck_01",80,10,.9),("posa",31,"thigh_l",60,-10,.8))):
+    a=bpy.data.actions["A_Picchio_"+n]; ob.animation_data.action=a; ob.animation_data.action_slot=a.slots[0]; sc.frame_set(f); p=ob.pose.bones[os].head; x,e=math.radians(az),math.radians(el); d=Vector((math.sin(x)*math.cos(e),-math.cos(x)*math.cos(e),math.sin(e))); cam.location=p+d*4; cam.rotation_euler=so.rotation_euler=(-d).to_track_quat("-Z","Y").to_euler(); c.ortho_scale=q; r.filepath=f"{O}/v{i}.jpg"; bpy.ops.render.render(write_still=True)

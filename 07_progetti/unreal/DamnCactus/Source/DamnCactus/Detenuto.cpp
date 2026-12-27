@@ -1,4 +1,5 @@
 #include "Detenuto.h"
+#include "Animale.h"
 #include "AnimMano.h"
 #include "Interfaccia.h"
 #include "ParametriSpina.h"
@@ -159,6 +160,11 @@ void ADetenuto::Cammina(float Dt)
 			Vicino = *It;
 		}
 	}
+	// chi vende, se gli si e' davanti e lo si guarda
+	Mercante = nullptr;
+	for (TActorIterator<AAnimale> It(GetWorld()); It; ++It)
+		if (It->PuoIncontrare(GetActorLocation()) && FVector::DotProduct((It->GetActorLocation() - GetActorLocation()).GetSafeNormal2D(), Verso.Vector()) > 0.6f) Mercante = *It;
+	if (Mercante.IsValid() && AppenaPremuto(EKeys::E)) { Mercante->Incontra(); Mercante = nullptr; }
 	if (AppenaPremuto(EKeys::Q)) CambiaMano(true);
 	else if (Vicino.IsValid() && AppenaPremuto(EKeys::LeftMouseButton)) Entra(Vicino.Get());
 }

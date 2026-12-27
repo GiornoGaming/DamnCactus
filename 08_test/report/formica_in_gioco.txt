@@ -1,0 +1,11 @@
+  passaggio a porta: il corpo si sposta di 0.07 cm in un fotogramma, prima 0.07
+  passaggio a porta: il corpo si sposta di 0.07 cm in un fotogramma, prima 0.07
+  passaggio a porta: il corpo si sposta di 0.07 cm in un fotogramma, prima 0.07
+  passaggio a porta: il corpo si sposta di 0.07 cm in un fotogramma, prima 0.07
+strappo piu' grande nel moto del corpo: 0.01 cm tra un fotogramma e il successivo
+piede_1_l: scivola al massimo a 0.7 cm/s in appoggio, scende al massimo -0.00 cm rispetto a fermo
+piede_1_r: scivola al massimo a 0.3 cm/s in appoggio, scende al massimo -0.00 cm rispetto a fermo
+piede_2_l: scivola al massimo a 0.3 cm/s in appoggio, scende al massimo -0.01 cm rispetto a fermo
+piede_2_r: scivola al massimo a 0.2 cm/s in appoggio, scende al massimo -0.01 cm rispetto a fermo
+piede_3_l: scivola al massimo a 0.3 cm/s in appoggio, scende al massimo -0.00 cm rispetto a fermo
+piede_3_r: scivola al massimo a 0.3 cm/s in appoggio, scende al massimo -0.00 cm rispetto a fermo

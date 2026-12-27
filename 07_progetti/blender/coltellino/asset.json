@@ -1,0 +1,202 @@
+{
+ "nome": "Coltellino",
+ "lavoro": "coltellino_v001",
+ "tipo": "prop",
+ "altezza_m": 0.25,
+ "px_cima": 0,
+ "px_terra": 2500,
+ "px_asse": 1250,
+ "px_immagine": 2750,
+ "dettaglio_gioco": 0.9,
+ "risoluzione": 2048,
+ "davanti_mm": 0,
+ "immagini": {},
+ "classi": [
+  {
+   "nome": "Acciaio",
+   "tipo": "metallo",
+   "colore": [
+    164,
+    158,
+    156
+   ],
+   "roughness": 0.42,
+   "sporco": 0.5,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.37,
+     0.34,
+     0.33
+    ],
+    "metallo": 0.8,
+    "rough": 0.42
+   }
+  },
+  {
+   "nome": "Lama",
+   "tipo": "metallo",
+   "colore": [
+    178,
+    172,
+    168
+   ],
+   "roughness": 0.32,
+   "sporco": 0.5,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.45,
+     0.41,
+     0.39
+    ],
+    "metallo": 0.85,
+    "rough": 0.32
+   }
+  },
+  {
+   "nome": "Legno",
+   "tipo": "legno",
+   "colore": [
+    122,
+    72,
+    56
+   ],
+   "roughness": 0.6,
+   "sporco": 0.5,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.195,
+     0.065,
+     0.04
+    ],
+    "metallo": 0,
+    "rough": 0.6
+   }
+  },
+  {
+   "nome": "Chiaro",
+   "tipo": "legno",
+   "colore": [
+    186,
+    132,
+    94
+   ],
+   "roughness": 0.75,
+   "sporco": 0.5,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.49,
+     0.23,
+     0.11
+    ],
+    "metallo": 0,
+    "rough": 0.75
+   }
+  }
+ ],
+ "graffi": 0,
+ "scheggiature": 0,
+ "bordi_fitti": true,
+ "seme": 31,
+ "parti": [
+  {
+   "nome": "Lama",
+   "pezzi": [
+    "lama"
+   ],
+   "perno": [
+    1.5,
+    0,
+    127.5
+   ],
+   "asse": "Y",
+   "prova": [
+    0,
+    180
+   ]
+  }
+ ],
+ "foto_parti": [
+  {
+   "nome": "chiuso",
+   "angoli": {
+    "Lama": 180
+   },
+   "occhio": [
+    0.14,
+    -0.42,
+    0.16
+   ],
+   "mira": [
+    0,
+    0,
+    0.07
+   ],
+   "lente": 80
+  },
+  {
+   "nome": "mezzo",
+   "angoli": {
+    "Lama": 75
+   },
+   "occhio": [
+    0.14,
+    -0.6,
+    0.22
+   ],
+   "mira": [
+    0.04,
+    0,
+    0.11
+   ],
+   "lente": 70
+  }
+ ],
+ "primi_piani": [
+  {
+   "nome": "legno",
+   "occhio": [
+    0.1,
+    -0.24,
+    0.09
+   ],
+   "mira": [
+    0,
+    0,
+    0.05
+   ],
+   "lente": 70
+  },
+  {
+   "nome": "ghiera",
+   "occhio": [
+    0.12,
+    -0.22,
+    0.17
+   ],
+   "mira": [
+    0,
+    0,
+    0.14
+   ],
+   "lente": 70
+  },
+  {
+   "nome": "dorso",
+   "occhio": [
+    -0.24,
+    0.2,
+    0.16
+   ],
+   "mira": [
+    0,
+    0,
+    0.12
+   ],
+   "lente": 50
+  }
+ ]
+}

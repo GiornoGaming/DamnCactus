@@ -38,6 +38,11 @@ DerivedDataCache/
 #   07_progetti/unreal/<NomeGioco>/Content/Megascans/
 #   07_progetti/unreal/<NomeGioco>/Content/Characters/Mannequins/
 #   07_progetti/unreal/<NomeGioco>/Content/StarterContent/
+05_animazioni/mocap/
+05_animazioni/clip/venditore/
+07_progetti/unreal/DamnCactus/Content/DamnCactus/Venditore/A_Venditore_*.uasset
+07_progetti/blender/venditore/venditore_anim_*.blend
+07_progetti/blender/venditore/venditore_unreal_*.blend
 
 # --- Su GitHub va solo cio' che serve a far girare e modificare il gioco: il resto rimane sul disco ---
 # Le immagini si vedono sulla bacheca nelle versioni leggere di web/. Di un concept approvato si tiene anche
@@ -106,3 +111,31 @@ desktop.ini
 
 # --- Trama completa: resta sul disco, per non rovinare la sorpresa a chi gioca ---
 00_design/STORIA.md
+
+# Cotture e calcoli intermedi delle texture (si rifanno dagli script)
+07_progetti/blender/**/texture/*.npy
+07_progetti/blender/**/texture/*.npz
+
+# --- Fogli dei ritrovamenti: contengono i testi della storia, come STORIA.md ---
+03_texture/asset/ritrovamenti/
+07_progetti/blender/ritrovamenti/
+07_progetti/unreal/DamnCactus/Content/DamnCactus/Ritrovamenti/
+
+# --- Blender: un solo file per asset, quello da cui si riparte. Passaggi intermedi e copie per il gioco restano sul disco ---
+07_progetti/**/_vecchi/
+07_progetti/blender/**/render/
+07_progetti/blender/teaser/v001/
+07_progetti/blender/*/*_gioco.blend
+07_progetti/blender/*/*_blocco_v*.blend
+07_progetti/blender/*/*_unito_v*.blend
+07_progetti/blender/*/*_leggero*.blend
+07_progetti/blender/*/*_rig_v*.blend
+07_progetti/blender/*/*_unreal_v*.blend
+!07_progetti/blender/venditore/venditore_rig_v001.blend
+!07_progetti/blender/mano/mano_unreal_v003.blend
+07_progetti/blender/mano/mano_v009.blend
+07_progetti/blender/mano/mano_raccolta_v001.blend
+07_progetti/blender/mano/mano_raccolta_v002.blend
+07_progetti/blender/cactus/cactus_tondo_v001.blend
+07_progetti/blender/picchio/picchio_v002.blend
+07_progetti/blender/*/lancia*.txt

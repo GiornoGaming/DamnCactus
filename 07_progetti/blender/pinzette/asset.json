@@ -1,0 +1,146 @@
+{
+ "nome": "Pinzette",
+ "lavoro": "pinzette_v001",
+ "tipo": "prop",
+ "altezza_m": 0.17,
+ "px_cima": 0,
+ "px_terra": 1700,
+ "px_asse": 850,
+ "px_immagine": 1870,
+ "dettaglio_gioco": 0.9,
+ "risoluzione": 2048,
+ "davanti_mm": 0,
+ "immagini": {},
+ "classi": [
+  {
+   "nome": "Acciaio",
+   "tipo": "metallo",
+   "colore": [
+    190,
+    180,
+    168
+   ],
+   "roughness": 0.34,
+   "sporco": 0.5,
+   "usura": 0,
+   "usura_base": 0.0002,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.42,
+     0.39,
+     0.35
+    ],
+    "metallo": 0.8,
+    "rough": 0.35
+   }
+  },
+  {
+   "nome": "Anima",
+   "tipo": "metallo",
+   "colore": [
+    120,
+    108,
+    96
+   ],
+   "roughness": 0.5,
+   "sporco": 0.7,
+   "vista": {
+    "colore": [
+     0.2,
+     0.17,
+     0.14
+    ],
+    "metallo": 0.6,
+    "rough": 0.5
+   }
+  }
+ ],
+ "graffi": 0,
+ "scheggiature": 0,
+ "seme": 12,
+ "parti": [
+  {
+   "nome": "BraccioDx",
+   "pezzi": [
+    "braccio_dx"
+   ],
+   "perno": [
+    2,
+    0,
+    20
+   ],
+   "asse": "Y",
+   "prova": [
+    0,
+    -2.4
+   ]
+  },
+  {
+   "nome": "BraccioSx",
+   "pezzi": [
+    "braccio_sx"
+   ],
+   "perno": [
+    -2,
+    0,
+    20
+   ],
+   "asse": "Y",
+   "prova": [
+    0,
+    2.4
+   ]
+  }
+ ],
+ "foto_parti": [
+  {
+   "nome": "chiuse",
+   "angoli": {
+    "BraccioDx": -2.4,
+    "BraccioSx": 2.4
+   },
+   "occhio": [
+    0.12,
+    -0.5,
+    0.2
+   ],
+   "mira": [
+    0,
+    0,
+    0.085
+   ],
+   "lente": 85
+  }
+ ],
+ "primi_piani": [
+  {
+   "nome": "righe",
+   "occhio": [
+    0.22,
+    -0.22,
+    0.17
+   ],
+   "mira": [
+    0.01,
+    0,
+    0.1
+   ],
+   "lente": 110
+  },
+  {
+   "nome": "punte",
+   "occhio": [
+    -0.1,
+    -0.26,
+    0.24
+   ],
+   "mira": [
+    0,
+    0,
+    0.15
+   ],
+   "lente": 110
+  }
+ ]
+}

@@ -1,0 +1,154 @@
+{
+ "nome": "Pinza",
+ "lavoro": "pinza_v001",
+ "tipo": "prop",
+ "altezza_m": 0.3,
+ "px_cima": 0,
+ "px_terra": 3000,
+ "px_asse": 1500,
+ "px_immagine": 3300,
+ "dettaglio_gioco": 0.9,
+ "risoluzione": 2048,
+ "davanti_mm": 0,
+ "immagini": {},
+ "classi": [
+  {
+   "nome": "Ferro",
+   "tipo": "metallo",
+   "colore": [
+    150,
+    98,
+    66
+   ],
+   "roughness": 0.62,
+   "sporco": 0.5,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.311,
+     0.122,
+     0.051
+    ],
+    "metallo": 0.4,
+    "rough": 0.6
+   },
+   "usura": 0,
+   "usura_base": 0.0002
+  },
+  {
+   "nome": "Legno",
+   "tipo": "legno",
+   "colore": [
+    140,
+    66,
+    40
+   ],
+   "roughness": 0.7,
+   "sporco": 0.4,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.267,
+     0.051,
+     0.017
+    ],
+    "metallo": 0,
+    "rough": 0.7
+   }
+  }
+ ],
+ "graffi": 0,
+ "scheggiature": 0,
+ "seme": 16,
+ "parti": [
+  {
+   "nome": "BraccioDx",
+   "pezzi": [
+    "braccio_dx",
+    "guancia_dx",
+    "rivetto_dx_1",
+    "rivetto_dx_2"
+   ],
+   "perno": [
+    17.3,
+    0,
+    20
+   ],
+   "asse": "Y",
+   "prova": [
+    0,
+    -3.4
+   ]
+  },
+  {
+   "nome": "BraccioSx",
+   "pezzi": [
+    "braccio_sx",
+    "guancia_sx",
+    "rivetto_sx_1",
+    "rivetto_sx_2"
+   ],
+   "perno": [
+    -17.3,
+    0,
+    20
+   ],
+   "asse": "Y",
+   "prova": [
+    0,
+    3.4
+   ]
+  }
+ ],
+ "foto_parti": [
+  {
+   "nome": "chiusa",
+   "angoli": {
+    "BraccioDx": -3.4,
+    "BraccioSx": 3.4
+   },
+   "occhio": [
+    0.2,
+    -0.9,
+    0.35
+   ],
+   "mira": [
+    0,
+    0,
+    0.15
+   ],
+   "lente": 80
+  }
+ ],
+ "primi_piani": [
+  {
+   "nome": "palette",
+   "occhio": [
+    0.16,
+    -0.36,
+    0.36
+   ],
+   "mira": [
+    0,
+    0,
+    0.265
+   ],
+   "lente": 85
+  },
+  {
+   "nome": "curva",
+   "occhio": [
+    0.2,
+    -0.36,
+    0.12
+   ],
+   "mira": [
+    0,
+    0,
+    0.05
+   ],
+   "lente": 80
+  }
+ ],
+ "bordi_fitti": true
+}

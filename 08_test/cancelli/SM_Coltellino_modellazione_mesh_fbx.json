@@ -1,0 +1,169 @@
+{
+  "strumento": "mesh.py",
+  "versione": 1,
+  "file": "02_modelli/props/coltellino/SM_Coltellino.fbx",
+  "data": "2026-12-26T18:04:46",
+  "blender": "5.3.1",
+  "esito": "verde",
+  "bloccanti": [],
+  "avvisi": [
+    "scala_oggetto"
+  ],
+  "controlli": [
+    {
+      "nome": "quota_quad",
+      "valore": 0.7384,
+      "soglia": ">= 0.0",
+      "livello": "avviso",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "facce_oltre_quattro_lati",
+      "valore": 0,
+      "soglia": "0",
+      "livello": "blocco",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "spigoli_oltre_due_facce",
+      "valore": 0,
+      "soglia": "0",
+      "livello": "blocco",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "spigoli_di_bordo",
+      "valore": 0,
+      "soglia": "0",
+      "livello": "avviso",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "spigoli_sciolti",
+      "valore": 0,
+      "soglia": "0",
+      "livello": "blocco",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "vertici_sciolti",
+      "valore": 0,
+      "soglia": "0",
+      "livello": "blocco",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "facce_doppie",
+      "valore": 0,
+      "soglia": "0",
+      "livello": "blocco",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "facce_area_zero",
+      "valore": 0,
+      "soglia": "0",
+      "livello": "blocco",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "normali_incoerenti",
+      "valore": 0,
+      "soglia": "0",
+      "livello": "avviso",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "budget_triangoli",
+      "valore": 7736,
+      "soglia": "<= 9130",
+      "livello": "avviso",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "scala_oggetto",
+      "valore": 1,
+      "soglia": "scala 1 su tutti gli oggetti",
+      "livello": "avviso",
+      "passa": false,
+      "oggetti": [
+        "SM_Coltellino"
+      ]
+    },
+    {
+      "nome": "dimensione_plausibile",
+      "valore": 0.137,
+      "soglia": "lato maggiore tra 0.01 e 100.0 m",
+      "livello": "avviso",
+      "passa": true,
+      "oggetti": []
+    },
+    {
+      "nome": "origine",
+      "valore": 0,
+      "soglia": "origine: base, entro 0.005 m",
+      "livello": "avviso",
+      "passa": true,
+      "oggetti": []
+    }
+  ],
+  "oggetti": [
+    {
+      "nome": "SM_Coltellino",
+      "facce": 4450,
+      "quad": 3286,
+      "triangoli_facce": 1164,
+      "facce_oltre_quattro_lati": 0,
+      "quota_quad": 0.7384,
+      "triangoli": 7736,
+      "spigoli_oltre_due_facce": 0,
+      "spigoli_di_bordo": 0,
+      "spigoli_sciolti": 0,
+      "vertici_sciolti": 0,
+      "facce_doppie": 0,
+      "facce_area_zero": 0,
+      "normali_incoerenti": 0,
+      "scala": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "origine_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimo_m": [
+        -0.0134,
+        -0.0087,
+        0.0001
+      ],
+      "massimo_m": [
+        0.0151,
+        0.0087,
+        0.1371
+      ],
+      "dimensioni_m": [
+        0.0285,
+        0.0174,
+        0.1371
+      ]
+    }
+  ],
+  "collisioni_escluse": [],
+  "armatura": false,
+  "non_misurato": [
+    "pezzi volanti",
+    "compenetrazioni"
+  ]
+}

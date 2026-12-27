@@ -88,6 +88,7 @@ public:
 	bool PuntoSpina(const FSpina& S, FVector2D& Fuori) const;
 	int32 Punture() const { return NellaMano.Num(); }
 	ACactusProva* CactusVicino() const { return Vicino.Get(); }
+	bool MercanteVicino() const { return Mercante.IsValid(); }
 	ACactusProva* CactusAttivo() const { return Cactus.Get(); }
 	int32 ZonaAttiva() const { return Zona; }
 	float Ritmo() const;
@@ -127,6 +128,7 @@ private:
 	FVector CorpoPrima = FVector::ZeroVector, VelPrima = FVector::ZeroVector;
 	float PassoCatena = 0.f;
 	TWeakObjectPtr<ACactusProva> Cactus, Vicino;
+	TWeakObjectPtr<class AAnimale> Mercante;
 	int32 Zona = 0;
 	int32 Indice = INDEX_NONE;		// spina scelta (nel cactus, o nella mano se bMano)
 	float Attesa = 0.f;				// solo mentre la camera cambia ramo o mano

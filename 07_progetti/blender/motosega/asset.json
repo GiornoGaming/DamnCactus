@@ -1,0 +1,240 @@
+{
+ "nome": "Motosega",
+ "lavoro": "motosega_v001",
+ "tipo": "prop",
+ "altezza_m": 0.7,
+ "px_cima": 0,
+ "px_terra": 7000,
+ "px_asse": 3500,
+ "px_immagine": 7700,
+ "dettaglio_gioco": 0.9,
+ "risoluzione": 4096,
+ "davanti_mm": 0,
+ "immagini": {},
+ "classi": [
+  {
+   "nome": "Scocca",
+   "tipo": "gomma",
+   "colore": [
+    148,
+    32,
+    32
+   ],
+   "roughness": 0.42,
+   "sporco": 0.5,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.296,
+     0.014,
+     0.014
+    ],
+    "metallo": 0,
+    "rough": 0.42
+   }
+  },
+  {
+   "nome": "Acciaio",
+   "tipo": "metallo",
+   "colore": [
+    176,
+    168,
+    162
+   ],
+   "roughness": 0.34,
+   "sporco": 0.5,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.43,
+     0.39,
+     0.36
+    ],
+    "metallo": 0.8,
+    "rough": 0.35
+   }
+  },
+  {
+   "nome": "Lama",
+   "tipo": "metallo",
+   "colore": [
+    120,
+    114,
+    112
+   ],
+   "roughness": 0.38,
+   "sporco": 0.5,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.19,
+     0.17,
+     0.16
+    ],
+    "metallo": 0.8,
+    "rough": 0.38
+   }
+  },
+  {
+   "nome": "Catena",
+   "tipo": "metallo",
+   "colore": [
+    150,
+    140,
+    132
+   ],
+   "roughness": 0.36,
+   "sporco": 0.5,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.3,
+     0.26,
+     0.23
+    ],
+    "metallo": 0.8,
+    "rough": 0.36
+   }
+  },
+  {
+   "nome": "Gomma",
+   "tipo": "gomma",
+   "colore": [
+    62,
+    58,
+    56
+   ],
+   "roughness": 0.6,
+   "sporco": 0.4,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.048,
+     0.042,
+     0.039
+    ],
+    "metallo": 0,
+    "rough": 0.6
+   }
+  },
+  {
+   "nome": "Nastro",
+   "tipo": "gomma",
+   "colore": [
+    158,
+    158,
+    160
+   ],
+   "roughness": 0.34,
+   "sporco": 0.35,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.349,
+     0.349,
+     0.359
+    ],
+    "metallo": 0.3,
+    "rough": 0.3
+   }
+  },
+  {
+   "nome": "Rame",
+   "tipo": "metallo",
+   "colore": [
+    190,
+    112,
+    70
+   ],
+   "roughness": 0.35,
+   "sporco": 0.2,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.51,
+     0.16,
+     0.06
+    ],
+    "metallo": 0.8,
+    "rough": 0.35
+   }
+  }
+ ],
+ "graffi": 0,
+ "scheggiature": 0,
+ "bordi_fitti": true,
+ "seme": 26,
+ "parti": [
+  {
+   "nome": "Catena",
+   "pezzi": [
+    "catena"
+   ],
+   "perno": [
+    0,
+    -11.5,
+    520
+   ]
+  },
+  {
+   "nome": "Grilletto",
+   "pezzi": [
+    "grilletto"
+   ],
+   "perno": [
+    -12,
+    0,
+    240
+   ],
+   "asse": "Y",
+   "prova": [
+    0,
+    8
+   ]
+  }
+ ],
+ "primi_piani": [
+  {
+   "nome": "davanti",
+   "occhio": [
+    0.55,
+    -1.35,
+    0.62
+   ],
+   "mira": [
+    0,
+    -0.02,
+    0.34
+   ],
+   "lente": 62
+  },
+  {
+   "nome": "dietro",
+   "occhio": [
+    -0.6,
+    1.3,
+    0.6
+   ],
+   "mira": [
+    0,
+    0,
+    0.34
+   ],
+   "lente": 62
+  },
+  {
+   "nome": "corpo",
+   "occhio": [
+    -0.35,
+    -0.85,
+    0.52
+   ],
+   "mira": [
+    0,
+    -0.04,
+    0.32
+   ],
+   "lente": 70
+  }
+ ]
+}

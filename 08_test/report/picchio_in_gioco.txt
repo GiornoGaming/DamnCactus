@@ -1,0 +1,26 @@
+visita 1: ciuffo a 106.3 cm da terra, collo girato di -15.7 gradi, spinta 0.63 cm
+  passaggio 0-1: 2.29 cm in un fotogramma, quello prima 3.55
+  passaggio 1-2: 0.02 cm in un fotogramma, quello prima 0.03
+  piede foot_l: 1.50 cm davanti alla cresta, 0.76 di lato
+  piede foot_r: 0.56 cm davanti alla cresta, 0.76 di lato
+  ciuffi che entrano nel corpo: 0
+  passaggio 2-3: 0.00 cm in un fotogramma, quello prima 0.02
+  colpo a 0.37 s: becco a 0.30 cm dal ciuffo (di lato 0.00, dentro 0.30, in alto 0.01)
+  colpo a 0.60 s: becco a 0.30 cm dal ciuffo (di lato -0.00, dentro 0.30, in alto 0.01)
+  colpo a 0.83 s: becco a 0.30 cm dal ciuffo (di lato -0.00, dentro 0.30, in alto 0.01)
+  passaggio 3-4: 0.35 cm in un fotogramma, quello prima 0.00
+visita 2: ciuffo a 111.7 cm da terra, collo girato di 15.6 gradi, spinta 0.62 cm
+  passaggio 4-0: 3.30 cm in un fotogramma, quello prima 2.28
+  passaggio 0-1: 2.29 cm in un fotogramma, quello prima 3.55
+  passaggio 1-2: 0.02 cm in un fotogramma, quello prima 0.03
+  piede foot_l: 1.36 cm davanti alla cresta, 0.80 di lato
+  piede foot_r: 0.68 cm davanti alla cresta, 0.82 di lato
+  ciuffi che entrano nel corpo: 0
+  passaggio 2-3: 0.00 cm in un fotogramma, quello prima 0.02
+  colpo a 0.37 s: becco a 0.30 cm dal ciuffo (di lato -0.00, dentro 0.30, in alto 0.01)
+  colpo a 0.60 s: becco a 0.30 cm dal ciuffo (di lato -0.00, dentro 0.30, in alto 0.00)
+  colpo a 0.83 s: becco a 0.30 cm dal ciuffo (di lato -0.00, dentro 0.30, in alto 0.00)
+  passaggio 3-4: 0.35 cm in un fotogramma, quello prima 0.00
+visita 3: ciuffo a 113.7 cm da terra, collo girato di -15.6 gradi, spinta 0.62 cm
+  passaggio 4-0: 3.45 cm in un fotogramma, quello prima 2.28
+strappo piu' grande nel moto del corpo: 4.79 cm tra un fotogramma e il successivo

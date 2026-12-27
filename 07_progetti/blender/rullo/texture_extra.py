@@ -1,0 +1,10 @@
+"""Plastica rossa scolorita dal sole, nastro argentato con pieghe, pelo del rullo, colla ambrata, ferro con macchie."""
+ro, fe, na, la, co = (cl == classe(k) for k in ("Rosso", "Ferro", "Nastro", "Lana", "Colla")); T_ = lambda m, c, t: mix(C, lin(np.array(c, float)), m * np.clip(t, 0, 1))
+C = np.where(ro[:, None], lin(np.array([[198, 60, 42.]])) * (1 + .22 * (largo - .5) + .08 * (fine - .5))[:, None], C); g2, g3 = fbm(pr, 55, 73, 4), fbm(pr, 420, 77, 3)
+C = T_(ro, (222, 104, 74), sm(.42, .78, g2) * .50); C = T_(ro, (214, 160, 128), sm(.50, .82, g2 + .55 * (g3 - .5)) * .42); C = T_(ro, (226, 176, 146), sm(.0011, .0001, dist) * (.25 + .5 * sm(.35, .6, medio))); C = T_(ro, (92, 24, 20), sm(.70, .30, ao) * .7)
+C = T_(ro, (206, 158, 116), sm(.030, .0, Z) * sm(.40, .62, medio) * .6)      # sabbia al fondo del manico
+grinze = np.maximum(sm(.60, .80, fbm(pr * [.35, .35, 2.4], 150, 51, 3)), sm(.62, .80, fbm((pos @ np.array([[.8, 0, .6], [0, 1, 0], [-.6, 0, .8]])) * [.25, .6, 2.2], 170, 53, 3))); C = np.where(na[:, None], lin(np.array([[162, 162, 164.]])) * (.86 + .30 * largo + .05 * fine)[:, None], C); C = T_(na, (112, 110, 112), grinze * .38); C = T_(na, (214, 212, 208), sm(.56, .74, fbm(pr, 75, 55, 3)) * .55); C = T_(na, (118, 88, 66), sm(.0014, .0002, dist) * .45)
+ciuffi, pelo = fbm(pr, 330, 61, 3), fbm(pr * [1.5, 1, 1], 1000, 63, 3); C = np.where(la[:, None], lin(np.array([[226, 204, 156.]])) * (.80 + .16 * sm(.25, .75, ciuffi) + .62 * (pelo - .42))[:, None], C); C = T_(la, (164, 126, 78), sm(.62, .80, 1 - pelo) * .35); C = T_(la, (196, 146, 66), sm(.97, .72, ao) * .55)      # pelo bagnato attorno alla colla
+sp = fbm(pr, 42, 81, 3); C = np.where(co[:, None], mix(lin(np.array([[222, 170, 56.]])).repeat(N, 0), lin(np.array([172, 112, 26.])), np.clip(sm(.38, .70, sp) * .7 + sm(.232, .195, Z) * .5, 0, 1)), C); C = T_(co, (240, 204, 104), sm(.255, .262, Z) * .35)
+C = T_(fe, (134, 96, 74), sm(.52, .70, fbm(pr, 90, 91, 4)) * .55); C = T_(fe, (214, 206, 198), sm(.55, .75, fbm(pr * [1, 1, 1], 300, 93, 2)) * .25)
+sporco = np.where(co, 0, np.where(la, sporco * .25, sporco * .6)); fine = np.where(co, .5, fine); medio = np.where(co, .5, medio)

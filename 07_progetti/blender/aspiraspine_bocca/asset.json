@@ -1,0 +1,321 @@
+{
+ "nome": "AspiraspineBocca",
+ "lavoro": "bocca_v001",
+ "tipo": "prop",
+ "altezza_m": 0.63,
+ "px_cima": 0,
+ "px_terra": 6300,
+ "px_asse": 3150,
+ "px_immagine": 6930,
+ "dettaglio_gioco": 0.9,
+ "risoluzione": 4096,
+ "davanti_mm": 0,
+ "immagini": {},
+ "classi": [
+  {
+   "nome": "Acciaio",
+   "tipo": "metallo",
+   "colore": [
+    176,
+    168,
+    162
+   ],
+   "roughness": 0.34,
+   "sporco": 0.5,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.43,
+     0.39,
+     0.36
+    ],
+    "metallo": 0.8,
+    "rough": 0.35
+   }
+  },
+  {
+   "nome": "Ferro",
+   "tipo": "metallo",
+   "colore": [
+    128,
+    116,
+    108
+   ],
+   "roughness": 0.45,
+   "sporco": 0.6,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.22,
+     0.18,
+     0.15
+    ],
+    "metallo": 0.7,
+    "rough": 0.45
+   }
+  },
+  {
+   "nome": "Tubo",
+   "tipo": "metallo",
+   "colore": [
+    118,
+    106,
+    102
+   ],
+   "roughness": 0.42,
+   "sporco": 0.5,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.18,
+     0.145,
+     0.135
+    ],
+    "metallo": 0.7,
+    "rough": 0.4
+   }
+  },
+  {
+   "nome": "Nastro",
+   "tipo": "gomma",
+   "colore": [
+    158,
+    158,
+    160
+   ],
+   "roughness": 0.34,
+   "sporco": 0.35,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.349,
+     0.349,
+     0.359
+    ],
+    "metallo": 0.3,
+    "rough": 0.3
+   }
+  },
+  {
+   "nome": "Nero",
+   "tipo": "gomma",
+   "colore": [
+    52,
+    50,
+    48
+   ],
+   "roughness": 0.6,
+   "sporco": 0.4,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.035,
+     0.032,
+     0.03
+    ],
+    "metallo": 0,
+    "rough": 0.6
+   }
+  },
+  {
+   "nome": "Rosso",
+   "tipo": "gomma",
+   "colore": [
+    170,
+    44,
+    34
+   ],
+   "roughness": 0.4,
+   "sporco": 0.5,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.4,
+     0.025,
+     0.016
+    ],
+    "metallo": 0,
+    "rough": 0.4
+   }
+  },
+  {
+   "nome": "Quadrante",
+   "tipo": "gomma",
+   "colore": [
+    206,
+    204,
+    190
+   ],
+   "roughness": 0.5,
+   "sporco": 0.4,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.62,
+     0.6,
+     0.51
+    ],
+    "metallo": 0,
+    "rough": 0.5
+   }
+  },
+  {
+   "nome": "Spine",
+   "tipo": "legno",
+   "colore": [
+    214,
+    184,
+    126
+   ],
+   "roughness": 0.6,
+   "sporco": 0.2,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.67,
+     0.48,
+     0.21
+    ],
+    "metallo": 0,
+    "rough": 0.6
+   }
+  }
+ ],
+ "graffi": 0,
+ "scheggiature": 0,
+ "bordi_fitti": true,
+ "seme": 27,
+ "parti": [
+  {
+   "nome": "Canna",
+   "pezzi": [
+    "canna_dentro",
+    "collo_bocca",
+    "anello_bocca",
+    "imbuto",
+    "denti",
+    "ribattini",
+    "griglia",
+    "nastro_bocca"
+   ],
+   "perno": [
+    0,
+    0,
+    206
+   ]
+  },
+  {
+   "nome": "Spine",
+   "padre": "Canna",
+   "pezzi": [
+    "spine"
+   ],
+   "perno": [
+    0,
+    0,
+    590
+   ]
+  },
+  {
+   "nome": "Leva",
+   "pezzi": [
+    "leva"
+   ],
+   "perno": [
+    0,
+    -21.5,
+    315
+   ],
+   "asse": "X",
+   "prova": [
+    0,
+    -7
+   ]
+  },
+  {
+   "nome": "Lancetta",
+   "pezzi": [
+    "lancetta"
+   ],
+   "perno": [
+    0,
+    59,
+    333
+   ],
+   "asse": "Z",
+   "prova": [
+    0,
+    260
+   ]
+  }
+ ],
+ "primi_piani": [
+  {
+   "nome": "bocca",
+   "occhio": [
+    0.34,
+    -0.42,
+    0.86
+   ],
+   "mira": [
+    0,
+    0,
+    0.56
+   ],
+   "lente": 70
+  },
+  {
+   "nome": "chi_gioca",
+   "occhio": [
+    0.09,
+    -0.26,
+    0.02
+   ],
+   "mira": [
+    0,
+    -0.02,
+    0.36
+   ],
+   "lente": 45
+  },
+  {
+   "nome": "impugnatura",
+   "occhio": [
+    0.52,
+    0.1,
+    0.3
+   ],
+   "mira": [
+    0,
+    0,
+    0.28
+   ],
+   "lente": 60
+  }
+ ],
+ "cartella": "aspiraspine_bocca",
+ "densita": {
+  "quadrante": 2.5,
+  "lancetta": 2
+ },
+ "foto_parti": [
+  {
+   "nome": "pressione",
+   "angoli": {
+    "Lancetta": 200,
+    "Leva": -7
+   },
+   "occhio": [
+    0.1,
+    -0.24,
+    0.13
+   ],
+   "mira": [
+    0,
+    -0.045,
+    0.32
+   ],
+   "lente": 60
+  }
+ ]
+}

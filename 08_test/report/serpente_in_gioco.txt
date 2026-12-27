@@ -1,0 +1,8 @@
+  passaggio a attacco: il corpo si sposta di 0.01 cm in un fotogramma, prima 0.00
+  passaggio a srotola: il corpo si sposta di 0.02 cm in un fotogramma, prima 0.04
+  passaggio a strisciata: il corpo si sposta di 1.45 cm in un fotogramma, prima 1.46
+  passaggio a strisciata: il corpo si sposta di 2.19 cm in un fotogramma, prima 2.09
+  passaggio a strisciata: il corpo si sposta di 1.99 cm in un fotogramma, prima 1.90
+  passaggio a arrotola: il corpo si sposta di 2.19 cm in un fotogramma, prima 2.09
+  passaggio a attesa: il corpo si sposta di 0.01 cm in un fotogramma, prima 0.02
+strappo piu' grande nel moto del corpo: 2.63 cm tra un fotogramma e il successivo

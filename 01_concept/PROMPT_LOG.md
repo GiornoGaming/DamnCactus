@@ -11,6 +11,114 @@ Una voce per generazione tenuta, la più recente in alto. Serve a rifare o varia
 - Esito: approvato / scartato / da rifare — nota
 ```
 
+### 2026-12-27 — props/ritrovamenti_foto_it01.png
+- Modello: gemini-nano-banana-3
+- Riferimenti inviati: props/ritrovamenti_konver_it01.png
+- Prompt: A contact sheet of exactly six separate square pictures in a clean 3 columns by 2 rows grid with plain white gutters between them, no text or letters anywhere. The first five are black-and-white 1987 local newspaper photographs of a stylized 3D animated world with rounded sculpted shapes, slightly grainy with a coarse print halftone. Top left: chest-up portrait of a circus clown with a round nose, a tiny top hat, tufts of curly hair on the sides and a ruffled collar, smiling, as in the reference image. Top middle: a striped circus tent at dusk at the edge of a tiny desert village. Top right: a striped hot air balloon with a small basket rising at night above low village rooftops, a loose rope hanging from the basket. Bottom left: one gigantic saguaro cactus alone on a dune at dawn, seen from far away, empty desert around it. Bottom middle: an empty old courtroom with a judge's high bench and a single wooden chair in front of it, seen from the back. Bottom right: not a photo but a naive child-like pencil drawing on plain white paper of a hot air balloon tied by a rope to the ground and one tiny stick figure next to the rope.
+- Esito: usata (scelta di Claude, da confermare). Sei riquadri puliti e senza scritte; il coltellino in mano all'omino aggiunto da script
+
+### 2026-12-27 — personaggi/cinghiale_tavola_fronte_it02.png
+- Modello: gemini-nano-banana-3
+- Riferimenti inviati: personaggi/cinghiale_tavola_fronte_it01.png
+- Prompt: Edit of the reference image: the same wild boar, same strict front view, same face, body, fur, colours, size and position in the frame. Change only two things: the hind legs are exactly hidden behind the front legs, so only TWO legs are visible in total, the two front legs, both vertical, hooves flat on the ground; and the tail is completely hidden behind the body. No other leg, hoof or tail is visible anywhere. Plain flat light grey background, no cast shadow, no text.
+- Esito: usata per il modello (scelta di Claude, da confermare). Si vedono solo due zampe, come serve ai generatori 3D
+
+### 2026-12-27 — personaggi/cinghiale_tavola_retro_it02.png
+- Modello: gemini-nano-banana-3
+- Riferimenti inviati: personaggi/cinghiale_tavola_retro_it01.png
+- Prompt: Edit of the reference image: the same wild boar, same strict back view, same body, tail, ears, fur, colours, size and position in the frame. Change only the legs: the front legs are exactly hidden behind the hind legs, so only TWO legs are visible in total, the two hind legs, both vertical, hooves flat on the ground. No other leg or hoof is visible anywhere. Plain flat light grey background, no cast shadow, no text.
+- Esito: usata per il modello (scelta di Claude, da confermare)
+
+### 2026-12-27 — personaggi/cinghiale_tavola_lato_it02.png
+- Modello: gemini-nano-banana-3
+- Riferimenti inviati: personaggi/cinghiale_tavola_lato_it01.png
+- Prompt: Edit of the reference image: the same wild boar, same strict side view facing right, same head, body, fur, colours, tail, size and position in the frame. Change only the legs: the animal stands perfectly square, so the far legs are exactly hidden behind the near legs. Only TWO legs are visible in total: one front leg and one hind leg, both vertical, hooves flat on the same ground line. No other leg or hoof is visible anywhere. Plain flat light grey background, no cast shadow, no text.
+- Esito: usata per il modello (scelta di Claude, da confermare)
+
+### 2026-12-27 — personaggi/serpente_testa_fronte_it01.png
+- Modello: gemini-nano-banana-3
+- Riferimenti inviati: personaggi/serpente_testa_lato_it01.png, personaggi/serpente_ritaglio.png
+- Prompt: Character model sheet of the head and neck of the rattlesnake in the reference image: same broad chunky head in warm sand and olive tan with a few darker brown patches on top, same heavy angry brow ridges over half-closed white eyes with dark vertical pupils, same small nostrils, same wide closed mouth line, lighter cream belly scales under the chin and along the front of the neck. No tongue, mouth closed. Strict front view, orthographic camera at exactly 90 degrees, the face looks straight at the camera, perfectly symmetrical, both eyes visible; the neck is hidden behind the head. Same head as in the first reference image (side view). Only the head and a short straight piece of neck, cut cleanly behind; the neck runs perfectly horizontal straight back from the head, like a snake lying stretched on a table, head level. Nothing else in the picture. Plain flat light grey background, soft even lighting, no cast shadow, no text.
+- Esito: usata per la testa (scelta di Claude, da confermare)
+
+### 2026-12-27 — personaggi/serpente_testa_lato_it01.png
+- Modello: gemini-nano-banana-3
+- Riferimenti inviati: personaggi/serpente_ritaglio.png
+- Prompt: Character model sheet of the head and neck of the rattlesnake in the reference image: same broad chunky head in warm sand and olive tan with a few darker brown patches on top, same heavy angry brow ridges over half-closed white eyes with dark vertical pupils, same small nostrils, same wide closed mouth line, lighter cream belly scales under the chin and along the front of the neck. No tongue, mouth closed. Strict side profile, orthographic camera at exactly 90 degrees, the head faces the right edge of the picture. Only the head and a short straight piece of neck, cut cleanly behind; the neck runs perfectly horizontal straight back from the head, like a snake lying stretched on a table, head level. Nothing else in the picture. Plain flat light grey background, soft even lighting, no cast shadow, no text.
+- Esito: usata per la testa (scelta di Claude, da confermare)
+
+### 2026-12-27 — personaggi/cinghiale_tavola_retro_it01.png
+- Modello: gemini-nano-banana-3
+- Riferimenti inviati: personaggi/cinghiale_tavola_fronte_it01.png, personaggi/cinghiale_tavola_lato_it01.png
+- Prompt: Character model sheet view of the same wild boar shown in the reference images (front view and side view), with the same colours and proportions. Strict back view, orthographic camera at exactly 90 degrees, the animal faces away from the camera, only its rear is visible, no face visible, perfectly symmetrical. Its thin tail hangs straight down in the middle, tuft at the end. Behind the back we see the tuft of dark bristles and the tips of the two ears. It stands still on four straight legs, all hooves flat on the same ground line. Only this one animal, whole body in frame with margin on every side. Plain flat light grey background, soft even lighting, no cast shadow on the background, no text.
+- Esito: superata da it02: quattro zampe in vista, il generatore 3D le raddoppiava
+
+### 2026-12-27 — personaggi/cinghiale_tavola_lato_it01.png
+- Modello: gemini-nano-banana-3
+- Riferimenti inviati: personaggi/cinghiale_tavola_fronte_it01.png, personaggi/cinghiale_ritaglio.png
+- Prompt: Character model sheet view of the same wild boar shown in the first reference image (front view), with the same colours and proportions. Strict side profile, orthographic camera at exactly 90 degrees, the animal faces the right edge of the picture. Only this one animal, whole body in frame with margin on every side. It stands still on four straight legs, all four hooves flat on the same ground line, head level. Plain flat light grey background, soft even lighting, no cast shadow on the background, no text. Mouth closed, one tusk visible, nothing in its mouth.
+- Esito: superata da it02: zampe lontane in vista
+
+### 2026-12-27 — personaggi/cinghiale_tavola_fronte_it01.png
+- Modello: gemini-nano-banana-3
+- Riferimenti inviati: personaggi/cinghiale_ritaglio.png
+- Prompt: Character model sheet view of the animal in the reference image, redesigned as a wild boar: same round chunky body with short dark brown bristly fur, same upright tuft of bristles on the head and neck, same big round pink snout, same small pointed ears, same big expressive white eyes with dark pupils, same short legs with dark hooves; no pale collar band on the shoulders; two short ivory tusks curving up from the lower jaw; short thin tail with a small tuft. Nothing in its mouth, mouth closed. Strict front view, orthographic camera at exactly 90 degrees, the animal faces the camera, perfectly symmetrical. Only this one animal, whole body in frame with margin on every side. It stands still on four straight legs, all four hooves flat on the same ground line, head level. Plain flat light grey background, soft even lighting, no cast shadow on the background, no text.
+- Esito: superata da it02: quattro zampe in vista
+
+### 2026-12-26 — personaggi/armadillo_tavola_fronte_it01.png
+- Modello: gemini-nano-banana-3
+- Riferimenti inviati: personaggi/armadillo_ritaglio.png, esplorazione/armadillo_lato_pro_it01.png
+- Prompt: Model sheet front view of the armadillo character for 3D modelling. The first reference image shows the character: use the large armadillo in the foreground for the head, face, ears, eyes, colours and shell scales. The second reference image is the exact side view of the same animal: use it for the proportions, the height of the shell above the head, the length of the legs and the curve of the back. Keep the same character: long tapered snout with a round pink nose, large leaf-shaped upright ears with a warm pink-brown inside, large round white eyes with a brown iris, a cap of flat polygonal scales on the forehead, smooth pinkish-brown cheeks, a domed brown-grey shell made of a front shield with round pebble scales. View: strict orthographic front view at chest height, the camera looks straight at the nose, the animal is perfectly symmetrical left to right. It stands still on four straight legs, all four feet flat on the same ground line, the front legs hide the hind legs, head level, snout pointing straight at the camera, mouth closed, both ears spread evenly to the sides. The rounded front edge of the shell arches like a wide dome behind and above the head and comes down on both sides to just above the legs. The tail is hidden behind the body. Its back is empty: no spines on it. Only this one animal, whole body in frame with margin on every side. Handcrafted stop-motion puppet look, chunky volumes, clean matte scales, no scratches, no dust, no hairs. Soft even studio lighting without coloured light, no rim light, no cast shadow. Plain flat uniform light grey background, also under the feet. No text, no labels.
+- Esito: approvato dall'utente il 2026-12-26 come vista di fronte. Identita' giusta, simmetrica, altezze uguali al profilo (armadillo_lato_pro_it01); squame impastate e polvere in cima alla corazza, linea di terra non chiesta
+
+### 2026-12-26 — personaggi/picchio_tavola_fronte_it02.png
+- Modello: gemini-nano-banana-3
+- Riferimenti inviati: personaggi/picchio_tavola_fronte_it01.png
+- Prompt: Small local edit of this exact image. Change only three things. First, remove the dark patch in the middle of the chest below the neck: the throat, chest and belly are one continuous cream-white surface. Second, the red crest is swept straight back away from the camera instead of standing up: seen from the front it is a low rounded red cap that follows the skull, with only a few short thick pointed tips showing just above and behind the top of the head, rising no more than a quarter of the head height, in a slightly deeper saturated red. Third, remove the shadow on the floor: the background is one completely flat uniform light grey, also under the feet. Everything else stays pixel-identical: same face, eyes, beak, neck, wings, feathers, body, legs, feet, tail, same size, same position, same light, same camera.
+- Esito: approvato dall'utente il 2026-12-26 come vista di fronte. Petto pulito, ciuffo all'indietro, fondo piatto. Profilo e retro chiesti da questa immagine: due richieste ciascuno, tutte rifiutate dal servizio (PROHIBITED_CONTENT, nessun motivo dato); non si insiste
+
+### 2026-12-26 — personaggi/picchio_tavola_fronte_it01.png
+- Modello: gemini-nano-banana-3
+- Riferimenti inviati: personaggi/picchio_ritaglio.png
+- Prompt: Edit the reference character, a cartoon woodpecker, into a model sheet front view for 3D modelling. Keep the same character: same chunky stylised proportions with a big head and a small upright egg-shaped body, same swept-back bright red crest made of a few thick pointed locks, same huge round pale yellow eyes with one large black pupil, same cream-white face with a dark charcoal band running from the eye down the neck, same long straight slate-grey beak, same cream-white chest and belly, same dark charcoal wings each with two zigzag rows of cream-white feather tips, same grey bird feet with long toes, same dark forked tail. Change only this: strict orthographic front view at chest height, the bird stands upright on flat ground facing the camera, perfectly symmetrical, beak closed and pointing straight at the camera, both wings half open and angled down about 45 degrees like arms in an A-pose, clearly separated from the body and from the legs, with the feathers grouped into a few thick sculpted shapes, two short legs apart with both feet flat, the tail straight down behind and only just visible between the legs. Handcrafted stop-motion puppet look, matte, solid sculpted feathers without fluff or loose hairs. Soft even studio lighting without coloured light, no rim light, no cast shadow. Plain flat light grey background, whole figure from crest to feet and both wing tips inside the frame. No cactus, no ground texture, no text.
+- Esito: superato da it02. Identita' giusta; macchia scura inventata sul petto, ciuffo dritto, ombra a terra
+
+### 2026-12-26 — esplorazione/armadillo_scena_nb3_it01.png
+- Modello: gemini-nano-banana-3
+- Riferimenti inviati: _bibbia/chiave_miniatura_it01.png, esplorazione/armadillo_ritaglio.png
+- Prompt: The first reference image sets the style, the light and the hand. The second reference image shows the character: the large armadillo in the foreground of the reference image: same head and snout with the pink nose, same ears, same eyes, same scaly brown-grey shell with a front shield, a rear shield and narrow bands between them, same legs, claws and tail. First-person game view: the same floating hand with the steel handcuff, short chain and rounded stump enters from the lower right corner and drops one long pale spine onto the armadillo's back, which already carries a small neat pile of pale spines. The armadillo stands on the orange sand at the centre left, on four legs, looking up at the hand, happy and eager. One teal-green round cactus with long pale spines stands behind it. Exactly one hand, exactly one armadillo, no other animals, no vending machine.
+- Esito: in prova. Stile e mano giusti, cactus spostato dietro e composizione pulita; rimasti il mucchio a terra e un saguaro lontano, una zampa alzata
+
+### 2026-12-26 — esplorazione/armadillo_scena_pro_it01.png
+- Modello: gemini-3-pro-image
+- Riferimenti inviati: _bibbia/chiave_miniatura_it01.png, esplorazione/armadillo_ritaglio.png
+- Prompt: The first reference image sets the style, the light and the hand. The second reference image shows the character: the large armadillo in the foreground of the reference image: same head and snout with the pink nose, same ears, same eyes, same scaly brown-grey shell with a front shield, a rear shield and narrow bands between them, same legs, claws and tail. First-person game view: the same floating hand with the steel handcuff, short chain and rounded stump enters from the lower right corner and drops one long pale spine onto the armadillo's back, which already carries a small neat pile of pale spines. The armadillo stands on the orange sand at the centre left, on four legs, looking up at the hand, happy and eager. One teal-green round cactus with long pale spines stands behind it. Exactly one hand, exactly one armadillo, no other animals, no vending machine.
+- Esito: in prova. Stile e mano giusti; cactus lasciato dov'era nella scena chiave, l'armadillo ci finisce addosso; una zampa alzata
+
+### 2026-12-26 — esplorazione/armadillo_posa_nb3_it01.png
+- Modello: gemini-nano-banana-3
+- Riferimenti inviati: esplorazione/armadillo_ritaglio.png
+- Prompt: The same character: the large armadillo in the foreground of the reference image: same head and snout with the pink nose, same ears, same eyes, same scaly brown-grey shell with a front shield, a rear shield and narrow bands between them, same legs, claws and tail. New pose and new angle: seen from behind in three-quarter view, it stands upright on its hind legs, hugging a bundle of long pale cactus spines against its chest with both front paws, and turns its head back over its shoulder to look at the camera, proud smile. Its shell is fully visible from behind and nothing lies on it. Only this one animal, whole body in frame. Plain flat light grey background, soft even lighting. Handcrafted stop-motion puppet look, chunky volumes, sculpted creases, matte shell with fine dust and scratches, no plastic toy surfaces, no black outlines, no text, no labels, no watermark.
+- Esito: in prova. Il personaggio resta lui (muso, squame, colori); le spine sono un groviglio e non un fascio, bocca aperta
+
+### 2026-12-26 — esplorazione/armadillo_posa_pro_it01.png
+- Modello: gemini-3-pro-image
+- Riferimenti inviati: esplorazione/armadillo_ritaglio.png
+- Prompt: The same character: the large armadillo in the foreground of the reference image: same head and snout with the pink nose, same ears, same eyes, same scaly brown-grey shell with a front shield, a rear shield and narrow bands between them, same legs, claws and tail. New pose and new angle: seen from behind in three-quarter view, it stands upright on its hind legs, hugging a bundle of long pale cactus spines against its chest with both front paws, and turns its head back over its shoulder to look at the camera, proud smile. Its shell is fully visible from behind and nothing lies on it. Only this one animal, whole body in frame. Plain flat light grey background, soft even lighting. Handcrafted stop-motion puppet look, chunky volumes, sculpted creases, matte shell with fine dust and scratches, no plastic toy surfaces, no black outlines, no text, no labels, no watermark.
+- Esito: in prova. Posa e fascio di spine giusti; colori spenti, squame confuse e graffi non presenti nel disegno
+
+### 2026-12-26 — esplorazione/armadillo_lato_nb3_it01.png
+- Modello: gemini-nano-banana-3
+- Riferimenti inviati: esplorazione/armadillo_ritaglio.png
+- Prompt: Character model sheet view of the large armadillo in the foreground of the reference image: same head and snout with the pink nose, same ears, same eyes, same scaly brown-grey shell with a front shield, a rear shield and narrow bands between them, same legs, claws and tail. Strict side profile, orthographic camera at exactly 90 degrees, the animal faces the right edge of the picture. It stands still on four straight legs, all four feet flat on the same ground line, head level, mouth closed, tail relaxed. Its back is empty: no spines on it. Only this one animal, whole body in frame with margin on every side. Plain flat light grey background, soft even lighting, no cast shadow on the background. Handcrafted stop-motion puppet look, chunky volumes, sculpted creases, matte shell with fine dust and scratches, no plastic toy surfaces, no black outlines, no text, no labels, no watermark.
+- Esito: in prova. Corazza piu' vicina al disegno; non e' un profilo esatto: si vedono il secondo orecchio e le zampe lontane, e c'e' l'ombra a terra
+
+### 2026-12-26 — esplorazione/armadillo_lato_pro_it01.png
+- Modello: gemini-3-pro-image
+- Riferimenti inviati: esplorazione/armadillo_ritaglio.png
+- Prompt: Character model sheet view of the large armadillo in the foreground of the reference image: same head and snout with the pink nose, same ears, same eyes, same scaly brown-grey shell with a front shield, a rear shield and narrow bands between them, same legs, claws and tail. Strict side profile, orthographic camera at exactly 90 degrees, the animal faces the right edge of the picture. It stands still on four straight legs, all four feet flat on the same ground line, head level, mouth closed, tail relaxed. Its back is empty: no spines on it. Only this one animal, whole body in frame with margin on every side. Plain flat light grey background, soft even lighting, no cast shadow on the background. Handcrafted stop-motion puppet look, chunky volumes, sculpted creases, matte shell with fine dust and scratches, no plastic toy surfaces, no black outlines, no text, no labels, no watermark.
+- Esito: in prova. Profilo esatto (un orecchio, zampe lontane coperte); graffi e polvere di troppo sulla corazza, linea di terra non chiesta
+
 ### 2026-12-24 — personaggi/venditore_tavola_destra_it02.png e venditore_tavola_sinistra_it03.png
 - Modello: nessuno, ritocco locale (`_sandbox/AssetFurnaceProva/ritocca_lato.py`, `prepara_viste.py`)
 - Riferimenti inviati: nessuno
