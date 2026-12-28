@@ -61,7 +61,8 @@ void ADetenuto::BeginPlay()
 {
 	Super::BeginPlay();
 	FaiMano();
-	for (const TCHAR* N : { TEXT("tensione"), TEXT("giusta"), TEXT("perfetta"), TEXT("presto"), TEXT("strappo"), TEXT("pulito"), TEXT("serie") })
+	FaiCannuccia();
+	for (const TCHAR* N : { TEXT("tensione"), TEXT("giusta"), TEXT("perfetta"), TEXT("presto"), TEXT("strappo"), TEXT("pulito"), TEXT("serie"), TEXT("buca"), TEXT("sorso"), TEXT("vuoto"), TEXT("piega") })
 	{
 		const FString Percorso = FString::Printf(TEXT("/Game/DamnCactus/Audio/S_%s.S_%s"), N, N);
 		if (USoundBase* S = LoadObject<USoundBase>(nullptr, *Percorso, nullptr, LOAD_NoWarn | LOAD_Quiet)) Suoni.Add(N, S);
@@ -126,8 +127,10 @@ void ADetenuto::Tick(float Dt)
 	}
 	if (Gesti()) Lavora(Dt); else Cammina(Dt);
 	bAutoGiuPrima = bAutoGiu;
+	MuoviPaglia(Dt);
 	MuoviCamera(Dt);
 	MuoviMano(Dt);
+	MuoviGocce(Dt);
 	ScansaSpine(Dt);
 	Guarisci(Dt);
 	MuoviVolanti(Dt);
@@ -154,7 +157,7 @@ void ADetenuto::Cammina(float Dt)
 	{
 		const FVector V = It->GetActorLocation() - GetActorLocation();
 		const float D = V.Size2D() - 40.f * It->Grandezza;	// dalla buccia, non dal centro: ce ne sono di grandi
-		if (D < Meglio && FVector::DotProduct(V.GetSafeNormal2D(), Verso.Vector()) > 0.6f && It->RimasteTotali() > 0)
+		if (D < Meglio && FVector::DotProduct(V.GetSafeNormal2D(), Verso.Vector()) > 0.6f && It->DaFare())
 		{
 			Meglio = D;
 			Vicino = *It;
@@ -190,9 +193,16 @@ void ADetenuto::Puntatore(bool bLibero)
 	M.SetHideCursorDuringCapture(false);
 	M.SetLockMouseToViewportBehavior(EMouseLockMode::LockAlways);
 	PC->SetInputMode(M);
+	CentraMouse();
+}
+
+void ADetenuto::CentraMouse()
+{
+	APlayerController* PC = Cast<APlayerController>(GetController());
 	int32 L = 0, A = 0;
+	if (!PC || bAuto) return;
 	PC->GetViewportSize(L, A);
-	if (!bAuto) PC->SetMouseLocation(L / 2, A / 2);
+	PC->SetMouseLocation(L / 2, A / 2);
 }
 
 void ADetenuto::Entra(ACactusProva* C)
@@ -203,18 +213,25 @@ void ADetenuto::Entra(ACactusProva* C)
 	Indice = INDEX_NONE;
 	Attesa = 0.f;
 	GetCharacterMovement()->StopMovementImmediately();
-	// la zona piu' vicina a chi guarda, fra quelle con ancora spine
+	// la zona piu' vicina a chi guarda, fra quelle con ancora spine o acqua
 	int32 Migliore = 0;
 	float D = BIG_NUMBER;
 	for (int32 I = 0; I < C->Zone.Num(); ++I)
 	{
 		const float Q = FVector::DistSquared(C->Zone[I].Centro + C->Zone[I].Fuori * 60.f, Camera->GetComponentLocation());
-		if (C->Rimaste(I) > 0 && Q < D) { D = Q; Migliore = I; }
+		if (C->DaFare(I) && Q < D) { D = Q; Migliore = I; }
 	}
 	Zona = Migliore;
-	Posto = Camera->GetComponentTransform();
+	VistaPer = INDEX_NONE;
+	Occhiata = VistaVel = FVector2D::ZeroVector;
+	MiraVel = FVector::ZeroVector;
+	if (C->Zone.IsValidIndex(Zona))
+	{
+		Vista = VistaMeta = FVector2D(C->Zone[Zona].Fuori.Rotation().Yaw, 10.f);
+		Mira = MiraMeta = C->Zone[Zona].Centro;
+	}
 	Puntatore(true);
-	Dice(TEXT("Tieni premuto e rilascia nella zona chiara"));
+	Dice(TEXT("Tieni premuto e rilascia sulla zona accesa: il centro è perfetto"));
 }
 
 void ADetenuto::Esci()
@@ -240,6 +257,7 @@ void ADetenuto::VaiAZona(int32 Z)
 	const int32 N = Cactus->Zone.Num();
 	Zona = (Z % N + N) % N;
 	Indice = INDEX_NONE;
+	CentraMouse();
 	Attesa = FMath::Max(Attesa, 0.35f);
 }
 
@@ -269,12 +287,14 @@ const FSpina* ADetenuto::Scelta() const
 
 bool ADetenuto::Bersaglio(const FSpina& S) const
 {
-	return !S.bTolta && (bMano || S.Zona == Zona);
+	// su un rametto pulito si sceglie dove infilare la cannuccia: dove prima c'era una spina
+	return bMano ? !S.bTolta : S.Zona == Zona && S.bTolta == Cactus->DaBere(Zona);
 }
 
 bool ADetenuto::PuntoSpina(const FSpina& S, FVector2D& Fuori) const
 {
 	const APlayerController* PC = Cast<APlayerController>(GetController());
+	if (PC && S.bTolta && Cactus.IsValid()) return PagliaPronta() && PC->ProjectWorldLocationToScreen(S.Base + Cactus->Normale(S) * 0.5f, Fuori, true);
 	if (!PC || !S.Mesh) return false;
 	// dove si pinza
 	return PC->ProjectWorldLocationToScreen(ACactusProva::Punto(S.Mesh, 0.5f), Fuori, true);
@@ -295,8 +315,9 @@ int32 ADetenuto::Premio() const
 float ADetenuto::ZonaOra(const FSpina& S) const
 {
 	const UParametriSpina* P = GetDefault<UParametriSpina>();
-	// quando ti togli le spine dalla mano la zona resta intera: devi poterne uscire
-	return P->Zona(S.Taglia) * (bMano ? 1.f : FMath::Max(0.4f, 1.f - NellaMano.Num() * P->StringePerPuntura));
+	if (S.bTolta) return P->ZonaCannuccia;
+	// quando ti togli le spine dalla mano la zona resta intera: devi poterne uscire. Con la gola secca la mano trema
+	return P->Zona(S.Taglia) * (bMano || AcquaMeta > 0.f ? 1.f : 0.7f) * (bMano ? 1.f : FMath::Max(0.4f, 1.f - NellaMano.Num() * P->StringePerPuntura));
 }
 
 bool ADetenuto::Cursore(FVector2D& Parte) const
@@ -335,7 +356,15 @@ void ADetenuto::SceglieSpina()
 	const float X = Q.X * L, Y = Q.Y * A;
 	int32 Nuovo = INDEX_NONE;
 	float Meglio = BIG_NUMBER;
-	for (int32 I = 0; I < E->Num(); ++I)
+	// sul cactus il mouse scorre sul rametto steso come un foglio: gira la camera e la scelta non cambia
+	const FVector2D Foglio((Q.X - 0.5) * 2.3, (0.5 - Q.Y) * 2.3);
+	if (!bMano) for (int32 I = 0; I < E->Num(); ++I)
+	{
+		if (!Bersaglio((*E)[I])) continue;
+		const float D = FVector2D::Distance((*E)[I].Sul, Foglio) - (I == Indice ? 0.04f : 0.f);
+		if (D < Meglio) { Meglio = D; Nuovo = I; }
+	}
+	else for (int32 I = 0; I < E->Num(); ++I)
 	{
 		FVector2D P;
 		if (!Bersaglio((*E)[I]) || !PuntoSpina((*E)[I], P)) continue;
@@ -357,12 +386,14 @@ void ADetenuto::Lavora(float Dt)
 	if (!bLavora) Passi();	// con la mano davanti agli occhi si puo' continuare a camminare
 	SecondiLavoro += Dt;
 	Attesa = FMath::Max(0.f, Attesa - Dt);
+	if (Paglia == EPaglia::Beve || Paglia == EPaglia::Sfila) { Bevi(Dt); return; }
 
 	if (!bPreme)
 	{
 		if (AppenaPremuto(EKeys::RightMouseButton) || (bLavora && AppenaPremuto(EKeys::S))) { Esci(); return; }
-		if (!bMano && AppenaPremuto(EKeys::D)) VaiAZona(Zona + 1);
-		if (!bMano && AppenaPremuto(EKeys::A)) VaiAZona(Zona - 1);
+		if (!bMano && AppenaPremuto(EKeys::D)) Prossimo(1);
+		if (!bMano && AppenaPremuto(EKeys::A)) Prossimo(-1);
+		if (!bMano && AppenaPremuto(EKeys::T)) PulisciPerProva();
 		if (AppenaPremuto(EKeys::Q)) CambiaMano(!bMano);
 		if (!Gesti()) return;
 		SceglieSpina();
@@ -371,6 +402,7 @@ void ADetenuto::Lavora(float Dt)
 	TArray<FSpina>* E = Elenco();
 	if (!E || !E->IsValidIndex(Indice)) { bPreme = false; bInCoda = false; return; }
 	FSpina& S = (*E)[Indice];
+	if (S.bTolta) { Infila(Dt); return; }
 
 	// il clic risponde sempre, anche con le scritte a schermo. Solo mentre la camera si sposta resta in coda, e parte appena arriva
 	const bool bPronta = Attesa <= 0.f && Inquadrata();
@@ -501,19 +533,7 @@ void ADetenuto::Riuscita(FSpina& S, bool bPerfetta)
 	S.bTolta = true;
 	S.Mesh = nullptr;
 	Indice = INDEX_NONE;
-	if (Cactus->Rimaste(Zona) > 0) return;
-	Suona(TEXT("pulito"));
-	for (int32 I = 1; I < Cactus->Zone.Num(); ++I)
-	{
-		if (Cactus->Rimaste((Zona + I) % Cactus->Zone.Num()) > 0)
-		{
-			Dice(TEXT("Rametto pulito! Avanti il prossimo"));
-			VaiAZona(Zona + I);
-			return;
-		}
-	}
-	Dice(TEXT("Cactus pulito!"));
-	Esci();
+	if (Cactus->Rimaste(Zona) == 0) Pulito();
 }
 
 void ADetenuto::Strappata(FSpina& S)
@@ -550,8 +570,7 @@ void ADetenuto::Strappata(FSpina& S)
 	NellaMano.Add(N);
 	Indice = INDEX_NONE;
 	if (NellaMano.Num() == 1) Dice(TEXT("Ti sei punto: la spina resta nella mano. Q per toglierla"));
-	if (Cactus->Rimaste(Zona) == 0) VaiAZona(Zona + 1);
-	if (Cactus->RimasteTotali() == 0) { Dice(TEXT("Cactus pulito!")); Esci(); }
+	if (Cactus->Rimaste(Zona) == 0) Pulito();
 }
 
 // ---------------------------------------------------------------- camera, mano, spine che volano
@@ -565,47 +584,29 @@ void ADetenuto::MuoviCamera(float Dt)
 	Cura = FMath::FInterpConstantTo(Cura, bMano && !bLavora ? 1.f : 0.f, Dt, 3.5f);
 	if (bLavora && Cactus.IsValid() && Cactus->Zone.IsValidIndex(Zona))
 	{
-		const FZonaCactus& Z = Cactus->Zone[Zona];
-		FVector Dove = Z.Centro + Z.Fuori * P->DistanzaCamera + FVector(0, 0, 14.f);
 		FVector2D Q(0.5, 0.5);
 		Cursore(Q);
-		Q = (Q - FVector2D(0.5, 0.5)) * 2.0;	// da -1 a 1
-		if (!bPreme) Occhiata = FMath::Vector2DInterpTo(Occhiata, Q, Dt, 6.f);
-		FRotator R = (Z.Centro + FVector(0, 0, 2.f) - Dove).Rotation();
-		const FVector Destra = FRotationMatrix(R).GetUnitAxis(EAxis::Y), Su = FRotationMatrix(R).GetUnitAxis(EAxis::Z);
-		if (!bMano)
+		if (!bPreme) Occhiata = FMath::Vector2DInterpTo(Occhiata, (Q - FVector2D(0.5, 0.5)) * 2.0, Dt, 8.f);
+		const FSpina* S = bMano ? nullptr : Scelta();
+		if (S && Indice != VistaPer)
 		{
-			// la camera scorre con la mano, fino alle ultime spine del ramo
-			float Alto = 0.f, Basso = 0.f, Dx = 0.f, Sx = 0.f;
-			for (const FSpina& S : Cactus->Spine)
-			{
-				if (S.Zona != Zona || S.bTolta) continue;
-				const FVector V = S.Base + S.Dir * S.Lunghezza * 0.5f - Z.Centro;
-				const float U = V | Su, D = V | Destra;
-				Alto = FMath::Max(Alto, U); Basso = FMath::Min(Basso, U);
-				Dx = FMath::Max(Dx, D); Sx = FMath::Min(Sx, D);
-			}
-			Dove += Su * 0.65f * (Occhiata.Y < 0 ? -Occhiata.Y * Alto : Occhiata.Y * Basso);
-			Dove += Destra * 0.5f * (Occhiata.X > 0 ? Occhiata.X * Dx : -Occhiata.X * Sx);
-			// e in ogni caso il cerchio della spina scelta deve starci tutto
-			if (const FSpina* S = Scelta())
-			{
-				int32 L = 16, A = 9;
-				if (const APlayerController* PC = Cast<APlayerController>(GetController())) PC->GetViewportSize(L, A);
-				const FVector V = S->Base + S->Dir * S->Lunghezza * 0.5f - Dove;
-				const float Fondo = FMath::Max(20.f, V | R.Vector());
-				const float Largo = Fondo * FMath::Tan(FMath::DegreesToRadians(28.f)), Mezzo = Largo * A / FMath::Max(1, L);
-				const float U = V | Su, D = V | Destra;
-				Dove += Su * (U - FMath::Clamp(U, -0.6f * Mezzo, 0.5f * Mezzo));
-				Dove += Destra * (D - FMath::Clamp(D, -0.7f * Largo, 0.7f * Largo));
-			}
-			Dove.Z = FMath::Max(Dove.Z, 14.0);
+			VistaPer = Indice;
+			VistaMeta = S->bTolta ? VedutaPaglia(*S) : Veduta(*S);
+			MiraMeta = MiraDi(*S);
 		}
-		R.Yaw += Occhiata.X * 1.5f;
-		R.Pitch -= Occhiata.Y * 1.f;
-		const float K = 1.f - FMath::Exp(-7.f * Dt);
-		Posto.SetLocation(FMath::Lerp(Posto.GetLocation(), Dove, K));
-		Posto.SetRotation(FQuat::Slerp(Posto.GetRotation(), R.Quaternion(), K));
+		FVector2D Meta = VistaMeta;
+		// fra una fila di spine e l'altra la camera segue il mouse, cosi' non va a scatti; premendo si assesta sulla vista giusta
+		if (S && !bPreme) Meta += FVector2D(FMath::Clamp((S->Sul.X - Occhiata.X * 1.15) * Cactus->Zone[Zona].Largo * 0.55, -16.0, 16.0), FMath::Clamp((Occhiata.Y * -1.15 - S->Sul.Y) * 12.0, -6.0, 6.0));
+		Meta.X = Vista.X + FMath::FindDeltaAngleDegrees(Vista.X, Meta.X);	// dalla parte piu' corta
+		// parte piano e arriva piano, senza rimbalzi
+		const float Calma = bPreme ? 0.1f : 0.18f;	// premendo arriva prima, cosi' la mano tira gia' dritta
+		FMath::CriticallyDampedSmoothing(Vista, VistaVel, Meta, FVector2D::ZeroVector, Dt, Calma);
+		FMath::CriticallyDampedSmoothing(Mira, MiraVel, MiraMeta, FVector::ZeroVector, Dt, Calma);
+		FVector Dove = Mira + FRotator(Vista.Y, Vista.X, 0.f).Vector() * (P->DistanzaCamera - 8.f);
+		Dove.Z = FMath::Max(Dove.Z, 14.0);
+		FQuat Guarda = (Mira - Dove).Rotation().Quaternion();
+		Chinata(Dove, Guarda);
+		Posto = FTransform(Guarda, Dove);
 	}
 	const float M = FMath::SmoothStep(0.f, 1.f, Miscela);
 	FQuat R = FQuat::Slerp(Sguardo, Posto.GetRotation(), M);
@@ -638,7 +639,7 @@ void ADetenuto::FaiMano()
 	Anima = Cast<UAnimMano>(Pelle->GetAnimInstance());
 	const int32 Slot = Pelle->GetMaterialIndex(TEXT("Pelle_slot"));
 	if (Slot != INDEX_NONE) MatPelle = Pelle->CreateAndSetMaterialInstanceDynamic(Slot);
-	for (const TCHAR* N : { TEXT("Attesa"), TEXT("Prendi"), TEXT("Tira"), TEXT("Strappa"), TEXT("Getta"), TEXT("Puntura") })
+	for (const TCHAR* N : { TEXT("Attesa"), TEXT("Prendi"), TEXT("Tira"), TEXT("Strappa"), TEXT("Getta"), TEXT("Puntura"), TEXT("Regge"), TEXT("Infila") })
 	{
 		UAnimSequence* A = LoadObject<UAnimSequence>(nullptr, *FString::Printf(TEXT("/Game/DamnCactus/Mano/A_Mano_%s.A_Mano_%s"), N, N));
 		if (!A) UE_LOG(LogTemp, Error, TEXT("DamnCactus: manca l'animazione A_Mano_%s"), N);
@@ -694,7 +695,12 @@ void ADetenuto::Recita(float Dt)
 	if (!Anima || Clip.Num() < (int32)EGesto::Quanti) return;
 	auto Vai = [this](EGesto G, float T, float Sfuma) { if (Gesto != G) Inizia(G, Sfuma); TempoGesto = T; };
 	const float Passo = Dt * Ritmo() * 1.15f;
-	if (bPreme && !bMano)
+	if (Paglia != EPaglia::Tasca)
+	{
+		if (bPreme) Vai(EGesto::Infila, Riempito, 0.08f);
+		else { if (Gesto != EGesto::Regge) Inizia(EGesto::Regge, 0.16f); TempoGesto = FMath::Fmod(TempoGesto + Dt, 2.f); }
+	}
+	else if (bPreme && !bMano)
 	{
 		Getta();
 		if (Riempito < FinePresa) Vai(EGesto::Prendi, 0.4f * Riempito / FinePresa, 0.08f);
@@ -727,7 +733,9 @@ void ADetenuto::MuoviMano(float Dt)
 	float Veloce = 9.f;
 	const FSpina* S = Scelta();
 	const FTransform Occhio = Camera->GetComponentTransform();
-	if (bMano)
+	const bool bPaglia = ManoPaglia(Occhio, Dove, Giro, Veloce);
+	if (bPaglia) {}
+	else if (bMano)
 	{
 		Dove = FVector(52.f, -13.f, 1.f) + FVector(1.f, 2.f, 1.f) * FMath::Square(ManoLibera);
 		Giro = FRotator(0.f, 12.f, 0.f).Quaternion();
@@ -759,13 +767,17 @@ void ADetenuto::MuoviMano(float Dt)
 		Veloce = bPreme ? 40.f : 18.f;
 	}
 	// La mano resta dritta. Gira attorno alla pinza solo se dita, polso o manetta finirebbero nel cactus o nella sabbia, e solo quanto basta
-	const FVector2D Serve = bLavora && !bMano && Cactus.IsValid() ? Scansa(Occhio, Dove, Giro) : FVector2D::ZeroVector;
+	// Si conta com'e' quando la camera e' arrivata: durante il giro il polso sta fermo e viaggia con lo sguardo
+	const FQuat Arrivo = (-FRotator(VistaMeta.Y, VistaMeta.X, 0.f).Vector()).Rotation().Quaternion();
+	const FVector2D Serve = bLavora && !bMano && !bPaglia && Cactus.IsValid() ? Scansa(Arrivo, Occhio.TransformPosition(Dove), Giro) : FVector2D::ZeroVector;
 	Scansata = FMath::Vector2DInterpTo(Scansata, Serve, Dt, 9.f);
 	// se girare non basta, le dita scivolano verso la punta della spina
 	const bool bSopra = bLavora && !bMano && S && S->Mesh && Gesto != EGesto::Puntura && Gesto != EGesto::Strappa;
 	Scivola = FMath::FInterpTo(Scivola, bSopra ? FMath::Min(Resta * 1.4f, S->Lunghezza * 0.32f) : 0.f, Dt, 12.f);
 	if (bSopra) Dove += Occhio.InverseTransformVectorNoScale(S->Dir) * Scivola;
-	Giro = FRotator(0.f, Scansata.X, Scansata.Y).Quaternion() * Giro;
+	if (!bPaglia) Giro = FRotator(0.f, Scansata.X, Scansata.Y).Quaternion() * Giro;
+	// scende a prendere la cannuccia in tasca, e risale
+	if (InTasca > 0.f) { Dove += FVector(-6.f, 10.f, -42.f) * Morbido(InTasca); Veloce = FMath::Max(Veloce, 30.f); }
 	const float K = 1.f - FMath::Exp(-Veloce * Dt);
 	Mano->SetRelativeLocation(FMath::Lerp(Mano->GetRelativeLocation(), Dove, K));
 	Mano->SetRelativeRotation(FQuat::Slerp(Mano->GetRelativeRotation().Quaternion(), Giro, K));
@@ -788,11 +800,10 @@ void ADetenuto::MuoviMano(float Dt)
 	}
 }
 
-/** I gradi che servono per non entrare in niente: X = verso chi guarda, Y = attorno allo sguardo (negativo alza il polso) */
-FVector2D ADetenuto::Scansa(const FTransform& Occhio, const FVector& Dove, const FQuat& Giro)
+/** I punti della mano, rispetto alla pinza: nocche e falangi com'e' piegata adesso, poi polso, manetta e moncone */
+void ADetenuto::PuntiMano(TArray<FVector4>& Punti) const
 {
-	// i punti della mano, rispetto alla pinza: nocche e falangi com'e' piegata adesso, poi polso, manetta e moncone
-	TArray<FVector4, TInlineAllocator<32>> Punti;
+	Punti.Reset();
 	const FTransform W(Mano->GetComponentQuat(), Mano->GetComponentLocation());
 	auto Osso = [this, &W](const FString& N) { return W.InverseTransformPosition(Pelle->GetSocketLocation(FName(*N))); };
 	const FVector Palmo = Osso(TEXT("hand_r"));
@@ -806,22 +817,33 @@ FVector2D ADetenuto::Scansa(const FTransform& Occhio, const FVector& Dove, const
 	}
 	Punti.Add(FVector4(-0.5, 14.1, -14.8, 1.0)); Punti.Add(FVector4(-3.6, -1.4, -3.4, 0.5));
 	Punti.Add(FVector4(-10.5, 24.6, -18.4, 1.0)); Punti.Add(FVector4(-5.5, 26.5, -19.3, 1.0));
-	const FVector Pinzata = Occhio.TransformPosition(Dove);
-	TArray<FVector4, TInlineAllocator<32>> Vicini;
-	for (const FVector4& S : Cactus->Solidi) if (FVector::Dist(FVector(S), Pinzata) < S.W + 40.0) Vicini.Add(S);
+}
+
+/** Di quanti centimetri la mano, messa cosi', entra nel cactus o nella sabbia */
+float ADetenuto::Dentro(const TArray<FVector4>& Punti, const FQuat& Q, const FVector& Pinzata) const
+{
 	const double Sabbia = Terra() + 2.5;
-	auto Dentro = [&](const FQuat& Q, const FVector& Pinzata)
+	double Peggio = 0.0;
+	for (int32 I = 0; I < Punti.Num(); ++I)
 	{
-		double Peggio = 0.0;
-		for (int32 I = 0; I < Punti.Num(); ++I)
+		const FVector P = Pinzata + Q.RotateVector(FVector(Punti[I]));
+		// sotto la manetta la catena pende dritta: le si lascia posto
+		Peggio = FMath::Max(Peggio, Sabbia + (I == Punti.Num() - 4 ? 7.0 : 0.0) - (P.Z - Punti[I].W));
+		for (const FVector4& S : Cactus->Solidi)
 		{
-			const FVector P = Pinzata + Q.RotateVector(FVector(Punti[I]));
-			// sotto la manetta la catena pende dritta: le si lascia posto
-			Peggio = FMath::Max(Peggio, Sabbia + (I == Punti.Num() - 4 ? 7.0 : 0.0) - (P.Z - Punti[I].W));
-			for (const FVector4& S : Vicini) Peggio = FMath::Max(Peggio, S.W + Punti[I].W - FVector::Dist(P, FVector(S)));
+			const double R = S.W + Punti[I].W - Peggio;		// interessa solo chi fa peggio
+			if (R > 0.0 && FVector::DistSquared(P, FVector(S)) < R * R) Peggio = S.W + Punti[I].W - FVector::Dist(P, FVector(S));
 		}
-		return Peggio;
-	};
+	}
+	return Peggio;
+}
+
+/** I gradi che servono per non entrare in niente: X = verso chi guarda, Y = attorno allo sguardo (negativo alza il polso) */
+FVector2D ADetenuto::Scansa(const FQuat& Sguardo, const FVector& Pinzata, const FQuat& Giro)
+{
+	TArray<FVector4> Punti;
+	PuntiMano(Punti);
+	if (Gesto == EGesto::Tira) ManoChiusa = Punti;
 	FVector2D Meglio = FVector2D::ZeroVector;
 	double Costo = 1e9;
 	for (int32 Y = 0; Y <= 42; Y += 6) for (int32 R = -60; R <= 36; R += 6)
@@ -830,11 +852,46 @@ FVector2D ADetenuto::Scansa(const FTransform& Occhio, const FVector& Dove, const
 		// sfiorare va bene, un centimetro dentro pesa quanto trenta gradi; a parita', vince la posa piu' vicina a quella di adesso
 		const double Gradi = Y + FMath::Abs(R) + 0.25 * FVector2D::Distance(C, Scansata);
 		if (Gradi >= Costo) continue;
-		const double Totale = Gradi + 30.0 * FMath::Max(0.0, Dentro(Occhio.GetRotation() * FRotator(0.f, Y, R).Quaternion() * Giro, Pinzata) - 0.5);
+		const double Totale = Gradi + 30.0 * FMath::Max(0.0, Dentro(Punti, Sguardo * FRotator(0.f, Y, R).Quaternion() * Giro, Pinzata) - 0.5);
 		if (Totale < Costo) { Costo = Totale; Meglio = C; }
 	}
-	Resta = FMath::Max(0.0, Dentro(Occhio.GetRotation() * FRotator(0.f, Meglio.X, Meglio.Y).Quaternion() * Giro, Pinzata) - 0.3);
-	Compenetra = Dentro(Mano->GetComponentQuat(), Mano->GetComponentLocation());
+	Resta = FMath::Max(0.0, Dentro(Punti, Sguardo * FRotator(0.f, Meglio.X, Meglio.Y).Quaternion() * Giro, Pinzata) - 0.3);
+	Compenetra = Dentro(Punti, Mano->GetComponentQuat(), Mano->GetComponentLocation());
+	return Meglio;
+}
+
+FVector ADetenuto::MiraDi(const FSpina& S) const
+{
+	return FMath::Lerp(Cactus->Zone[S.Zona].Centro, S.Base + S.Dir * S.Lunghezza * 0.5f, 0.8f);
+}
+
+/** Da dove guardare una spina: la vista da cui la mano ci arriva dritta, senza toccare niente, e la spina si vede bene */
+FVector2D ADetenuto::Veduta(const FSpina& S, float* Tocca) const
+{
+	const FZonaCactus& Z = Cactus->Zone[S.Zona];
+	const float Fronte = Z.Fuori.Rotation().Yaw, Lontano = GetDefault<UParametriSpina>()->DistanzaCamera - 8.f;
+	const FVector M = MiraDi(S), Presa = S.Base + S.Dir * S.Lunghezza * Pinza;
+	FVector2D Meglio(Fronte, 10.f);
+	double Costo = 1e9;
+	for (int32 X = -96; X <= 96; X += 6) for (int32 Y = -8; Y <= 64; Y += 6)
+	{
+		const FVector V = FRotator(Y, Fronte + X, 0.f).Vector(), Occhio = M + V * Lontano;
+		const double Storta = FMath::RadiansToDegrees(FMath::Acos(FMath::Clamp(V | S.Dir, -1.0, 1.0)));
+		double C = 0.12 * FMath::Abs(X) + 0.2 * FMath::Abs(Y - 10) + 0.6 * FMath::Max(0.0, Storta - 25.0) + (Storta > 75.0 ? 100.0 : 0.0);
+		// vicino a dov'e' gia': meno strada, meno mal di mare
+		C += 0.05 * (FMath::Abs(FMath::FindDeltaAngleDegrees(VistaMeta.X, Fronte + X)) + FMath::Abs(VistaMeta.Y - Y));
+		C += 5.0 * FMath::Max(0.0, Terra() + 14.0 - Occhio.Z);
+		if (C >= Costo) continue;
+		for (const FVector4& K : Cactus->Solidi)
+		{
+			C += 3.0 * FMath::Max(0.0, 32.0 + K.W - FVector::Dist(Occhio, FVector(K)));		// la camera non sta addosso al cactus
+			C += 10.0 * FMath::Max(0.0, K.W - FMath::PointDistToSegment(FVector(K), Presa + V * 2.0, Occhio));	// e niente copre la spina
+		}
+		if (C >= Costo) continue;
+		C += 30.0 * FMath::Max(0.f, Dentro(ManoChiusa, (-V).Rotation().Quaternion(), Presa) - 0.5f);
+		if (C < Costo) { Costo = C; Meglio = FVector2D(Fronte + X, Y); }
+	}
+	if (Tocca) *Tocca = Dentro(ManoChiusa, (-FRotator(Meglio.Y, Meglio.X, 0.f).Vector()).Rotation().Quaternion(), Presa);
 	return Meglio;
 }
 
@@ -859,6 +916,7 @@ void ADetenuto::ScansaSpine(float Dt)
 		Dita.Add({ P2, P3, 1.5f });
 		Dita.Add({ P3, P3 + (P3 - P2) * 0.85f, 1.35f });
 	}
+	if (Paglia != EPaglia::Tasca) Dita.Add({ Cannuccia->GetComponentLocation(), Cannuccia->GetComponentTransform().TransformPosition(FVector(0, 0, 19.5)), 0.7f });
 	const FVector Centro = Mano->GetComponentLocation();
 	const float K = 1.f - FMath::Exp(-16.f * Dt);
 	for (int32 I = 0; I < Cactus->Spine.Num(); ++I)
@@ -1034,17 +1092,47 @@ void ADetenuto::Verifica(bool bOk, const FString& Cosa)
 	UE_LOG(LogTemp, Display, TEXT("PROVA %s"), *AutoRighe.Last());
 }
 
+/** Tutte le spine da prendere, una per una: da dove le guarda la camera e se la mano ci arriva dritta */
+void ADetenuto::AutoVedute()
+{
+	const TWeakObjectPtr<ACactusProva> Prima = Cactus;
+	const FVector2D MetaPrima = VistaMeta;
+	int32 Quante = 0, Dritte = 0, Strette = 0;
+	float Peggio = 0.f, Giro = 0.f, Alta = 0.f, Storta = 0.f;
+	TArray<FString> Righe = { TEXT("cactus;rametto;attorno;altezza;camera attorno;camera in alto;spina storta;mano dentro cm") };
+	int32 N = 0;
+	for (TActorIterator<ACactusProva> It(GetWorld()); It; ++It, ++N)
+	{
+		Cactus = *It;
+		for (const FSpina& S : It->Spine)
+		{
+			if (S.Zona < 0) continue;
+			float T = 0.f;
+			VistaMeta = FVector2D(It->Zone[S.Zona].Fuori.Rotation().Yaw, 10.f);
+			const FVector2D V = Veduta(S, &T);
+			const float X = FMath::FindDeltaAngleDegrees(It->Zone[S.Zona].Fuori.Rotation().Yaw, V.X), A = FMath::RadiansToDegrees(FMath::Acos(FMath::Clamp(FRotator(V.Y, V.X, 0.f).Vector() | S.Dir, -1.0, 1.0)));
+			++Quante; Dritte += T <= 0.8f ? 1 : 0; Strette += T > 2.f ? 1 : 0;
+			Peggio = FMath::Max(Peggio, T); Giro = FMath::Max(Giro, FMath::Abs(X)); Alta = FMath::Max<float>(Alta, V.Y); Storta = FMath::Max(Storta, A);
+			Righe.Add(FString::Printf(TEXT("%d;%d;%.2f;%.2f;%.0f;%.0f;%.0f;%.1f"), N, S.Zona, S.Sul.X, S.Sul.Y, X, V.Y, A, T));
+		}
+	}
+	Cactus = Prima; VistaMeta = MetaPrima;
+	FFileHelper::SaveStringArrayToFile(Righe, *(CartellaProve() / TEXT("vedute.csv")), FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM);
+	Verifica(Quante > 0 && Dritte >= Quante * 9 / 10 && Strette == 0, FString::Printf(TEXT("mano dritta su %d spine di %d, %d entrano oltre 2 cm (la peggiore %.1f). La camera gira fino a %.0f gradi e sale a %.0f, la spina piu' storta sta a %.0f"), Dritte, Quante, Strette, Peggio, Giro, Alta, Storta));
+}
+
 void ADetenuto::Auto(float Dt)
 {
 	AutoTempo += Dt;
-	if (bLavora && !bMano && Miscela > 0.99f)
+	if (bLavora && !bMano && Miscela > 0.99f && InTasca <= 0.f)	// mentre va in tasca e' fuori dallo schermo
 	{
 		// quanto scendono, rispetto alla sabbia, il moncone, la manetta e l'ultima maglia
 		const FTransform W = Mano->GetComponentTransform();
 		for (const FVector& B : { FVector(-10.5f, 24.6f, -18.4f), FVector(-5.5f, 26.5f, -19.3f), FVector(-0.5f, 14.1f, -14.8f) }) AutoBasso = FMath::Min<float>(AutoBasso, W.TransformPosition(B).Z - Terra());
 		AutoBasso = FMath::Min<float>(AutoBasso, Catena[3].Z - Terra());
 		AutoAlzata = FMath::Max<float>(AutoAlzata, Scansata.GetAbsMax());
-		if (Gesto == EGesto::Tira) AutoDentro = FMath::Max(AutoDentro, Compenetra);
+		const bool bFerma = FMath::Abs(FMath::FindDeltaAngleDegrees(Vista.X, VistaMeta.X)) < 10.f && VistaVel.Size() < 12.f;
+		if (Gesto == EGesto::Tira) { float& Q = bFerma ? AutoDentro : AutoPassaggio; Q = FMath::Max(Q, Compenetra); }
 	}
 	auto Avanti = [this]() { ++AutoPasso; AutoTempo = 0.f; bAutoFoto = false; };
 	const UParametriSpina* P = GetDefault<UParametriSpina>();
@@ -1084,9 +1172,28 @@ void ADetenuto::Auto(float Dt)
 	{
 		if (AutoColpo >= UE_ARRAY_COUNT(Colpi))
 		{
+			// prima una passata lenta da sinistra a destra: la camera deve girare in un verso solo, senza strappi
+			if (AutoGiro < 4.6f)
+			{
+				AutoGiro += Dt;
+				AutoCursore = FVector2D(FMath::Clamp((AutoGiro - 1.2f) / 3.f, 0.f, 1.f), 0.5);
+				if (AutoGiro > 1.3f && AutoGiro < 4.4f)
+				{
+					const float V = FMath::FindDeltaAngleDegrees(AutoVistaPrima, Vista.X);
+					AutoIndietro += FMath::Max(0.f, V);
+					AutoSvelta = FMath::Max(AutoSvelta, FMath::Abs<float>(VistaVel.X));
+					if ((AutoFilaTempo += Dt) > 0.2f && AutoQuadro < 16) { AutoFilaTempo = 0.f; Foto(FString::Printf(TEXT("giro_%02d"), AutoQuadro++)); }
+				}
+				AutoVistaPrima = Vista.X;
+				AutoTempo = 0.f;
+				if (AutoGiro >= 4.6f) { Verifica(AutoIndietro < 25.f && AutoSvelta < 220.f, FString::Printf(TEXT("passata da sinistra a destra: la camera torna indietro in tutto di %.0f gradi, al massimo va a %.0f gradi al secondo"), AutoIndietro, AutoSvelta)); }
+				break;
+			}
 			// il cursore va ai quattro bordi, su ogni ramo: il cerchio deve restare tutto nello schermo
+			static const TCHAR* Lati[] = { TEXT("08_spina_in_alto"), TEXT("11_spina_a_sinistra"), TEXT("12_spina_a_destra"), TEXT("13_spina_in_basso") };
 			static const FVector2D Bordi[] = { { 0.5, 0.03 }, { 0.03, 0.5 }, { 0.97, 0.5 }, { 0.5, 0.97 } };
 			AutoCursore = Bordi[AutoPunta % 4];
+			if (AutoTempo > 0.75f && !bAutoFoto && AutoPunta < 4) { bAutoFoto = true; Foto(Lati[AutoPunta]); }
 			if (AutoTempo > 0.9f)
 			{
 				const FSpina* S = Scelta();
@@ -1096,8 +1203,8 @@ void ADetenuto::Auto(float Dt)
 				const float R = P->RaggioCerchio * 1.3f * A / 900.f;
 				const bool bDentro = S && PuntoSpina(*S, C) && C.X > R && C.Y > R && C.X < L - R && C.Y < A - R;
 				Verifica(bDentro, FString::Printf(TEXT("rametto %d, bordo %d: cerchio intero (%.0f, %.0f)"), Zona + 1, AutoPunta % 4 + 1, C.X, C.Y));
-				if (AutoPunta == 0) Foto(TEXT("08_spina_in_alto"));
 				AutoTempo = 0.f;
+				bAutoFoto = false;
 				if (++AutoPunta % 4 == 0) VaiAZona(Zona + 1);
 				if (AutoPunta >= 4 * Cactus->Zone.Num()) { AutoCursore = FVector2D(0.5, 0.5); Avanti(); }
 			}
@@ -1121,6 +1228,7 @@ void ADetenuto::Auto(float Dt)
 			const float Meta = ZonaOra(*S) * 0.5f;
 			const float Voluto = FMath::Min(0.985f, S->Centro + C.Scarto * Meta);
 			if (C.Foto && !bAutoFoto && Riempito > 0.45f) { bAutoFoto = true; Foto(C.Foto); }
+			if (AutoColpo == 3 && !bAutoFoto && Riempito > S->Centro + Meta * 1.1f) { bAutoFoto = true; Foto(TEXT("14_troppo_tardi")); }
 			const float Passo = Dt * Ritmo() / P->Tempo(S->Taglia);
 			if (Riempito + Passo * 1.5f >= Voluto)
 			{
@@ -1133,6 +1241,7 @@ void ADetenuto::Auto(float Dt)
 				Verifica(UltimoEsito == C.Atteso && Contate - Prima == (bPreso ? Val * Premio() : C.Atteso == EEsito::Tardi ? -FMath::Min<int64>(Prima, FMath::RoundToInt(P->PersePerPuntura)) : 0) && Punture() - Pun == (C.Atteso == EEsito::Tardi ? 1 : 0),
 					FString::Printf(TEXT("colpo %d: esito %d (atteso %d), spine %lld, punture %d"), AutoColpo + 1, (int32)UltimoEsito, (int32)C.Atteso, Contate, Punture()));
 				if (C.Atteso == EEsito::Tardi) Foto(TEXT("04_puntura"));
+				if (AutoColpo == 2) { AutoVedute(); AutoCannuccia(); }
 				if (AutoColpo == 6) { Foto(TEXT("05_perfetta")); Verifica(Premio() == 2, TEXT("tre perfette di fila: premio x2")); }
 				++AutoColpo;
 				bAutoVisto = false;
@@ -1166,6 +1275,8 @@ void ADetenuto::Auto(float Dt)
 			Rilascia();
 			Verifica(Punture() == 0 && !Gesti() && !Cast<APlayerController>(GetController())->bShowMouseCursor, TEXT("la spina esce dalla mano e si torna a esplorare"));
 			Entra(Cactus.Get());
+			AcquaMeta = 0.26f;	// fra poco avra' sete
+			AutoFila = 0;
 			Avanti();
 		}
 		if (AutoTempo > 8.f) { Verifica(false, TEXT("la spina nella mano non si toglie")); AutoPasso = 90; }
@@ -1176,10 +1287,13 @@ void ADetenuto::Auto(float Dt)
 		const FSpina* S = Scelta();
 		if (!bLavora)
 		{
-			Verifica(Cactus.IsValid() && Cactus->RimasteTotali() == 0, TEXT("ripulito tutto il cactus, la camera torna libera"));
+			Verifica(Cactus.IsValid() && !Cactus->DaFare(), FString::Printf(TEXT("cactus pulito e bevuto (%d sorsi), la camera torna libera"), Bevute));
+			Verifica(AutoTocca < 1.f, FString::Printf(TEXT("mano fuori dal cactus mentre infila e beve: al massimo si sfiorano per %.1f cm"), AutoTocca));
+			Verifica(AutoLontana < 0.8f, FString::Printf(TEXT("la cannuccia entra nel punto scelto: scarto massimo %.2f cm, storta di %.1f gradi"), AutoLontana, AutoStorta));
 			Avanti();
 			break;
 		}
+		if (S && S->bTolta) { AutoBeve(Dt); break; }
 		if (!bPreme && !bAutoGiu && S && Attesa <= 0.f) { bAutoGiu = true; break; }
 		if (bPreme && S)
 		{
@@ -1187,7 +1301,7 @@ void ADetenuto::Auto(float Dt)
 			bAutoGiu = false;
 			Rilascia();
 		}
-		if (AutoTempo > 90.f) { Verifica(false, TEXT("il cactus non finisce")); AutoPasso = 90; }
+		if (AutoTempo > 110.f) { Verifica(false, TEXT("il cactus non finisce")); AutoPasso = 90; }
 		break;
 	}
 	case 7:
@@ -1196,6 +1310,7 @@ void ADetenuto::Auto(float Dt)
 			Verifica(Miscela < 0.01f, TEXT("si torna a camminare"));
 			Verifica(AutoBasso > 0.f, FString::Printf(TEXT("mano e catena fuori dalla sabbia: il punto piu' basso sta a %.1f cm, la mano ha ruotato fino a %.0f gradi"), AutoBasso, AutoAlzata));
 			Verifica(AutoDentro < 1.5f, FString::Printf(TEXT("mano fuori dal cactus mentre tira: al massimo si sfiorano per %.1f cm"), AutoDentro));
+			Verifica(AutoPassaggio < 3.f, FString::Printf(TEXT("mentre la camera sta ancora girando si sfiorano al massimo per %.1f cm"), AutoPassaggio));
 			AutoFila = 0;
 			Avanti();
 		}

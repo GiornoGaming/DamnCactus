@@ -29,6 +29,7 @@ struct FSpina
 	int32 Taglia = 0;		// -1 = finta: piccola e sottile, solo di contorno
 	int32 Zona = 0;			// -1 = non si puo' prendere a mani nude
 	float Giro = 0.f;		// attorno a se stessa, in radianti
+	FVector2D Sul = FVector2D::ZeroVector;	// dov'e' sulla sua zona, da -1 a 1: X attorno (1 = tutto a destra), Y in altezza
 	bool bTolta = false;
 };
 
@@ -36,6 +37,8 @@ struct FZonaCactus
 {
 	FVector Centro = FVector::ZeroVector;
 	FVector Fuori = FVector::ForwardVector;
+	float Largo = 90.f;		// gradi: fin dove girano le spine, a destra e a sinistra
+	float Acqua = 1.f;		// il sorso che c'e' dentro: si beve con la cannuccia quando il rametto e' pulito
 };
 
 UCLASS()
@@ -52,6 +55,15 @@ public:
 	void Costruisci();
 	int32 Rimaste(int32 Zona) const;
 	int32 RimasteTotali() const;
+	/** Pulito e ancora pieno: si puo' infilare la cannuccia */
+	bool DaBere(int32 Zona) const { return Zone.IsValidIndex(Zona) && Zone[Zona].Acqua > 0.f && Rimaste(Zona) == 0; }
+	/** Ci sono ancora spine da togliere o acqua da bere */
+	bool DaFare(int32 Zona) const { return Zone.IsValidIndex(Zona) && (Zone[Zona].Acqua > 0.f || Rimaste(Zona) > 0); }
+	bool DaFare() const { for (int32 I = 0; I < Zone.Num(); ++I) if (DaFare(I)) return true; return false; }
+	/** Da che parte e' "fuori" dove stava piantata la spina: la cannuccia entra dritta li' */
+	FVector Normale(const FSpina& S) const;
+	/** La buccia del rametto si spegne mentre lo bevi: 0 = pieno, 1 = asciutto */
+	void Asciuga(int32 Zona, float Quanto);
 
 	UPROPERTY(EditAnywhere, Category="Cactus") ETipoCactus Tipo = ETipoCactus::Tondo;
 	UPROPERTY(EditAnywhere, Category="Cactus", meta=(ClampMin=1, ClampMax=6)) int32 Rami = 3;
@@ -78,6 +90,7 @@ private:
 	UPROPERTY(Transient) TArray<TObjectPtr<UMaterialInstanceDynamic>> Bucce;
 	void NuovoCorpo(const TCHAR* Percorso, const FTransform& Rel);
 	void NuovaSpina(const struct FPosto& X, const FTransform& Dove, int32 Zona, FRandomStream& Caso);
+	void Mappa();
 	void FaiTondo(FRandomStream& Caso);
 	void FaiBotte(FRandomStream& Caso);
 };

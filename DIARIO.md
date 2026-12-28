@@ -2,6 +2,17 @@
 
 Cosa è successo, in ordine di data, la più recente in alto. Qui va la cronaca; lo stato di oggi sta in `STATO.md`, i motivi delle scelte in `00_design/DECISIONI.md`. Non si legge di default. Crediti e soldi spesi vanno solo in `00_design/COSTI.csv`, mai qui: il diario è pubblico (`../_docs/PUBBLICAZIONE.md`).
 
+## 2026-12-28
+- Quarta diretta. L'utente guarda i video in gioco di cinghiale, serpente, scorpione e formiche: modelli e movimenti approvati.
+- L'utente gioca: mano approvata, piacciono le spine che si scostano quando ci passa vicino. Da correggere le spine di lato e in alto, dove la mano si torceva, e il cerchio che si perdeva sullo sfondo.
+- Adesso gira la camera attorno al rametto e la mano ci arriva dritta: provato su tutte le 424 spine da prendere, nessuna esclusa. Il primo giro andava a scatti da una fila di spine all'altra (247 gradi al secondo): legata al mouse, ora al massimo 129 con i cactus normali.
+- Cerchio: prima fucsia, bocciato perché fuori dai colori del concept; poi giallo sabbia, meglio; infine corallo e blu a confronto nel gioco: l'utente tiene il blu.
+- Sete e cannuccia nel gioco: goccia dell'acqua, gesto per infilarla, tre sorsi con la testa che si china, rametto che ingiallisce, quattro suoni segnaposto. Per farla entrare dritta gira la camera, come per le spine.
+- Correzioni dell'utente sulla cannuccia: camera meno vicina mentre si beve; mano più chiusa, perché somigliava alla posa delle spine; dita che non toccavano. L'indice era staccato di 7 mm: la misura guardava tutto il dito e non il polpastrello. Rifatta: pollice, indice e medio premono la carta in ogni fotogramma.
+- Prova automatica: nessun errore, con i cactus normali e con quelli nani.
+- Ok dell'utente alla presa sulla cannuccia e alla camera mentre si beve.
+- Fine della quarta diretta.
+
 ## 2026-12-27
 - Armadillo, modello e texture approvati dall'utente, con la bocca chiusa. Fatti scheletro e cinque animazioni: attesa, camminata, trotto, raccolta e scarico delle spine. Le fasce della corazza si aprono e si chiudono come una fisarmonica. Il movimento ha fatto scoprire un foro dietro l'orecchio destro, nascosto da fermo: chiuso. Aggiunte due palpebre, prima non poteva chiudere gli occhi.
 - Da qui l'utente è via per ore e lascia lavorare da soli su tutto il resto, tranne il finale, che è ancora da decidere. Ciò che segue lo deve ancora vedere.
