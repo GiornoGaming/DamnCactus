@@ -46,6 +46,13 @@ public:
 	UPROPERTY(config, EditAnywhere, Category="Valore") float ValoreMedia = 2.f;
 	UPROPERTY(config, EditAnywhere, Category="Valore") float ValoreGrande = 5.f;
 
+	/** Sete: quanti secondi dura una borraccia piena, e quanta ne ridà un sorso (0.3 = quasi un terzo) */
+	UPROPERTY(config, EditAnywhere, Category="Sete") float DurataSete = 300.f;
+	UPROPERTY(config, EditAnywhere, Category="Sete") float Sorso = 0.3f;
+	/** La cannuccia: secondi per il giro intero e larghezza della zona buona */
+	UPROPERTY(config, EditAnywhere, Category="Sete") float TempoCannuccia = 1.5f;
+	UPROPERTY(config, EditAnywhere, Category="Sete") float ZonaCannuccia = 0.2f;
+
 	/** Lunghezza delle spine in centimetri */
 	UPROPERTY(config, EditAnywhere, Category="Aspetto") float LunghezzaPiccola = 5.f;
 	UPROPERTY(config, EditAnywhere, Category="Aspetto") float LunghezzaMedia = 8.f;

@@ -53,4 +53,32 @@ for k, n in enumerate((659.3, 830.6, 987.8)):
         j = i + int(SR * 0.11 * k)
         if j < len(d): d[j] += (seno(n, i / SR) + 0.3 * seno(2 * n, i / SR)) * math.exp(-i / SR * 6) * min(1, i / 200)
 scrivi("pulito", d, 0.7)
+# buca: la buccia tesa cede, uno schiocco bagnato
+d = pop(210, 520, 0.28); z = 0.0
+for i in range(len(d)):
+    t = i / SR; z += (random.uniform(-1, 1) - z) * 0.12
+    d[i] += 1.6 * z * math.exp(-abs(t - 0.03) * 38)
+scrivi("buca", d)
+# sorso: l'aria tirata nella cannuccia che gorgoglia, poi si manda giu'
+d, z, y, f = [], 0.0, 0.0, 0.0
+for i in durata(0.42):
+    t = i / SR; z += (random.uniform(-1, 1) - z) * 0.35; y += (z - y) * 0.06
+    gorgo = 0.55 + 0.45 * math.sin(2 * math.pi * (17 + 9 * t) * t) * math.sin(2 * math.pi * 7 * t + 1)
+    f += 2 * math.pi * (190 - 110 * min(1, max(0, t - 0.27) / 0.12)) / SR
+    d.append((z - y) * gorgo * min(1, t / 0.03) * max(0.0, 1 - t / 0.27) + 0.5 * math.sin(f) * math.exp(-((t - 0.32) / 0.035) ** 2))
+scrivi("sorso", d, 0.7)
+# vuoto: l'ultimo risucchio, solo aria e goccioline
+d, z = [], 0.0
+for i in durata(0.5):
+    t = i / SR; z += (random.uniform(-1, 1) - z) * 0.55
+    d.append(z * (1 if math.sin(2 * math.pi * 23 * t + 3 * math.sin(2 * math.pi * 5 * t)) > -0.2 else 0.15) * min(1, t / 0.02) * (1 - t / 0.5) ** 1.5)
+scrivi("vuoto", d, 0.55)
+# piega: la carta che si accartoccia
+d = [0.0] * int(SR * 0.35)
+for k in range(26):
+    a = random.uniform(0, 0.26) ** 1.0; g = random.uniform(0.3, 1)
+    for i in durata(0.018):
+        j = i + int(SR * a)
+        if j < len(d): d[j] += random.uniform(-1, 1) * g * math.exp(-i / SR * 330)
+scrivi("piega", d, 0.7)
 print("suoni in", FUORI)

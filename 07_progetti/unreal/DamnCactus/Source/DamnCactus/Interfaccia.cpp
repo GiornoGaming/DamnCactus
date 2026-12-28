@@ -11,6 +11,8 @@
 namespace
 {
 	const FLinearColor Arancio(1.f, 0.33f, 0.02f), Panna(1.f, 0.95f, 0.85f), Scuro(0.02f, 0.015f, 0.01f), Rosso(0.9f, 0.05f, 0.02f), Verde(0.45f, 1.f, 0.45f), Oro(1.f, 0.8f, 0.2f);
+	// il cerchio: il blu del cielo e il bianco delle nuvole della scena chiave (01_concept/_bibbia), scelto dall'utente il 2026-12-28
+	const FLinearColor Notte(0.006f, 0.014f, 0.045f), Cielo(0.030f, 0.210f, 1.f), Nuvola(0.70f, 0.82f, 1.f), Errore(0.55f, 0.012f, 0.012f);
 
 	/** Penna: disegna nelle coordinate della finestra, con misure pensate per 900 punti di altezza */
 	struct FPenna
@@ -125,6 +127,32 @@ int32 SInterfaccia::OnPaint(const FPaintArgs&, const FGeometry& G, const FSlateR
 		Livello += 2;
 	}
 
+	// l'acqua: una goccia che si svuota. Batte quando hai sete
+	{
+		const bool bSete = D->Acqua < 0.25f;
+		const float Alta = 84.f * (bSete ? 1.f + 0.05f * FMath::Sin(FPlatformTime::Seconds() * 7.0) : 1.f);
+		const FVector2D O(76.0 * U, Dim.Y - 64.0 * U);	// il fondo della goccia
+		// mezza larghezza a una certa altezza (0 = fondo, 1 = punta): tonda sotto, a punta sopra
+		auto Mezza = [](float H) { return H < 0.36f ? 0.36f * FMath::Sqrt(FMath::Max(0.f, 1.f - FMath::Square(1.f - H / 0.36f))) : 0.36f * FMath::Pow(FMath::Cos(HALF_PI * (H - 0.36f) / 0.64f), 1.35f); };
+		auto Goccia = [&](float Piu, float Fino, FLinearColor C)
+		{
+			const float A = (Alta + 2.f * Piu) * U, Passo = 1.f;
+			for (float Y = 0.f; Y < A * Fino; Y += Passo)
+			{
+				const float W = Mezza((Y + 0.5f) / A) * A;
+				N.Riquadro(FVector2D(O.X - W, O.Y + Piu * U - Y - Passo), FVector2D(2.f * W, Passo + 0.5f), C);
+			}
+			++Livello;
+		};
+		Goccia(4.f, 1.f, bSete ? FLinearColor(1.f, 0.35f, 0.25f) : Nuvola);
+		Goccia(0.f, 1.f, Notte);
+		Goccia(0.f, D->Acqua, Cielo);
+		// il riflesso
+		N.Riquadro(O + FVector2D(-17, -34) * U, FVector2D(5, 16) * U, Nuvola.CopyWithNewOpacity(D->Acqua > 0.42f ? 0.85f : 0.2f)); ++Livello;
+		N.Testo(bSete ? TEXT("Hai sete") : TEXT("Acqua"), FVector2D(O.X, O.Y + 10 * U), 14, bSete ? FLinearColor(1.f, 0.45f, 0.35f) : Panna, 0.5f);
+		Livello += 2;
+	}
+
 	// il cerchio, sulla spina scelta
 	const FSpina* S = D->Scelta();
 	FVector2D C;
@@ -133,33 +161,42 @@ int32 SInterfaccia::OnPaint(const FPaintArgs&, const FGeometry& G, const FSlateR
 		C *= Pix;
 		const float R = P->RaggioCerchio * U * (S->Taglia == 0 ? 0.8f : S->Taglia == 1 ? 1.f : 1.3f);
 		const float Meta = D->ZonaOra(*S) * 0.5f, Perf = Meta * P->PartePerfetta;
-		const float A = D->bPreme ? 1.f : 0.45f;
+		const float A = D->bPreme ? 1.f : 0.7f;
 		const bool bDentro = D->bPreme && FMath::Abs(D->Riempito - S->Centro) <= Meta;
 		const bool bOltre = D->bPreme && D->Riempito > S->Centro + Meta;
-		N.Arco(C, R, 0.f, 1.f, 15 * U, Scuro.CopyWithNewOpacity(0.55f * A)); ++Livello;
-		N.Arco(C, R, S->Centro - Meta, FMath::Min(1.f, S->Centro + Meta), 11 * U, FLinearColor(0.55f, 0.85f, 0.5f, 0.95f * A)); ++Livello;
-		N.Arco(C, R, S->Centro - Perf, FMath::Min(1.f, S->Centro + Perf), 11 * U, FLinearColor(1.f, 1.f, 0.85f, A)); ++Livello;
+		// pista scura, zona buona, centro perfetto; la zona si gonfia un poco quando la lancetta c'e' dentro
+		const float Zona = bDentro ? 15.f : 10.f;
+		N.Arco(C, R, 0.f, 1.f, 15 * U, Notte.CopyWithNewOpacity(0.86f * A)); ++Livello;
+		N.Arco(C, R + 8.f * U, 0.f, 1.f, 2.f * U, Nuvola.CopyWithNewOpacity(0.6f * A)); ++Livello;	// un filo chiaro: sul cactus in ombra la pista spariva
+		N.Arco(C, R, S->Centro - Meta, FMath::Min(1.f, S->Centro + Meta), Zona * U, Cielo.CopyWithNewOpacity(FMath::Min(1.f, 1.3f * A))); ++Livello;
+		N.Arco(C, R, S->Centro - Perf, FMath::Min(1.f, S->Centro + Perf), Zona * U, Nuvola.CopyWithNewOpacity(FMath::Min(1.f, 1.3f * A))); ++Livello;
 		if (D->bPreme)
 		{
-			const FLinearColor Col = bOltre ? Rosso : bDentro ? FLinearColor::White : Arancio;
-			N.Arco(C, R, 0.f, D->Riempito, 6 * U, Col); ++Livello;
-			const float T = 2.f * PI * D->Riempito;		// la lancetta
+			const FLinearColor Col = bOltre ? Errore : Nuvola;
+			N.Arco(C, R, 0.f, FMath::Min(D->Riempito, bOltre ? 1.f : S->Centro - Meta), (bOltre ? 9.f : 4.f) * U, Col); ++Livello;
+			// la lancetta e' una spina: larga fuori, a punta verso il centro
+			const float T = 2.f * PI * D->Riempito;
 			const FVector2D V(FMath::Sin(T), -FMath::Cos(T));
-			TArray<FVector2f> Linea = { FVector2f(C + V * (R - 12 * U)), FVector2f(C + V * (R + 12 * U)) };
-			FSlateDrawElement::MakeLines(Fuori, Livello, G.ToPaintGeometry(), Linea, ESlateDrawEffect::None, FLinearColor::White, true, 4 * U); ++Livello;
+			auto Tratto = [&](float Da, float A2, float Spesso, FLinearColor Tinta)
+			{
+				TArray<FVector2f> Linea = { FVector2f(C + V * (R + Da * U)), FVector2f(C + V * (R + A2 * U)) };
+				FSlateDrawElement::MakeLines(Fuori, Livello, G.ToPaintGeometry(), Linea, ESlateDrawEffect::None, Tinta, true, Spesso * U);
+			};
+			Tratto(15.f, -20.f, 9.f, Notte); ++Livello;
+			Tratto(13.f, -4.f, 5.5f, Col); Tratto(-4.f, -12.f, 4.f, Col); Tratto(-12.f, -18.f, 2.2f, Col); ++Livello;
 		}
 	}
 
 	// puntatore
 	float MX = 0.f, MY = 0.f;
-	if (D->Gesti() && !D->bPreme && PC->GetMousePosition(MX, MY))
+	if (D->bMano && !D->bPreme && PC->GetMousePosition(MX, MY))	// sul cactus il cerchio basta: e' lui che si sposta
 	{
 		N.Arco(FVector2D(MX, MY) * Pix, 4 * U, 0.f, 1.f, 3 * U, Panna); ++Livello;
 	}
 	else if (!D->Gesti())
 	{
 		N.Arco(Dim * 0.5, 3 * U, 0.f, 1.f, 2.5f * U, Panna.CopyWithNewOpacity(D->CactusVicino() ? 1.f : 0.4f)); ++Livello;
-		if (D->CactusVicino() && D->Miscela < 0.05f) { N.Testo(TEXT("Clicca per spinare i rametti"), Dim * 0.5 + FVector2D(0, 26 * U), 17, Panna, 0.5f); Livello += 2; }
+		if (D->CactusVicino() && D->Miscela < 0.05f) { N.Testo(D->CactusVicino()->RimasteTotali() > 0 ? TEXT("Clicca per spinare i rametti") : TEXT("Clicca per bere"), Dim * 0.5 + FVector2D(0, 26 * U), 17, Panna, 0.5f); Livello += 2; }
 		else if (D->MercanteVicino()) { N.Testo(TEXT("E per comprare"), Dim * 0.5 + FVector2D(0, 26 * U), 17, Panna, 0.5f); Livello += 2; }
 	}
 
@@ -197,10 +234,11 @@ int32 SInterfaccia::OnPaint(const FPaintArgs&, const FGeometry& G, const FSlateR
 	if (!D->bLavora && D->bMano) Guida = TEXT("Tieni premuto e rilascia   WASD cammina   Q abbassa la mano");
 	if (D->bLavora)
 	{
-		Guida = D->bMano ? TEXT("Tieni premuto e rilascia   Q torna al cactus") : TEXT("Tieni premuto e rilascia   A / D cambia rametto   Q la tua mano   Tasto destro esci   Tab numeri");
+		Guida = D->bMano ? TEXT("Tieni premuto e rilascia   Q torna al cactus") : D->Paglia != EPaglia::Tasca ? TEXT("Tieni premuto e rilascia per infilare la cannuccia   A / D cambia rametto   Tasto destro esci   Tab numeri") : TEXT("Tieni premuto e rilascia   A / D cambia rametto   Q la tua mano   Tasto destro esci   Tab numeri   T rametto pulito (prova)");
 		if (const ACactusProva* K = D->CactusAttivo())
 		{
-			N.Testo(FString::Printf(TEXT("Rametto %d di %d   spine rimaste: %d"), D->ZonaAttiva() + 1, K->Zone.Num(), K->Rimaste(D->ZonaAttiva())), FVector2D(36 * U, 28 * U), 17, Panna);
+			const int32 Restano = K->Rimaste(D->ZonaAttiva());
+			N.Testo(FString::Printf(TEXT("Rametto %d di %d   "), D->ZonaAttiva() + 1, K->Zone.Num()) + (Restano > 0 ? FString::Printf(TEXT("spine rimaste: %d"), Restano) : K->DaBere(D->ZonaAttiva()) ? FString(TEXT("pulito: c'è acqua")) : FString(TEXT("asciutto"))), FVector2D(36 * U, 28 * U), 17, Panna);
 			Livello += 2;
 		}
 	}

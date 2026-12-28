@@ -17,6 +17,10 @@ const TArray<UParametriSpina::FVoce>& UParametriSpina::Voci()
 		{ TEXT("Premio massimo (x)"),       &P::PremioMassimo, 1.f, 1.f, 20.f },
 		{ TEXT("Spine perse se ti pungi"),  &P::PersePerPuntura, 5.f, 0.f, 200.f },
 		{ TEXT("Zona più stretta per puntura"), &P::StringePerPuntura, 0.02f, 0.f, 0.3f },
+		{ TEXT("Quanto dura l'acqua (s)"),  &P::DurataSete, 15.f, 30.f, 900.f },
+		{ TEXT("Quanto dà un sorso"),      &P::Sorso, 0.05f, 0.05f, 1.f },
+		{ TEXT("Tempo, cannuccia (s)"),     &P::TempoCannuccia, 0.1f, 0.4f, 5.f },
+		{ TEXT("Zona buona, cannuccia"),    &P::ZonaCannuccia, 0.01f, 0.02f, 0.6f },
 		{ TEXT("Grandezza del cerchio"),    &P::RaggioCerchio, 2.f, 16.f, 160.f },
 		{ TEXT("Distanza della camera (cm)"), &P::DistanzaCamera, 2.f, 45.f, 160.f },
 	};

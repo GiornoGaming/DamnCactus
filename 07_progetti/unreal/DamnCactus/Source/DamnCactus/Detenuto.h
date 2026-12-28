@@ -17,7 +17,10 @@ class UAnimSequence;
 enum class EEsito : uint8 { Nessuno, Presto, Giusto, Perfetto, Tardi };
 
 /** Le clip della mano (05_animazioni/clip/mano, scritte da anima_raccolta.py) */
-enum class EGesto : uint8 { Attesa, Prendi, Tira, Strappa, Getta, Puntura, Quanti };
+enum class EGesto : uint8 { Attesa, Prendi, Tira, Strappa, Getta, Puntura, Regge, Infila, Quanti };
+
+/** La cannuccia: in tasca, in mano, mentre si beve, mentre esce dal cactus */
+enum class EPaglia : uint8 { Tasca, Fuori, Beve, Sfila };
 
 /** Scritta che sale e sparisce */
 struct FScritta
@@ -47,6 +50,16 @@ struct FSpinaInVolo
 	FVector Vel = FVector::ZeroVector;
 	FRotator Giro = FRotator::ZeroRotator;
 	bool bFerma = false;
+};
+
+/** Goccia d'acqua che schizza dal rametto */
+USTRUCT()
+struct FGoccia
+{
+	GENERATED_BODY()
+	UPROPERTY() TObjectPtr<UStaticMeshComponent> Mesh = nullptr;
+	FVector Vel = FVector::ZeroVector;
+	float Grande = 0.01f, Eta = 0.f;
 };
 
 UCLASS()
@@ -79,11 +92,16 @@ public:
 	FString Avviso;
 	float AvvisoEta = 99.f;
 
+	float Acqua = 1.f;				// la sete: 1 = piena, 0 = gola secca (quella che si vede; AcquaMeta e' quella vera)
+	int32 Bevute = 0;
+	EPaglia Paglia = EPaglia::Tasca;
+	bool PagliaPronta() const;
+
 	float Cura = 0.f;				// 1 = la mano e' alzata davanti agli occhi mentre esplori
 
 	/** Il cursore sceglie le spine: al cactus, o sulla propria mano (anche camminando) */
 	bool Gesti() const { return bLavora || bMano; }
-	bool Inquadrata() const { return bLavora ? Miscela > 0.9f : Cura > 0.8f; }
+	bool Inquadrata() const { return bLavora ? Miscela > 0.9f && Attesa <= 0.f : Cura > 0.8f; }
 	const FSpina* Scelta() const;
 	bool PuntoSpina(const FSpina& S, FVector2D& Fuori) const;
 	int32 Punture() const { return NellaMano.Num(); }
@@ -127,6 +145,12 @@ private:
 	bool bCatena = false;
 	FVector CorpoPrima = FVector::ZeroVector, VelPrima = FVector::ZeroVector;
 	float PassoCatena = 0.f;
+	UPROPERTY() TObjectPtr<UStaticMeshComponent> Cannuccia;
+	UPROPERTY() TArray<FGoccia> Gocce;
+	float AcquaMeta = 1.f, Bevuta = 0.f, TempoPaglia = 0.f, DentroPaglia = 0.f;
+	float InTasca = 0.f;			// 1 = la mano e' scesa fuori dallo schermo, a prendere o posare la cannuccia
+	int32 Sorsi = 0;
+	bool bBucata = false;
 	TWeakObjectPtr<ACactusProva> Cactus, Vicino;
 	TWeakObjectPtr<class AAnimale> Mercante;
 	int32 Zona = 0;
@@ -140,6 +164,12 @@ private:
 	float Botta = 0.f;				// colpo di camera: + perfetta, - puntura
 	FTransform Posto = FTransform::Identity;	// dove sta la camera sulla zona
 	FVector2D Occhiata = FVector2D::ZeroVector;
+	// La camera gira attorno al rametto: Vista = da che parte guarda (gradi: attorno, in altezza), Mira = il punto che tiene al centro.
+	// "Meta" e' dove vuole arrivare, scelta spina per spina perche' la mano ci arrivi dritta
+	FVector2D Vista = FVector2D::ZeroVector, VistaMeta = FVector2D::ZeroVector, VistaVel = FVector2D::ZeroVector;
+	FVector Mira = FVector::ZeroVector, MiraMeta = FVector::ZeroVector, MiraVel = FVector::ZeroVector;
+	int32 VistaPer = INDEX_NONE;	// la spina per cui e' stata scelta
+	TArray<FVector4> ManoChiusa;	// i punti della mano mentre tira, rispetto alla pinza
 	TSharedPtr<class SWidget> Interfaccia;
 
 	void FaiMano();
@@ -149,7 +179,12 @@ private:
 	void ScansaSpine(float Dt);
 	void Guarisci(float Dt);
 	float Terra() const;
-	FVector2D Scansa(const FTransform& Occhio, const FVector& Dove, const FQuat& Giro);
+	FVector2D Scansa(const FQuat& Sguardo, const FVector& Pinzata, const FQuat& Giro);
+	void PuntiMano(TArray<FVector4>& Punti) const;
+	float Dentro(const TArray<FVector4>& Punti, const FQuat& Q, const FVector& Pinzata) const;
+	FVector2D Veduta(const FSpina& S, float* Tocca = nullptr) const;
+	FVector MiraDi(const FSpina& S) const;
+	void CentraMouse();
 	void Lavora(float Dt);
 	void Entra(ACactusProva* C);
 	void Esci();
@@ -165,6 +200,22 @@ private:
 	void Inizia(EGesto G, float Sfuma);
 	void Getta();
 	void MuoviVolanti(float Dt);
+	// Cannuccia.cpp
+	void FaiCannuccia();
+	FTransform PosaPaglia(const FSpina& S, float Dentro, const FVector2D& Da) const;
+	FVector2D VedutaPaglia(const FSpina& S, float* Mano0 = nullptr, float* Storta = nullptr) const;
+	FVector Bocca() const;
+	void Chinata(FVector& Dove, FQuat& Guarda) const;
+	bool ManoPaglia(const FTransform& Occhio, FVector& Dove, FQuat& Giro, float& Veloce) const;
+	void Infila(float Dt);
+	void LasciaPaglia();
+	void Bevi(float Dt);
+	void Prossimo(int32 Passo);
+	void Pulito();
+	void PulisciPerProva();
+	void MuoviPaglia(float Dt);
+	void Schizza(const FVector& Da, const FVector& N, int32 Quante);
+	void MuoviGocce(float Dt);
 	void Pannello();
 	void SceglieSpina();
 	void Colora(const FSpina& S, bool bScelta) const;
@@ -179,12 +230,20 @@ private:
 	bool bAuto = false, bAutoGiu = false, bAutoGiuPrima = false;
 	int32 AutoPasso = 0, AutoColpo = 0, AutoErrori = 0;
 	float AutoTempo = 0.f;
-	int32 AutoPunta = 0, AutoFila = 0, AutoAvanti = 0;
-	float AutoAlzata = 0.f, AutoDentro = 0.f;
+	int32 AutoPunta = 0, AutoFila = 0, AutoAvanti = 0, AutoQuadro = 0;
+	float AutoAlzata = 0.f, AutoDentro = 0.f, AutoPassaggio = 0.f;	// compenetrazione a camera ferma, e mentre gira
+	float AutoGiro = 0.f, AutoIndietro = 0.f, AutoSvelta = 0.f, AutoVistaPrima = 0.f;	// la passata da sinistra a destra: gradi all'indietro e gradi al secondo
 	float AutoBasso = 999.f;		// il punto piu' basso toccato da mano e catena mentre lavora
 	float AutoFilaTempo = 0.f;
 	FVector2D AutoCursore = FVector2D(0.5, 0.5);
 	bool bAutoFoto = false, bAutoVisto = false;
+	void AutoVedute();
+	void AutoCannuccia();
+	void AutoBeve(float Dt);
+	int32 AutoSorso = 0;
+	uint8 AutoFoto = 0;
+	float AutoPronta = 0.f;
+	float AutoAcqua = 0.f, AutoStorta = 0.f, AutoLontana = 0.f, AutoTocca = 0.f;
 	TArray<FString> AutoRighe;
 	void Auto(float Dt);
 	void Foto(const FString& Nome) const;

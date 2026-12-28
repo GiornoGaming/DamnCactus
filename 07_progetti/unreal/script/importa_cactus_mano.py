@@ -56,8 +56,11 @@ def base(m, bc, n=None, orm=None, ruv=.4):
     return b
 def chiudi(m): MEL.recompile_material(m); EAL.save_loaded_asset(m, False); return m
 
-def materiali():
-    m = nuovo("M_CactusBotte", CA); b = base(m, f"{CA}/T_CactusBotte_BC", f"{CA}/T_CactusBotte_N", f"{CA}/T_CactusBotte_ORM"); MEL.connect_material_property(b, "RGB", MP.MP_BASE_COLOR)
+def buccia():
+    m = nuovo("M_CactusBotte", CA); b = base(m, f"{CA}/T_CactusBotte_BC", f"{CA}/T_CactusBotte_N", f"{CA}/T_CactusBotte_ORM"); # bevuto con la cannuccia il rametto si asciuga: verde piu' giallo e spento (Secco da 0 a 1, un materiale per rametto)
+    q = E(m, "ScalarParameter", -900, 160, parameter_name="Secco", default_value=0.0); a = E(m, "Custom", -500, 0, code="float l = dot(C, float3(0.3, 0.6, 0.1)); return lerp(C, l * float3(1.25, 1.02, 0.52), saturate(S) * 0.72);", output_type=unreal.CustomMaterialOutputType.CMOT_FLOAT3); ii = []
+    for n in ("C", "S"): i = unreal.CustomInput(); i.set_editor_property("input_name", n); ii.append(i)
+    a.set_editor_property("inputs", ii); esito["secco"] = [MEL.connect_material_expressions(b, "RGB", a, "C"), MEL.connect_material_expressions(q, "", a, "S")]; MEL.connect_material_property(a, "", MP.MP_BASE_COLOR)
     # la buccia si tende attorno alla spina tirata: 1,7 cm di raggio, come nell'anteprima di Blender
     P = E(m, "WorldPosition", -900, 1000); d = E(m, "VectorParameter", -900, 1150, parameter_name="TiraDove"); v = E(m, "VectorParameter", -900, 1350, parameter_name="TiraVerso"); k = E(m, "ScalarParameter", -900, 1550, parameter_name="TiraCm", default_value=0.0)
     try: P.set_editor_property("world_position_shader_offset", unreal.WorldPositionIncludedOffsets.WPT_EXCLUDE_ALL_SHADER_OFFSETS)
@@ -68,6 +71,9 @@ def materiali():
     c.set_editor_property("inputs", ing)
     dd = E(m, "ComponentMask", -700, 1150, r=True, g=True, b=True, a=False); vv = E(m, "ComponentMask", -700, 1350, r=True, g=True, b=True, a=False); MEL.connect_material_expressions(d, "", dd, ""); MEL.connect_material_expressions(v, "", vv, "")
     ok = [MEL.connect_material_expressions(x, "", c, n) for x, n in ((P, "P"), (dd, "Dove"), (vv, "Verso"), (k, "Cm"))]; esito["buccia"] = ok; MEL.connect_material_property(c, "", MP.MP_WORLD_POSITION_OFFSET); chiudi(m)
+
+def materiali():
+    buccia()
     m = nuovo("M_Spina", CA); b = base(m, f"{CA}/T_Spina_BC", ruv=.35); col = E(m, "VectorParameter", -900, 200, parameter_name="Color", default_value=unreal.LinearColor(1, .42, .05, 1)); l = E(m, "ScalarParameter", -900, 420, parameter_name="Luce", default_value=0.0)
     s = E(m, "Saturate", -650, 420); mx = E(m, "LinearInterpolate", -400, 0); em = E(m, "Multiply", -400, 250); [MEL.connect_material_expressions(*x) for x in ((l, "", s, ""), (b, "RGB", mx, "A"), (col, "", mx, "B"), (s, "", mx, "Alpha"), (col, "", em, "A"), (l, "", em, "B"))]
     MEL.connect_material_property(mx, "", MP.MP_BASE_COLOR); MEL.connect_material_property(em, "", MP.MP_EMISSIVE_COLOR); chiudi(m)

@@ -87,6 +87,25 @@ void ACactusProva::Costruisci()
 	Spine.Reset(); Zone.Reset(); Solidi.Reset(); Corpi.Reset(); Bucce.Reset();
 	FRandomStream Caso(Seme);
 	if (Tipo == ETipoCactus::Tondo) FaiTondo(Caso); else FaiBotte(Caso);
+	Mappa();
+}
+
+/** Stende ogni zona su un foglio: il mouse ci si muove sopra, e la scelta non dipende da dove sta la camera */
+void ACactusProva::Mappa()
+{
+	for (int32 Z = 0; Z < Zone.Num(); ++Z)
+	{
+		const FVector F = Zone[Z].Fuori.GetSafeNormal2D(), Destra = F ^ FVector::UpVector;	// la destra di chi guarda il cactus
+		float Largo = 20.f, Basso = BIG_NUMBER, Alto = -BIG_NUMBER;
+		auto Gradi = [&](const FSpina& S) { return FMath::Clamp(FMath::RadiansToDegrees(FMath::Atan2(S.Dir | Destra, S.Dir | F)), -110.0, 110.0); };
+		for (const FSpina& S : Spine) if (S.Zona == Z)
+		{
+			Largo = FMath::Max<float>(Largo, FMath::Abs(Gradi(S)));
+			Basso = FMath::Min<float>(Basso, S.Base.Z); Alto = FMath::Max<float>(Alto, S.Base.Z);
+		}
+		Zone[Z].Largo = Largo;
+		for (FSpina& S : Spine) if (S.Zona == Z) S.Sul = FVector2D(Gradi(S) / Largo, 2.0 * (S.Base.Z - Basso) / FMath::Max(1.f, Alto - Basso) - 1.0);
+	}
 }
 
 void ACactusProva::NuovoCorpo(const TCHAR* Percorso, const FTransform& Rel)
@@ -173,6 +192,24 @@ void ACactusProva::FaiBotte(FRandomStream& Caso)
 		const float Az = FMath::Fmod(FMath::RadiansToDegrees(FMath::Atan2(X.Y, X.X)) - Braccio + 720.f, 360.f);
 		NuovaSpina(X, Qui, Quale(FMath::Min(Lati - 1, FMath::FloorToInt(Az * Lati / 360.f)), X.Z > Mezzo), Caso);
 	}
+}
+
+FVector ACactusProva::Normale(const FSpina& S) const
+{
+	FVector Centro = S.Base - S.Dir;
+	double Meglio = BIG_NUMBER;
+	for (const FVector4& K : Solidi)
+	{
+		const double D = FVector::Dist(S.Base, FVector(K)) - K.W;
+		if (D < Meglio) { Meglio = D; Centro = FVector(K); }
+	}
+	return ((S.Base - Centro).GetSafeNormal() + S.Dir).GetSafeNormal();
+}
+
+void ACactusProva::Asciuga(int32 Zona, float Quanto)
+{
+	// il primo pezzo e' il tronco, poi un rametto per zona; la botte e' un pezzo solo e resta com'e'
+	if (Tipo == ETipoCactus::Tondo && Bucce.IsValidIndex(Zona + 1)) Bucce[Zona + 1]->SetScalarParameterValue(TEXT("Secco"), Quanto);
 }
 
 int32 ACactusProva::Rimaste(int32 Zona) const

@@ -11,6 +11,12 @@
   "in_gioco": "",
   "fatto": [
     {
+      "nome": "Bere dal cactus",
+      "testo": "Quando un rametto è pulito si infila la cannuccia: tieni premuto, rilasci al momento giusto e bevi. Un sorso per rametto, poi si asciuga.",
+      "asset": "SM_Cannuccia",
+      "immagine": "08_test/screenshot/prototipo_spina/15_cannuccia_pronta.png"
+    },
+    {
       "nome": "Tutti gli attrezzi",
       "testo": "Tredici, dalla cannuccia di carta all'aspiraspine a zaino: prima a mano, poi a motore. Rulli, lame e grilletti si muovono davvero.",
       "asset": "SM_Attrezzi",
@@ -83,12 +89,6 @@
       "testo": "Un serpente a sonagli, uno scorpione e una fila di formiche ladre. Si muovono già, devono ancora imparare a darti fastidio.",
       "asset": "SK_Pericoli",
       "immagine": "08_test/screenshot/vetrina/bacheca_serpente.png"
-    },
-    {
-      "nome": "La sopravvivenza",
-      "testo": "La sete e la cannuccia per bere dai cactus: è il prossimo passo di gioco.",
-      "asset": "SM_Cannuccia",
-      "immagine": "08_test/screenshot/vetrina/bacheca_cannuccia.png"
     }
   ]
 }
