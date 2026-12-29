@@ -1,6 +1,7 @@
 #include "Interfaccia.h"
 #include "Detenuto.h"
 #include "ParametriSpina.h"
+#include "Engine/Texture2D.h"
 #include "Fonts/FontMeasure.h"
 #include "Framework/Application/SlateApplication.h"
 #include "GameFramework/PlayerController.h"
@@ -13,6 +14,9 @@ namespace
 	const FLinearColor Arancio(1.f, 0.33f, 0.02f), Panna(1.f, 0.95f, 0.85f), Scuro(0.02f, 0.015f, 0.01f), Rosso(0.9f, 0.05f, 0.02f), Verde(0.45f, 1.f, 0.45f), Oro(1.f, 0.8f, 0.2f);
 	// il cerchio: il blu del cielo e il bianco delle nuvole della scena chiave (01_concept/_bibbia), scelto dall'utente il 2026-12-28
 	const FLinearColor Notte(0.006f, 0.014f, 0.045f), Cielo(0.030f, 0.210f, 1.f), Nuvola(0.70f, 0.82f, 1.f), Errore(0.55f, 0.012f, 0.012f);
+
+	// il cerchio luminoso: brace, fiamma e bianco caldo del disegno dell'utente (2026-12-29); per bere gli stessi tre toni in azzurro
+	const FLinearColor Brace(1.f, 0.19f, 0.01f), Fiamma(1.f, 0.52f, 0.14f), Caldo(1.f, 0.93f, 0.74f), Gelo(0.03f, 0.27f, 1.f), Acqua(0.22f, 0.60f, 1.f);
 
 	/** Penna: disegna nelle coordinate della finestra, con misure pensate per 900 punti di altezza */
 	struct FPenna
@@ -52,6 +56,42 @@ namespace
 				V.Add(FVector2f(P.X + FMath::Sin(T) * R, P.Y - FMath::Cos(T) * R));
 			}
 			FSlateDrawElement::MakeLines(E, L, G.ToPaintGeometry(), V, ESlateDrawEffect::None, C, true, Spesso);
+		}
+		/** Fascia ad arco con i bordi sfumati: Mezza = mezza larghezza piena, Alone = quanto sfuma da ogni lato (e alle due punte).
+		    Copre: 1 = vernice, 0 = luce che si somma a quello che c'e' dietro */
+		void Fascia(FVector2D P, float R, float Da, float A, float Mezza, float Alone, FLinearColor C, float Copre = 1.f)
+		{
+			if (A - Da < 0.002f || C.A <= 0.f) return;
+			const bool bGiro = A - Da > 0.999f;
+			const float Punta = bGiro ? 0.f : Alone / (2.f * PI * FMath::Max(1.f, R));
+			TArray<FVector2f> Largo, Lungo;	// scarto e forza: dal niente al pieno al niente
+			const int32 Passi = 6;
+			for (int32 I = 0; I <= Passi; ++I) { const float K = float(I) / Passi; Largo.Add({ -Mezza - Alone * (1.f - K), K * K }); Lungo.Add({ Da - Punta * (1.f - K), K * K }); }
+			if (bGiro) { Lungo.Reset(); Lungo.Add({ Da, 1.f }); }
+			const int32 Giri = FMath::Max(2, FMath::CeilToInt((A - Da) * 96.f));
+			for (int32 I = 1; I < Giri; ++I) Lungo.Add({ FMath::Lerp(Da, A, float(I) / Giri), 1.f });
+			if (bGiro) Lungo.Add({ A, 1.f });
+			for (int32 I = Passi; I >= 0; --I) { const float K = float(I) / Passi; Largo.Add({ Mezza + Alone * (1.f - K), K * K }); if (!bGiro) Lungo.Add({ A + Punta * (1.f - K), K * K }); }
+
+			TArray<FSlateVertex> V; TArray<SlateIndex> Tri;
+			const FSlateRenderTransform& Giusta = G.GetAccumulatedRenderTransform();
+			const int32 W = Largo.Num();
+			for (const FVector2f& B : Lungo)
+			{
+				const float T = 2.f * PI * B.X, Sen = FMath::Sin(T), Cos = FMath::Cos(T);
+				for (const FVector2f& D : Largo)
+				{
+					const float Q = FMath::Max(0.f, R + D.X), Forza = C.A * B.Y * D.Y;
+					V.Add(FSlateVertex::Make<ESlateVertexRounding::Disabled>(Giusta, FVector2f(P.X + Sen * Q, P.Y - Cos * Q), FVector2f::ZeroVector, FLinearColor(C.R * Forza, C.G * Forza, C.B * Forza, Forza * Copre).ToFColor(true)));
+				}
+			}
+			for (int32 I = 0; I + 1 < Lungo.Num(); ++I) for (int32 J = 0; J + 1 < W; ++J)
+			{
+				const SlateIndex O = I * W + J;
+				Tri.Append({ O, SlateIndex(O + 1), SlateIndex(O + W), SlateIndex(O + 1), SlateIndex(O + W + 1), SlateIndex(O + W) });
+			}
+			FSlateDrawElement::MakeCustomVerts(E, L, FSlateResourceHandle(), V, Tri, nullptr, 0, 0, ESlateDrawEffect::PreMultipliedAlpha);
+			++L;
 		}
 		/** Allineamento: 0 sinistra, 0.5 centro, 1 destra */
 		void Testo(const FString& T, FVector2D P, float Corpo, FLinearColor C, float Allinea = 0.f, bool bForte = true)
@@ -162,11 +202,39 @@ int32 SInterfaccia::OnPaint(const FPaintArgs&, const FGeometry& G, const FSlateR
 		Livello += 2;
 	}
 
-	// quante cannucce restano, accanto all'acqua
-	if (D->bComprato)
+	// la barra: cinque posti, tasti da 1 a 5, la durata sopra ogni oggetto
+	if (!D->bMenu)
 	{
-		N.Testo(D->Cannucce > 0 ? FString::Printf(TEXT("Cannucce: %d"), D->Cannucce) : FString(TEXT("Nessuna cannuccia")), FVector2D(132 * U, Dim.Y - 54 * U), 14, D->Cannucce > 0 ? Panna : FLinearColor(1.f, 0.45f, 0.35f));
-		Livello += 2;
+		const float Lato = 70.f, Fra = 8.f, Tutta = ADetenuto::Posti * (Lato + Fra) - Fra;
+		for (int32 I = 0; I < ADetenuto::Posti; ++I)
+		{
+			const FVector2D O(Dim.X * 0.5 + (I * (Lato + Fra) - Tutta * 0.5f) * U, Dim.Y - 126.0 * U);
+			const bool bPieno = D->Barra.IsValidIndex(I), bInMano = D->InUso == I + 1;
+			const int32 Quanti = bPieno ? D->Quanti(D->Barra[I]) : 0;
+			if (bInMano) { N.Riquadro(O - FVector2D(3, 3) * U, FVector2D(Lato + 6, Lato + 6) * U, Fiamma); ++Livello; }
+			N.Riquadro(O, FVector2D(Lato, Lato) * U, (bInMano ? FLinearColor(0.10f, 0.045f, 0.015f) : Scuro).CopyWithNewOpacity(bInMano ? 0.92f : bPieno ? 0.62f : 0.34f)); ++Livello;
+			if (bPieno)
+			{
+				if (const TObjectPtr<UTexture2D>* T = D->Figurine.Find(D->Barra[I]))
+				{
+					TSharedPtr<FSlateBrush>& B = Figure.FindOrAdd(D->Barra[I]);
+					if (!B) { B = MakeShared<FSlateBrush>(); B->SetResourceObject(T->Get()); B->ImageSize = FVector2D(256, 256); B->DrawAs = ESlateBrushDrawType::Image; }
+					FSlateDrawElement::MakeBox(Fuori, Livello, G.ToPaintGeometry(FVector2f(FVector2D(Lato - 10, Lato - 10) * U), FSlateLayoutTransform(FVector2f(O + FVector2D(5, 5) * U))), B.Get(), ESlateDrawEffect::None, FLinearColor(1.f, 1.f, 1.f, Quanti > 0 ? 1.f : 0.25f));
+					++Livello;
+				}
+				// la durata di quello aperto; sotto un quinto lampeggia
+				const float Resta = D->DurataDi(D->Barra[I]);
+				const FVector2D L(Lato * U, 8.0 * U), Q = O - FVector2D(0, 15) * U;
+				const bool bPoco = Quanti > 0 && Resta <= 0.2f && FMath::Fmod(FPlatformTime::Seconds() * 2.5, 1.0) > 0.5;
+				N.Riquadro(Q - FVector2D(2, 2) * U, L + FVector2D(4, 4) * U, Nuvola.CopyWithNewOpacity(Quanti > 0 ? 0.85f : 0.3f)); ++Livello;
+				N.Riquadro(Q, L, Notte); ++Livello;
+				if (!bPoco) N.Riquadro(Q, FVector2D(L.X * Resta, L.Y), Resta > 0.5f ? Verde : Resta > 0.2f ? Oro : Rosso);
+				++Livello;
+				N.Testo(FString::Printf(TEXT("x%d"), Quanti), O + FVector2D(Lato - 6, Lato - 25) * U, 13, Quanti > 0 ? Panna : FLinearColor(1.f, 0.45f, 0.35f), 1.f);
+			}
+			N.Testo(FString::FromInt(I + 1), O + FVector2D(6, 3) * U, 12, Panna.CopyWithNewOpacity(bPieno ? 1.f : 0.45f));
+			Livello += 2;
+		}
 	}
 
 	// la durata, accanto all'oggetto in mano: come i punti vita
@@ -193,26 +261,60 @@ int32 SInterfaccia::OnPaint(const FPaintArgs&, const FGeometry& G, const FSlateR
 		const float A = D->bPreme ? 1.f : 0.7f;
 		const bool bDentro = D->bPreme && FMath::Abs(D->Riempito - S->Centro) <= Meta;
 		const bool bOltre = D->bPreme && D->Riempito > S->Centro + Meta;
-		// pista scura, zona buona, centro perfetto; la zona si gonfia un poco quando la lancetta c'e' dentro
-		const float Zona = bDentro ? 15.f : 10.f;
-		N.Arco(C, R, 0.f, 1.f, 15 * U, Notte.CopyWithNewOpacity(0.86f * A)); ++Livello;
-		N.Arco(C, R + 8.f * U, 0.f, 1.f, 2.f * U, Nuvola.CopyWithNewOpacity(0.6f * A)); ++Livello;	// un filo chiaro: sul cactus in ombra la pista spariva
-		N.Arco(C, R, S->Centro - Meta, FMath::Min(1.f, S->Centro + Meta), Zona * U, Cielo.CopyWithNewOpacity(FMath::Min(1.f, 1.3f * A))); ++Livello;
-		N.Arco(C, R, S->Centro - Perf, FMath::Min(1.f, S->Centro + Perf), Zona * U, Nuvola.CopyWithNewOpacity(FMath::Min(1.f, 1.3f * A))); ++Livello;
-		if (D->bPreme)
+		if (P->CerchioLuminoso >= 0.5f)
 		{
-			const FLinearColor Col = bOltre ? Errore : Nuvola;
-			N.Arco(C, R, 0.f, FMath::Min(D->Riempito, bOltre ? 1.f : S->Centro - Meta), (bOltre ? 9.f : 4.f) * U, Col); ++Livello;
-			// la lancetta e' una spina: larga fuori, a punta verso il centro
-			const float T = 2.f * PI * D->Riempito;
-			const FVector2D V(FMath::Sin(T), -FMath::Cos(T));
-			auto Tratto = [&](float Da, float A2, float Spesso, FLinearColor Tinta)
+			// due fili sottili, la zona buona accesa in mezzo, la parte gia' percorsa piu' tenue, una tacca bianca per lancetta
+			const bool bBere = S->bTolta;
+			const FLinearColor Fondo = bOltre ? Errore : bBere ? Gelo : Brace, Medio = bOltre ? FLinearColor(1.f, 0.06f, 0.04f) : bBere ? Acqua : Fiamma, Vivo = bBere ? Nuvola : Caldo;
+			const float Fino = FMath::Min(1.f, S->Centro + Meta), Largo = (bDentro ? 10.f : 8.f) * U, Respiro = bDentro ? 1.f : 0.72f;
+			const float Fatto = FMath::Min(D->Riempito, bOltre ? 1.f : S->Centro - Meta);
+			N.Fascia(C, R, 0.f, 1.f, 8.f * U, 8.f * U, Notte.CopyWithNewOpacity(0.22f * A));	// un velo scuro: senza, sulla sabbia chiara i fili spariscono
+			N.Fascia(C, R, 0.f, 1.f, 8.f * U, 6.f * U, Fondo.CopyWithNewOpacity(0.08f * A), 0.8f);
+			for (const float Q : { -9.f, 9.f })
 			{
-				TArray<FVector2f> Linea = { FVector2f(C + V * (R + Da * U)), FVector2f(C + V * (R + A2 * U)) };
-				FSlateDrawElement::MakeLines(Fuori, Livello, G.ToPaintGeometry(), Linea, ESlateDrawEffect::None, Tinta, true, Spesso * U);
-			};
-			Tratto(15.f, -20.f, 9.f, Notte); ++Livello;
-			Tratto(13.f, -4.f, 5.5f, Col); Tratto(-4.f, -12.f, 4.f, Col); Tratto(-12.f, -18.f, 2.2f, Col); ++Livello;
+				N.Fascia(C, R + Q * U, 0.f, 1.f, 0.8f * U, 3.f * U, Fondo.CopyWithNewOpacity(0.20f * A), 0.6f);
+				N.Fascia(C, R + Q * U, 0.f, 1.f, 0.7f * U, 1.1f * U, Medio.CopyWithNewOpacity(A));
+			}
+			if (D->bPreme)
+			{
+				// la strada fatta: chiara verso fuori, brace verso dentro
+				N.Fascia(C, R + 3.f * U, 0.f, Fatto, 4.f * U, 6.f * U, Fondo.CopyWithNewOpacity(0.22f), 0.6f);
+				N.Fascia(C, R + 4.5f * U, 0.f, Fatto, 3.2f * U, 2.f * U, FMath::Lerp(Medio, Vivo, bOltre ? 0.15f : 0.62f));
+			}
+			N.Fascia(C, R, S->Centro - Meta, Fino, Largo, (bDentro ? 13.f : 9.f) * U, Fondo.CopyWithNewOpacity(0.45f * Respiro * A), 0.6f);
+			N.Fascia(C, R, S->Centro - Meta, Fino, Largo, 1.5f * U, FMath::Lerp(Medio, Vivo, 0.28f).CopyWithNewOpacity(FMath::Min(1.f, 1.35f * A)));
+			N.Fascia(C, R, S->Centro - Perf, FMath::Min(1.f, S->Centro + Perf), Largo, 6.f * U, Medio.CopyWithNewOpacity(0.15f * Respiro * A), 0.2f);
+			N.Fascia(C, R, S->Centro - Perf, FMath::Min(1.f, S->Centro + Perf), Largo, 1.5f * U, Vivo.CopyWithNewOpacity(FMath::Min(1.f, 1.35f * A)));
+			if (D->bPreme)
+			{
+				const float T = D->Riempito, Giro = 2.f * PI * R;
+				N.Fascia(C, R, T - 1.f * U / Giro, T + 1.f * U / Giro, 15.f * U, 4.f * U, Medio.CopyWithNewOpacity(0.20f), 0.4f);
+				N.Fascia(C, R, T - 2.2f * U / Giro, T + 2.2f * U / Giro, 14.f * U, 1.2f * U, bOltre ? Medio : FLinearColor(1.f, 0.98f, 0.94f));
+			}
+		}
+		else
+		{
+			// pista scura, zona buona, centro perfetto; la zona si gonfia un poco quando la lancetta c'e' dentro
+			const float Zona = bDentro ? 15.f : 10.f;
+			N.Arco(C, R, 0.f, 1.f, 15 * U, Notte.CopyWithNewOpacity(0.86f * A)); ++Livello;
+			N.Arco(C, R + 8.f * U, 0.f, 1.f, 2.f * U, Nuvola.CopyWithNewOpacity(0.6f * A)); ++Livello;	// un filo chiaro: sul cactus in ombra la pista spariva
+			N.Arco(C, R, S->Centro - Meta, FMath::Min(1.f, S->Centro + Meta), Zona * U, Cielo.CopyWithNewOpacity(FMath::Min(1.f, 1.3f * A))); ++Livello;
+			N.Arco(C, R, S->Centro - Perf, FMath::Min(1.f, S->Centro + Perf), Zona * U, Nuvola.CopyWithNewOpacity(FMath::Min(1.f, 1.3f * A))); ++Livello;
+			if (D->bPreme)
+			{
+				const FLinearColor Col = bOltre ? Errore : Nuvola;
+				N.Arco(C, R, 0.f, FMath::Min(D->Riempito, bOltre ? 1.f : S->Centro - Meta), (bOltre ? 9.f : 4.f) * U, Col); ++Livello;
+				// la lancetta e' una spina: larga fuori, a punta verso il centro
+				const float T = 2.f * PI * D->Riempito;
+				const FVector2D V(FMath::Sin(T), -FMath::Cos(T));
+				auto Tratto = [&](float Da, float A2, float Spesso, FLinearColor Tinta)
+				{
+					TArray<FVector2f> Linea = { FVector2f(C + V * (R + Da * U)), FVector2f(C + V * (R + A2 * U)) };
+					FSlateDrawElement::MakeLines(Fuori, Livello, G.ToPaintGeometry(), Linea, ESlateDrawEffect::None, Tinta, true, Spesso * U);
+				};
+				Tratto(15.f, -20.f, 9.f, Notte); ++Livello;
+				Tratto(13.f, -4.f, 5.5f, Col); Tratto(-4.f, -12.f, 4.f, Col); Tratto(-12.f, -18.f, 2.2f, Col); ++Livello;
+			}
 		}
 	}
 
@@ -232,7 +334,7 @@ int32 SInterfaccia::OnPaint(const FPaintArgs&, const FGeometry& G, const FSlateR
 	{
 		N.Arco(Dim * 0.5, 3 * U, 0.f, 1.f, 2.5f * U, Panna.CopyWithNewOpacity(D->CactusVicino() ? 1.f : 0.4f)); ++Livello;
 		if (D->MacchinaVicina()) { N.Testo(D->Tasca > 0 ? FString::Printf(TEXT("E   versa %s e scegli"), *Migliaia(D->Tasca)) : FString(TEXT("E   guarda la vetrina")), Dim * 0.5 + FVector2D(0, 26 * U), 19, Panna, 0.5f); Livello += 2; }
-		else if (D->CactusVicino() && D->Miscela < 0.05f) { N.Testo(D->CactusVicino()->RimasteTotali() > 0 ? TEXT("Clicca per spinare i rametti") : D->Cannucce > 0 ? TEXT("Clicca per bere") : TEXT("Pulito: per bere serve una cannuccia"), Dim * 0.5 + FVector2D(0, 26 * U), 17, Panna, 0.5f); Livello += 2; }
+		else if (D->CactusVicino() && D->Miscela < 0.05f) { N.Testo(D->CactusVicino()->RimasteTotali() > 0 ? D->VuolePinzette() ? TEXT("Clicca per spinare rametti e tronco") : TEXT("Clicca per spinare i rametti") : D->Cannucce > 0 ? TEXT("Clicca per bere") : TEXT("Pulito: per bere serve una cannuccia"), Dim * 0.5 + FVector2D(0, 26 * U), 17, Panna, 0.5f); Livello += 2; }
 		else if (D->MercanteVicino()) { N.Testo(TEXT("E per comprare"), Dim * 0.5 + FVector2D(0, 26 * U), 17, Panna, 0.5f); Livello += 2; }
 	}
 
@@ -266,17 +368,17 @@ int32 SInterfaccia::OnPaint(const FPaintArgs&, const FGeometry& G, const FSlateR
 	}
 
 	// comandi
-	FString Guida = TEXT("WASD cammina   Mouse guarda   Clic scegli il cactus   R fa ricrescere le spine   Tab numeri");
+	FString Guida = TEXT("WASD cammina   Mouse guarda   Clic scegli il cactus   1-5 attrezzi   R fa ricrescere le spine   Tab numeri");
 	if (!D->Gesti() && D->Punture() > 0) Guida = TEXT("WASD cammina   Mouse guarda   Clic scegli il cactus   Q togli le spine dalla mano   Tab numeri");
 	if (D->bMenu) Guida = TEXT("Clic o WASD scegli   E o COMPRA per comprare   Tasto destro esci");
 	if (!D->bLavora && D->bMano) Guida = TEXT("Tieni premuto e rilascia   WASD cammina   Q abbassa la mano");
 	if (D->bLavora)
 	{
-		Guida = D->bMano ? TEXT("Tieni premuto e rilascia   Q torna al cactus") : D->Paglia != EPaglia::Tasca ? TEXT("Tieni premuto e rilascia per infilare la cannuccia   A / D cambia rametto   Tasto destro esci   Tab numeri") : TEXT("Tieni premuto e rilascia   A / D cambia rametto   Q la tua mano   Tasto destro esci   Tab numeri   T rametto pulito (prova)");
+		Guida = D->bMano ? TEXT("Tieni premuto e rilascia   Q torna al cactus") : D->Paglia != EPaglia::Tasca ? TEXT("Tieni premuto e rilascia per infilare la cannuccia   A / D cambia rametto   Tasto destro esci   Tab numeri") : TEXT("Tieni premuto e rilascia   A / D cambia lato   1-5 attrezzi   Q la tua mano   Tasto destro esci   Tab numeri   T rametto pulito (prova)");
 		if (const ACactusProva* K = D->CactusAttivo())
 		{
 			const int32 Restano = K->Rimaste(D->ZonaAttiva());
-			N.Testo(FString::Printf(TEXT("Rametto %d di %d   "), D->ZonaAttiva() + 1, K->Zone.Num()) + (Restano > 0 ? FString::Printf(TEXT("spine rimaste: %d"), Restano) : K->DaBere(D->ZonaAttiva()) ? FString(D->Cannucce > 0 ? TEXT("pulito: c'è acqua") : TEXT("pulito: serve una cannuccia")) : FString(TEXT("asciutto"))), FVector2D(36 * U, 28 * U), 17, Panna);
+			N.Testo((K->SulTronco(D->ZonaAttiva()) ? FString::Printf(TEXT("Tronco, lato %d di %d   "), D->ZonaAttiva() - K->Rametti + 1, K->Zone.Num() - K->Rametti) : FString::Printf(TEXT("Rametto %d di %d   "), D->ZonaAttiva() + 1, K->Rametti)) + (Restano > 0 ? FString::Printf(TEXT("spine rimaste: %d"), Restano) : K->DaBere(D->ZonaAttiva()) ? FString(D->Cannucce > 0 ? TEXT("pulito: c'è acqua") : TEXT("pulito: serve una cannuccia")) : FString(TEXT("asciutto"))), FVector2D(36 * U, 28 * U), 17, Panna);
 			Livello += 2;
 		}
 	}

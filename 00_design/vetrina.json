@@ -11,8 +11,14 @@
   "in_gioco": "",
   "fatto": [
     {
+      "nome": "Le pinzette",
+      "testo": "Il primo attrezzo che si usa davvero: due spine per volta, anche quelle scure del tronco. Stanno nella barra in basso, tasti da 1 a 5, e a forza di usarle si rompono.",
+      "asset": "SM_Pinzette",
+      "immagine": "08_test/screenshot/pinzette_in_gioco.png"
+    },
+    {
       "nome": "La macchinetta",
-      "testo": "La vetrina è il menu: versi le spine, scegli, premi COMPRA. La spirale gira, l'oggetto cade ed esce piccolo, poi torna a grandezza naturale davanti a te. Per ora si comprano le cannucce.",
+      "testo": "La vetrina è il menu: versi le spine, scegli, premi COMPRA. La spirale gira, l'oggetto cade ed esce piccolo, poi torna a grandezza naturale davanti a te. Per ora si comprano cannucce e pinzette.",
       "asset": "SM_Macchinetta",
       "immagine": "08_test/screenshot/macchinetta/03_vetrina.png"
     },

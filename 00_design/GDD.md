@@ -138,15 +138,32 @@ Sei condannato a togliere un milione di spine nel deserto, una alla volta, a man
 3. Si finisce il rametto, si beve, la cannuccia si rompe.
 4. Alla macchinetta ora c'è la confezione da cinque. Poi pinzette, coltellino e borraccia.
 
+### Appunti della quinta diretta
+**Deciso dall'utente (2026-12-29).** Dove il resto del documento dice altro, vale questo elenco.
+1. Gli attrezzi si comprano solo alla macchinetta.
+2. Il venditore vende due cose: ciò che chiama un aiutante per qualche minuto (un fischietto per il picchio, un cibo per il cinghiale) e ciò che tiene lontani i pericoli (trappola per serpenti, DDT per le formiche). Questi oggetti non si modellano e non si prendono in mano: si scelgono nella sua schermata e si usano da soli.
+3. La sete ha i suoi malus, fino allo svenimento.
+4. Al cactus, se il mouse resta fermo, si passa da soli alla spina sotto, lungo la costa; finita una costa si va a quella accanto. Se si muove il mouse la spina si sceglie a mano. Vale anche sul tronco, dove le spine più basse, vicino a terra, non si prendono.
+5. In basso c'è una barra con cinque posti, tasti da 1 a 5, con la durata sopra ogni oggetto. Poi un inventario intero. *Nel prototipo la barra c'è:* gli oggetti prendono i posti nell'ordine in cui si comprano, lo stesso numero premuto di nuovo torna a mani nude, la cannuccia esce da sola.
+6. Bonus e malus vanno resi più chiari.
+7. L'aiutante per l'acqua è il cinghiale: strappa le foglie del cactus, le spacca e le mette nei nostri recipienti, che così si riempiono. Non mangia più i cactus rimasti. Arriva nella zona 2, dove ci sono i fichi d'India con le foglie e il secchio; il picchio passa alla 4. Si costruisce quando il giro di gioco arriva lì.
+
+**Da chiarire**
+- Una spina scura del tronco vale 5 monete, come le spine grandi: con le pinzette sono 10 a gesto, più il premio. Il ricambio costa 20. È troppo generoso? I conti della curva contavano solo il numero di spine.
+- Pinzetta d'oro e cannuccia d'argento del venditore sono attrezzi: passano alla macchinetta o escono?
+- Radio, siero, polvere per formiche, fischietto e specchietto oggi stanno alla macchinetta: passano al venditore?
+- Aiutanti a tempo invece che per sempre: i conti della curva (aiutanti e bonus ×1,6) sono da rifare.
+- Manca il rimedio per lo scorpione.
+
 ### Zone
 Ogni zona ha sempre le stesse cose: un cactus, due attrezzi per spinare, uno da taglio, un modo migliore per bere, cinque ritrovamenti e una macchinetta. Fino alla quarta anche un recipiente più grande. Dalla seconda in poi anche un aiutante e un pericolo nuovi.
 
 | Zona | Dura | Cactus | Per spinare | Per tagliare | Per bere | Riserva | Aiutante | Pericolo |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 35 min | Tondi e bassi | Mani nude, pinzette | Coltellino | Cannuccia di carta | Borraccia | — | Solo la sete |
-| 2 | 50 min | Fichi d'India | Pettine di metallo, nastro adesivo | Coltellino | Cannuccia pieghevole | Secchio | Picchio | Formiche |
+| 2 | 50 min | Fichi d'India | Pettine di metallo, nastro adesivo | Coltellino | Cannuccia pieghevole | Secchio | Cinghiale | Formiche |
 | 3 | 65 min | Cholla, che ti si attaccano addosso | Pinza da barbecue, rullo con la colla | Sega | Cannuccia di metallo | Tanica | Armadillo | Scorpione |
-| 4 | 70 min | A botte, con le coste dritte | Rasoio, epilatore | Sega | Tubo da giardino | Cisterna | Cinghiale | Serpente |
+| 4 | 70 min | A botte, con le coste dritte | Rasoio, epilatore | Sega | Tubo da giardino | Cisterna | Picchio | Serpente |
 | 5 | 80 min | Saguari, poi il Grande Saguaro | Decespugliatore, aspiraspine a zaino | Motosega | Pompa | Cisterna | Tutti e tre | Tutti e tre |
 
 - **Perché quel cactus.** Il nastro vuole una pala piatta; la cholla si stacca e si attacca, quindi pinza e colla; il rasoio segue le coste della botte; ai saguari, altissimi, si arriva solo con un'asta o un tubo lungo.
@@ -158,7 +175,7 @@ Ogni zona ha sempre le stesse cose: un cactus, due attrezzi per spinare, uno da 
 Tre famiglie; il prossimo passo di ognuna è sempre in vendita. Gli aiutanti partono dalla zona 2: nella 1 il loro posto cambia ogni giorno come gli altri.
 - **Tu:** sacca (tiene sempre circa 5 minuti di lavoro), calli (allargano la zona utile di ogni attrezzo), cannucce (carta, pieghevole, metallo, tubo da giardino, pompa) e recipienti (borraccia, secchio, tanica, cisterna).
 - **Attrezzi:** una fila sola, da spinare e da taglio insieme: pinzette, coltellino, pettine, nastro, pinza, sega, rullo, rasoio, epilatore, decespugliatore, motosega, aspiraspine. Ogni attrezzo per spinare rende il doppio del precedente.
-- **Aiutanti:** picchio (becca le spine), armadillo (le porta alla macchinetta al posto tuo), cinghiale (mangia i cactus rimasti nelle zone già passate, pale e spine comprese). Ogni specie raddoppia a 10 e a 25.
+- **Aiutanti:** picchio (becca le spine), armadillo (le porta alla macchinetta al posto tuo), cinghiale (strappa le foglie, le spacca e le mette nei recipienti). Ogni specie raddoppia a 10 e a 25.
 
 **Curva**, dai conti di `curva_spine.py`: cinque ore, da una spina ogni 2-3 secondi a circa 320 al secondo. Gli attrezzi fanno ×512, aiutanti e bonus ×1,6.
 

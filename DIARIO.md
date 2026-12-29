@@ -10,6 +10,10 @@ Cosa è successo, in ordine di data, la più recente in alto. Qui va la cronaca;
 - Camera al cactus: campo visivo fisso a 80 gradi e niente zoomate, al posto della camera calma che restava indietro. Da giudicare giocando.
 - Scelta la vetrina come menu degli acquisti. Macchinetta rifatta in Blender (`macchinetta_v003`): quattordici spirali con targhette e lucchetti, scheda con durata e pulsante, sette rulli, imbuto di lato con il tubo all'altezza dei tasti. Fatta la borraccia, senza anello e catenella su richiesta. Il tubo dell'imbuto aveva smussi e triangoli non voluti e la texture stirata, visti dall'utente: rifatto. Ok dell'utente su modello e colori.
 - La vetrina vera è diventata il menu: la camera ci va davanti, si sceglie con il mouse, si preme COMPRA, la spirale gira e l'oggetto cade. Esce piccolo e torna alla grandezza vera davanti agli occhi. Per ora si comprano solo le cannucce. Dopo la prima prova corrette le scritte della scheda, che si leggevano poco. Chiusa la diretta.
+- Dopo la diretta, dagli appunti dell'utente: cerchio luminoso come nel suo disegno (la prima versione aveva troppo bagliore) e spina automatica lungo la costa, a mouse fermo.
+- Barra con cinque posti e pinzette. Le punte raccolgono due spine insieme e con loro si lavora anche il tronco. Visto nella prova: con la zona più larga non si poteva più sbagliare in ritardo, e il polso si girava tardi; corretti tutti e due.
+- L'utente prova le pinzette: vanno bene, ma sul tronco la camera deve scendere dritta come sui rametti e non arrivare a terra. Il gioco confondeva le coste, perché guardava dove puntano le spine e non dove sono piantate: rifatto. Le spine vicino a terra e quelle attaccate ai rametti restano di contorno.
+- Chiusa la sessione. Si riparte dalla sete, con i malus fino allo svenimento.
 
 ## 2026-12-28
 - Quarta diretta. L'utente guarda i video in gioco di cinghiale, serpente, scorpione e formiche: modelli e movimenti approvati.

@@ -18,6 +18,7 @@ enum class EEsito : uint8 { Nessuno, Presto, Giusto, Perfetto, Tardi };
 
 /** Le clip della mano (05_animazioni/clip/mano, scritte da anima_raccolta.py) */
 enum class EGesto : uint8 { Attesa, Prendi, Tira, Strappa, Getta, Puntura, Regge, Infila,
+	PinzRegge, PinzStringe,		// con le pinzette in mano (presa_pinzette.py)
 	Riposo, Passo, Moneta, Tamburella, Quanti };	// da Riposo in poi: quando si passeggia (riposo.py)
 
 /** La cannuccia: in tasca, in mano, mentre si beve, mentre esce dal cactus */
@@ -95,6 +96,18 @@ public:
 	int32 Confezione() const;
 	bool TascaPiena() const;
 	bool MacchinaVicina() const { return Macchina.IsValid(); }
+	// La barra in basso: cinque posti, tasti da 1 a 5, riempiti nell'ordine in cui si compra (Pinzette.cpp)
+	static constexpr int32 Posti = 5;
+	TArray<FString> Barra;
+	int32 InUso = 0;				// il posto in mano, da 1 a 5; 0 = mani nude
+	int32 Quanti(const FString& Oggetto) const;
+	float DurataDi(const FString& Oggetto) const;	// da 0 a 1, di quello aperto
+	UPROPERTY() TMap<FString, TObjectPtr<class UTexture2D>> Figurine;
+	static constexpr int32 MaxPinzette = 4;			// quelle in uso e tre ricambi
+	int32 Pinzette = 0;
+	bool bPinzComprate = false;
+	bool bPinz = false;				// la mano le sta tenendo
+	bool VuolePinzette() const { return VuolePinz(); }
 	bool bMenu = false;				// si sta scegliendo in vetrina
 	float VistaMenu = 0.f;			// 1 = la camera e' davanti alla vetrina
 	FString ConsiglioMenu() const;	// una riga sull'oggetto scelto
@@ -145,6 +158,7 @@ private:
 	UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> MatPelle;
 	float Graffi[6] = {}, GraffiVisti[6] = {};	// uno per posto: 1 = appena fatto, poi guarisce piano
 	FVector2D Scansata = FVector2D::ZeroVector;	// gradi: la mano gira attorno alla pinza solo per non entrare nel cactus o nella sabbia
+	float DaGirare = 0.f;		// quanto manca al polso per arrivarci: con le pinzette si stringe solo a polso girato
 	float Resta = 0.f, Scivola = 0.f;	// centimetri che girando non si tolgono, e quanto le dita scivolano sulla spina per toglierli
 	float Compenetra = 0.f;			// centimetri: quanto la mano e' dentro qualcosa, adesso
 	FRotator SguardoPrima = FRotator::ZeroRotator;
@@ -171,6 +185,15 @@ private:
 	float DaParte = 0.f;			// 1 = davanti alla macchinetta la mano si leva di mezzo
 	float InTasca = 0.f;			// 1 = la mano e' scesa fuori dallo schermo, a prendere o posare la cannuccia
 	int32 Sorsi = 0;
+	UPROPERTY() TObjectPtr<UStaticMeshComponent> Pinz;		// il tallone; i bracci sono figli
+	UPROPERTY() TObjectPtr<UStaticMeshComponent> PinzBraccio[2];
+	UPROPERTY() TObjectPtr<UStaticMeshComponent> FraLeDita2;	// la seconda spina, presa insieme alla prima
+	int32 Seconda = INDEX_NONE;		// l'altra spina presa dallo stesso gesto
+	float UsiPinz = 0.f;			// gesti che restano a quelle in mano
+	float Morsa = 0.f;			// 0 = bracci aperti, 1 = chiusi sulla spina
+	float DopoPinz = 99.f;			// da quanto e' finito l'ultimo gesto
+	bool bPinzPuntura = false, bPinzRotte = false;
+	TArray<FVector4> ChiusaPinz;	// come ManoChiusa, con le pinzette, rispetto alle punte
 	int32 UsiRimasti = 1;
 	int32 Merce = 0;				// il posto scelto in vetrina
 	bool bRotta = false;			// si e' appena rotta: la mano torna in tasca prima di prenderne un'altra
@@ -193,6 +216,12 @@ private:
 	// "Meta" e' dove vuole arrivare, scelta spina per spina perche' la mano ci arrivi dritta
 	FVector2D Vista = FVector2D::ZeroVector, VistaMeta = FVector2D::ZeroVector, VistaVel = FVector2D::ZeroVector;
 	FVector Mira = FVector::ZeroVector, MiraMeta = FVector::ZeroVector, MiraVel = FVector::ZeroVector;
+	// A mouse fermo la mano passa da sola alla spina dopo: giu' lungo la costa, poi la costa accanto
+	bool bDaSola = false, bVerticale = false;	// bVerticale = la spina dopo e' sulla stessa costa: la camera non gira di lato
+	FVector2D Fermo0 = FVector2D::ZeroVector, Fermo1 = FVector2D::ZeroVector;	// dov'era il mouse, e dove lo si e' messo
+	FVector2D UltimaSul = FVector2D::ZeroVector;
+	int32 UltimaStriscia = INDEX_NONE;
+	float VersoX = 1.f, VersoY = -1.f;
 	int32 VistaPer = INDEX_NONE;	// la spina per cui e' stata scelta
 	TArray<FVector4> ManoChiusa;	// i punti della mano mentre tira, rispetto alla pinza
 	TSharedPtr<class SWidget> Interfaccia;
@@ -206,7 +235,7 @@ private:
 	float Terra() const;
 	FVector2D Scansa(const FQuat& Sguardo, const FVector& Pinzata, const FQuat& Giro);
 	void PuntiMano(TArray<FVector4>& Punti) const;
-	float Dentro(const TArray<FVector4>& Punti, const FQuat& Q, const FVector& Pinzata) const;
+	float Dentro(const TArray<FVector4>& Punti, const FQuat& Q, const FVector& Pinzata, bool bSabbia = true) const;
 	FVector2D Veduta(const FSpina& S, float* Tocca = nullptr) const;
 	FVector MiraDi(const FSpina& S) const;
 	FVector MiraCalma(const FSpina& S, const FVector2D& Da) const;
@@ -245,7 +274,31 @@ private:
 	void PulisciPerProva();
 	void MuoviPaglia(float Dt);
 	float Bevuto() const;
+	// Pinzette.cpp: la barra e le pinzette
+	void FaiPinzette();
+	void Tasti();
+	void ScegliPosto(int32 N);
+	void NellaBarra(const FString& Oggetto);
+	bool VuolePinz() const;
+	bool PinzPronta() const;
+	bool MuoviPinzette(float Dt, bool bPaglia);
+	void RecitaPinz(float Dt);
+	void ManoPinz(const FTransform& Occhio, FVector& Dove, FQuat& Giro, float& Veloce) const;
+	FVector Perno() const;
+	FQuat GiroBase() const;
+	void Abbina();
+	int32 Compagna(int32 Prima) const;		// la spina da raccogliere insieme, o INDEX_NONE
+	FVector PresaPinz() const;				// dove stringeranno le punte, contando anche la seconda spina
+	void PosaDue(FSpina& S, float Estratta, const FVector& Trema);
+	void LasciaSeconda();
+	void StaccaSeconda();
+	void ConsumaPinz(bool bPerfetta);
+	void CadonoPinz();
+	void AutoPinzette(float Dt);
 	// Commercio.cpp
+	int32 PrezzoDi(const FString& Oggetto) const;
+	bool PienoDi(const FString& Oggetto) const;
+	FString InVetrina() const;
 	void InTascaSpine(int32 Valore);
 	int64 PerdiSpine(int32 Quanto);
 	void ApriMenu();
@@ -260,6 +313,8 @@ private:
 	void MuoviGocce(float Dt);
 	void Pannello();
 	void SceglieSpina();
+	bool VaDaSola(TArray<FSpina>& E, const FVector2D* Q, const FVector2D& Schermo);
+	int32 Successiva(const TArray<FSpina>& E);
 	void Colora(const FSpina& S, bool bScelta) const;
 	void Suona(FName Nome, float Volume = 1.f, float Tono = 1.f);
 	void Dice(const FString& T) { Avviso = T; AvvisoEta = 0.f; }
@@ -270,12 +325,17 @@ private:
 
 	// Prova automatica (-ProvaAuto): usa le stesse funzioni del giocatore, fa le foto e scrive l'esito
 	bool bAuto = false, bAutoGiu = false, bAutoGiuPrima = false;
+	bool bAutoPinz = false;			// -ProvaPinzette (Pinzette.cpp)
+	int32 AutoTolte = 0;
+	float AutoUsi = 0.f, AutoMonete = 0.f;
 	bool bAutoMacchina = false, bAutoE = false, bAutoFuori = false;	// -ProvaMacchinetta: deposito, acquisto, rottura (Commercio.cpp)
 	int32 AutoPasso = 0, AutoColpo = 0, AutoErrori = 0;
 	float AutoTempo = 0.f;
 	int32 AutoPunta = 0, AutoFila = 0, AutoAvanti = 0, AutoQuadro = 0;
 	float AutoAlzata = 0.f, AutoDentro = 0.f, AutoPassaggio = 0.f;	// compenetrazione a camera ferma, e mentre gira
 	float AutoGiro = 0.f, AutoIndietro = 0.f, AutoSvelta = 0.f, AutoVistaPrima = 0.f;	// la passata da sinistra a destra: gradi all'indietro e gradi al secondo
+	int32 AutoSole = 0, AutoCambi = 0, AutoStorte = 0;	// spine prese a mouse fermo, e quante volte si e' cambiata costa
+	float AutoLato = 0.f, AutoLatoTot = 0.f;	// gradi di lato della camera restando sulla stessa costa, e in tutto
 	float AutoBasso = 999.f;		// il punto piu' basso toccato da mano e catena mentre lavora
 	float AutoFilaTempo = 0.f;
 	float AutoCorsa = 0.f, AutoArrivo = 0.f, AutoDaFare = 0.f, AutoStrada = 0.f, AutoCampoMin = 999.f, AutoCampoMax = 0.f, AutoScorre = 0.f, AutoResta = 0.f;	// la camera al cactus: gradi al secondo, secondi per arrivare, gradi in tutto nella passata

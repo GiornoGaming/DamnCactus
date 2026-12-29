@@ -4,6 +4,20 @@ Una riga per decisione, la più recente in alto. Una decisione superata non si c
 
 | Data | Decisione | Motivo | Stato |
 |---|---|---|---|
+| 2026-12-29 | Sul tronco la camera si muove come sui rametti: di fronte a una costa alla volta, su e giù, senza girare di lato. L'inclinazione dipende solo dall'altezza della spina | Richiesta dell'utente dopo aver provato le pinzette | Fatta, da giudicare giocando |
+| 2026-12-29 | Le spine del tronco sotto i 34 cm da terra non si prendono | Richiesta dell'utente: lì la camera finiva nella sabbia e la mano nel cactus. I 34 cm li ha misurati Claude | Fatta, da giudicare giocando |
+| 2026-12-29 | Non si prendono nemmeno le spine del tronco attaccate a un rametto: restano di contorno | Proposta di Claude: lì la mano non ci sta | Fatta, da giudicare giocando |
+| 2026-12-29 | Barra: ogni oggetto comprato prende il primo posto libero e lo tiene anche quando finisce; lo stesso numero premuto due volte torna a mani nude; la cannuccia sta nella barra ma esce da sola | Proposta di Claude, ok dell'utente dopo averla provata | Attiva |
+| 2026-12-29 | Pinzette: raccolgono la spina scelta e la sua vicina; zona buona 1,6 volte più larga, sempre con un po' di posto per sbagliare in ritardo; con le pinzette in mano si aprono tre lati del tronco. Il tronco non dà acqua | Regole di `GDD.md`; i numeri li ha scelti Claude e si cambiano con Tab | Attiva, ok dell'utente dopo averle provate |
+| 2026-12-29 | Gli attrezzi si comprano solo alla macchinetta. Il venditore vende ciò che chiama gli aiutanti per un certo tempo e ciò che tiene lontani i pericoli | Appunti dell'utente dalla quinta diretta: due negozi con due mestieri diversi | Attiva, da costruire |
+| 2026-12-29 | Esempi del venditore: fischietto per il picchio, cibo per il cinghiale, trappola per i serpenti, DDT per le formiche. Niente modelli: si vedono solo nella sua schermata | Richiesta dell'utente | Attiva, da costruire |
+| 2026-12-29 | L'aiutante per l'acqua è il cinghiale: strappa le foglie del cactus, le spacca e le mette nei nostri recipienti. Nessun animale nuovo | Scelta dell'utente. Sostituisce il cinghiale che mangia i cactus rimasti nelle zone passate | Attiva, da costruire |
+| 2026-12-29 | La sete ha malus veri, fino allo svenimento | Richiesta dell'utente | Attiva, da costruire |
+| 2026-12-29 | A mouse fermo si passa da soli alla spina sotto, lungo la costa, poi alla costa accanto; muovendo il mouse si sceglie a mano. Si spegne dal pannello Tab, «Spina automatica» | Richiesta dell'utente, contro il mal di mare | Fatta, da giudicare giocando |
+| 2026-12-29 | Il cinghiale arriva nella zona 2 e il picchio passa alla 4 | Proposta di Claude, ok dell'utente: nella 2 ci sono le foglie e il secchio | Attiva, da costruire |
+| 2026-12-29 | Gli oggetti del venditore si scelgono nella sua schermata e si usano da soli: niente da prendere in mano o appoggiare a terra | Scelta dell'utente | Attiva, da costruire |
+| 2026-12-29 | Barra in basso con cinque posti, tasti da 1 a 5, durata sopra ogni oggetto; poi un inventario intero | Richiesta dell'utente | Barra fatta, ok dell'utente; inventario da costruire |
+| 2026-12-29 | Cerchio luminoso come nel disegno dell'utente, con poco alone; azzurro quando si beve. Quello blu resta nel pannello Tab, voce «Cerchio luminoso» | Richiesta dell'utente; alone ridotto lo stesso giorno perché era troppo | Da giudicare giocando |
 | 2026-12-29 | Acqua: il corpo ha un minimo e un massimo, il di più va in una riserva che cresce con borraccia, secchio, tanica e cisterna e paga i potenziamenti del venditore | Richiesta dell'utente: l'acqua è la moneta del venditore e serve dove metterla | Attiva, da provare in gioco |
 | 2026-12-29 | Gli attrezzi si consumano: barra accanto all'oggetto, a zero si rompe e si ricompra. La prima cannuccia vale un uso ed è il primo acquisto, come tutorial | Richiesta dell'utente: la macchinetta resta utile per tutto il gioco | Attiva, da provare in gioco |
 | 2026-12-29 | La cannuccia si usa anche nel pezzo tagliato, che dà più acqua | Richiesta dell'utente | Attiva, da provare in gioco |

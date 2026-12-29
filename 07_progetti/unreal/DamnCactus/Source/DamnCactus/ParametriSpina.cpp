@@ -24,12 +24,19 @@ const TArray<UParametriSpina::FVoce>& UParametriSpina::Voci()
 		{ TEXT("Prezzo, prima cannuccia"),  &P::PrezzoCannuccia, 1.f, 1.f, 100.f },
 		{ TEXT("Prezzo, confezione"),       &P::PrezzoConfezione, 1.f, 1.f, 200.f },
 		{ TEXT("Bevute per cannuccia"),     &P::UsiCannuccia, 1.f, 1.f, 50.f },
+		{ TEXT("Prezzo, pinzette"),         &P::PrezzoPinzette, 5.f, 1.f, 1000.f },
+		{ TEXT("Prezzo, ricambio pinzette"), &P::RicambioPinzette, 1.f, 1.f, 500.f },
+		{ TEXT("Gesti per pinzette"),       &P::UsiPinzette, 10.f, 1.f, 1000.f },
+		{ TEXT("Zona buona, pinzette (x)"), &P::ZonaPinzette, 0.1f, 1.f, 3.f },
+		{ TEXT("Spine per gesto, pinzette"), &P::SpinePinzette, 1.f, 1.f, 2.f },
 		{ TEXT("Grandezza del cerchio"),    &P::RaggioCerchio, 2.f, 16.f, 160.f },
+		{ TEXT("Cerchio luminoso (1 sì, 0 no)"), &P::CerchioLuminoso, 1.f, 0.f, 1.f },
 		{ TEXT("Distanza della camera (cm)"), &P::DistanzaCamera, 2.f, 45.f, 160.f },
 		{ TEXT("Movimento della camera"),   &P::MovimentoCamera, 0.05f, 0.f, 1.f },
 		{ TEXT("Velocità della camera (gradi/s)"), &P::VelocitaCamera, 20.f, 40.f, 400.f },
 		{ TEXT("Campo visivo (gradi)"),     &P::CampoVisivo, 2.f, 56.f, 110.f },
 		{ TEXT("Zoomate"),                  &P::Zoomate, 0.1f, 0.f, 1.f },
+		{ TEXT("Spina automatica (1 sì, 0 no)"), &P::SpinaAutomatica, 1.f, 0.f, 1.f },
 	};
 	return V;
 }

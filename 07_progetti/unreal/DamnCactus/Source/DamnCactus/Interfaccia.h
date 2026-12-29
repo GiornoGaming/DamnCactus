@@ -19,4 +19,5 @@ public:
 
 private:
 	TWeakObjectPtr<ADetenuto> Detenuto;
+	mutable TMap<FString, TSharedPtr<FSlateBrush>> Figure;	// le figurine della barra; le texture le tiene ADetenuto
 };

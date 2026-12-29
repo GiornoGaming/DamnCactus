@@ -243,6 +243,12 @@ void ADetenuto::Pulito()
 {
 	Suona(TEXT("pulito"));
 	Indice = VistaPer = INDEX_NONE;
+	if (Cactus->SulTronco(Zona))	// il tronco non da' da bere: si passa subito a cio' che resta
+	{
+		if (Cactus->DaFare()) { Dice(TEXT("Questo lato del tronco è pulito. Avanti il prossimo")); Prossimo(1); }
+		else { Dice(TEXT("Cactus pulito, tronco compreso!")); Esci(); }
+		return;
+	}
 	Attesa = FMath::Max(Attesa, 0.35f);
 	CentraMouse();
 	Dice(Cannucce == 0 ? TEXT("Rametto pulito! Per bere serve una cannuccia: comprala alla macchinetta") : Bevute == 0 ? TEXT("Rametto pulito! Tieni premuto per infilare la cannuccia, rilascia sulla zona accesa e bevi") : TEXT("Rametto pulito! Adesso si beve"));
@@ -260,6 +266,7 @@ void ADetenuto::MuoviPaglia(float Dt)
 	if (Paglia == EPaglia::Beve || Paglia == EPaglia::Sfila) return;
 	const bool bServe = Cannucce > 0 && !bRotta && bLavora && !bMano && Cactus.IsValid() && Cactus->DaBere(Zona) && Miscela > 0.5f;
 	const float Passo = Dt / 0.26f;
+	if (MuoviPinzette(Dt, bServe)) return;	// una cosa in mano alla volta: prima si mettono via le pinzette
 	if (Paglia == EPaglia::Tasca)
 	{
 		if (!bServe || Gesto != EGesto::Attesa || FraLeDita) { InTasca = FMath::Max(0.f, InTasca - Passo); return; }
@@ -337,7 +344,7 @@ void ADetenuto::AutoCannuccia()
 		Cactus = *It;
 		for (const FSpina& S : It->Spine)
 		{
-			if (S.Zona < 0) continue;
+			if (S.Zona < 0 || S.Zona >= It->Rametti) continue;
 			float T = 0.f, A = 0.f;
 			const float Fronte = It->Zone[S.Zona].Fuori.Rotation().Yaw;
 			VistaMeta = FVector2D(Fronte, 10.f);

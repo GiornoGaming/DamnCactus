@@ -59,11 +59,20 @@ public:
 	UPROPERTY(config, EditAnywhere, Category="Macchinetta") float PerConfezione = 5.f;
 	UPROPERTY(config, EditAnywhere, Category="Macchinetta") float UsiCannuccia = 1.f;
 
+	/** Le pinzette: prezzo della prima volta e del ricambio, gesti che durano, quanto allargano la zona buona, spine per gesto */
+	UPROPERTY(config, EditAnywhere, Category="Attrezzi") float PrezzoPinzette = 150.f;
+	UPROPERTY(config, EditAnywhere, Category="Attrezzi") float RicambioPinzette = 20.f;
+	UPROPERTY(config, EditAnywhere, Category="Attrezzi") float UsiPinzette = 250.f;
+	UPROPERTY(config, EditAnywhere, Category="Attrezzi") float ZonaPinzette = 1.6f;
+	UPROPERTY(config, EditAnywhere, Category="Attrezzi") float SpinePinzette = 2.f;
+
 	/** Lunghezza delle spine in centimetri */
 	UPROPERTY(config, EditAnywhere, Category="Aspetto") float LunghezzaPiccola = 5.f;
 	UPROPERTY(config, EditAnywhere, Category="Aspetto") float LunghezzaMedia = 8.f;
 	UPROPERTY(config, EditAnywhere, Category="Aspetto") float LunghezzaGrande = 13.f;
 	UPROPERTY(config, EditAnywhere, Category="Aspetto") float RaggioCerchio = 60.f;
+	/** 1 = cerchio luminoso, come nel disegno dell'utente del 2026-12-29; 0 = quello blu e bianco di prima */
+	UPROPERTY(config, EditAnywhere, Category="Aspetto") float CerchioLuminoso = 1.f;
 	UPROPERTY(config, EditAnywhere, Category="Aspetto") float DistanzaCamera = 70.f;
 	/** Quanto si muove la camera da una spina all'altra: 0 = il meno possibile, 1 = si mette ogni volta nel punto migliore */
 	UPROPERTY(config, EditAnywhere, Category="Aspetto") float MovimentoCamera = 1.f;
@@ -73,6 +82,8 @@ public:
 	UPROPERTY(config, EditAnywhere, Category="Aspetto") float CampoVisivo = 80.f;
 	/** Quanto l'inquadratura si stringe al cactus, tirando e con le perfette: 0 = mai, 1 = come nel primo prototipo */
 	UPROPERTY(config, EditAnywhere, Category="Aspetto") float Zoomate = 0.f;
+	/** 1 = a mouse fermo la mano passa da sola alla spina sotto, lungo la costa; 0 = si sceglie sempre con il mouse */
+	UPROPERTY(config, EditAnywhere, Category="Aspetto") float SpinaAutomatica = 1.f;
 
 	float Calmo() const { return 1.f - FMath::Clamp(MovimentoCamera, 0.f, 1.f); }
 	float Tempo(int32 T) const { return FMath::Max(0.1f, T == 0 ? TempoPiccola : T == 1 ? TempoMedia : TempoGrande); }
