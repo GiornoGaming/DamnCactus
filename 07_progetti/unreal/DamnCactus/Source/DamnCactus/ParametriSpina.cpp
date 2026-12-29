@@ -21,8 +21,15 @@ const TArray<UParametriSpina::FVoce>& UParametriSpina::Voci()
 		{ TEXT("Quanto dà un sorso"),      &P::Sorso, 0.05f, 0.05f, 1.f },
 		{ TEXT("Tempo, cannuccia (s)"),     &P::TempoCannuccia, 0.1f, 0.4f, 5.f },
 		{ TEXT("Zona buona, cannuccia"),    &P::ZonaCannuccia, 0.01f, 0.02f, 0.6f },
+		{ TEXT("Prezzo, prima cannuccia"),  &P::PrezzoCannuccia, 1.f, 1.f, 100.f },
+		{ TEXT("Prezzo, confezione"),       &P::PrezzoConfezione, 1.f, 1.f, 200.f },
+		{ TEXT("Bevute per cannuccia"),     &P::UsiCannuccia, 1.f, 1.f, 50.f },
 		{ TEXT("Grandezza del cerchio"),    &P::RaggioCerchio, 2.f, 16.f, 160.f },
 		{ TEXT("Distanza della camera (cm)"), &P::DistanzaCamera, 2.f, 45.f, 160.f },
+		{ TEXT("Movimento della camera"),   &P::MovimentoCamera, 0.05f, 0.f, 1.f },
+		{ TEXT("Velocità della camera (gradi/s)"), &P::VelocitaCamera, 20.f, 40.f, 400.f },
+		{ TEXT("Campo visivo (gradi)"),     &P::CampoVisivo, 2.f, 56.f, 110.f },
+		{ TEXT("Zoomate"),                  &P::Zoomate, 0.1f, 0.f, 1.f },
 	};
 	return V;
 }

@@ -47,24 +47,41 @@ public:
 	UPROPERTY(config, EditAnywhere, Category="Valore") float ValoreGrande = 5.f;
 
 	/** Sete: quanti secondi dura una borraccia piena, e quanta ne ridà un sorso (0.3 = quasi un terzo) */
-	UPROPERTY(config, EditAnywhere, Category="Sete") float DurataSete = 300.f;
+	UPROPERTY(config, EditAnywhere, Category="Sete") float DurataSete = 400.f;
 	UPROPERTY(config, EditAnywhere, Category="Sete") float Sorso = 0.3f;
 	/** La cannuccia: secondi per il giro intero e larghezza della zona buona */
 	UPROPERTY(config, EditAnywhere, Category="Sete") float TempoCannuccia = 1.5f;
 	UPROPERTY(config, EditAnywhere, Category="Sete") float ZonaCannuccia = 0.2f;
+
+	/** La macchinetta: spine per la prima cannuccia, poi per la confezione; quante per confezione; quante bevute prima che si rompa */
+	UPROPERTY(config, EditAnywhere, Category="Macchinetta") float PrezzoCannuccia = 5.f;
+	UPROPERTY(config, EditAnywhere, Category="Macchinetta") float PrezzoConfezione = 10.f;
+	UPROPERTY(config, EditAnywhere, Category="Macchinetta") float PerConfezione = 5.f;
+	UPROPERTY(config, EditAnywhere, Category="Macchinetta") float UsiCannuccia = 1.f;
 
 	/** Lunghezza delle spine in centimetri */
 	UPROPERTY(config, EditAnywhere, Category="Aspetto") float LunghezzaPiccola = 5.f;
 	UPROPERTY(config, EditAnywhere, Category="Aspetto") float LunghezzaMedia = 8.f;
 	UPROPERTY(config, EditAnywhere, Category="Aspetto") float LunghezzaGrande = 13.f;
 	UPROPERTY(config, EditAnywhere, Category="Aspetto") float RaggioCerchio = 60.f;
-	UPROPERTY(config, EditAnywhere, Category="Aspetto") float DistanzaCamera = 78.f;
+	UPROPERTY(config, EditAnywhere, Category="Aspetto") float DistanzaCamera = 70.f;
+	/** Quanto si muove la camera da una spina all'altra: 0 = il meno possibile, 1 = si mette ogni volta nel punto migliore */
+	UPROPERTY(config, EditAnywhere, Category="Aspetto") float MovimentoCamera = 1.f;
+	/** Gradi al secondo: il tetto quando la camera gira attorno al rametto */
+	UPROPERTY(config, EditAnywhere, Category="Aspetto") float VelocitaCamera = 240.f;
+	/** Ampiezza dell'inquadratura in gradi, la stessa a spasso e al cactus */
+	UPROPERTY(config, EditAnywhere, Category="Aspetto") float CampoVisivo = 80.f;
+	/** Quanto l'inquadratura si stringe al cactus, tirando e con le perfette: 0 = mai, 1 = come nel primo prototipo */
+	UPROPERTY(config, EditAnywhere, Category="Aspetto") float Zoomate = 0.f;
 
+	float Calmo() const { return 1.f - FMath::Clamp(MovimentoCamera, 0.f, 1.f); }
 	float Tempo(int32 T) const { return FMath::Max(0.1f, T == 0 ? TempoPiccola : T == 1 ? TempoMedia : TempoGrande); }
 	float Zona(int32 T) const { return FMath::Clamp(T == 0 ? ZonaPiccola : T == 1 ? ZonaMedia : ZonaGrande, 0.02f, 0.6f); }
 	int32 Valore(int32 T) const { return FMath::RoundToInt(T == 0 ? ValorePiccola : T == 1 ? ValoreMedia : ValoreGrande); }
 	float Lunghezza(int32 T) const { return T == 0 ? LunghezzaPiccola : T == 1 ? LunghezzaMedia : LunghezzaGrande; }
 
+	int32 Prezzo(bool bComprato) const { return FMath::Max(1, FMath::RoundToInt(bComprato ? PrezzoConfezione : PrezzoCannuccia)); }
+	int32 Usi() const { return FMath::Max(1, FMath::RoundToInt(UsiCannuccia)); }
 	int32 Salto() const { return FMath::Max(1, FMath::RoundToInt(PerfettePerPremio)); }
 	int32 Tetto() const { return FMath::Max(1, FMath::RoundToInt(PremioMassimo)); }
 

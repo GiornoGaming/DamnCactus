@@ -1,0 +1,76 @@
+{
+ "nome": "Borraccia",
+ "lavoro": "borraccia_v001",
+ "tipo": "prop",
+ "altezza_m": 0.205,
+ "px_cima": 795,
+ "px_terra": 1000,
+ "px_asse": 600,
+ "px_immagine": 300,
+ "dettaglio_gioco": 0.8,
+ "risoluzione": 2048,
+ "bordi_fitti": true,
+ "immagini": {},
+ "classi": [
+  {
+   "nome": "Latta",
+   "tipo": "metallo",
+   "colore": [
+    190,
+    186,
+    178
+   ],
+   "roughness": 0.36,
+   "sporco": 0.6,
+   "vista": {
+    "colore": [
+     0.5,
+     0.48,
+     0.45
+    ],
+    "metallo": 0.8,
+    "rough": 0.36
+   }
+  },
+  {
+   "nome": "Tappo",
+   "tipo": "metallo",
+   "colore": [
+    104,
+    98,
+    92
+   ],
+   "roughness": 0.5,
+   "sporco": 0.6,
+   "vista": {
+    "colore": [
+     0.13,
+     0.115,
+     0.1
+    ],
+    "metallo": 0.5,
+    "rough": 0.5
+   }
+  }
+ ],
+ "cuciture_gradi": {},
+ "graffi": 0,
+ "scheggiature": 0,
+ "seme": 11,
+ "primi_piani": [
+  {
+   "nome": "tre_quarti",
+   "occhio": [
+    -0.42,
+    -0.9,
+    0.42
+   ],
+   "mira": [
+    0,
+    0,
+    0.1
+   ],
+   "lente": 120
+  }
+ ]
+}

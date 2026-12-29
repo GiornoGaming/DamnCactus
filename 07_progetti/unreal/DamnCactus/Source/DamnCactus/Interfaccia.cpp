@@ -63,6 +63,15 @@ namespace
 			FSlateDrawElement::MakeText(E, L, G.ToPaintGeometry(FVector2f(D), FSlateLayoutTransform(FVector2f(P) + S)), T, F, ESlateDrawEffect::None, FLinearColor(0, 0, 0, 0.6f * C.A));
 			FSlateDrawElement::MakeText(E, L + 1, G.ToPaintGeometry(FVector2f(D), FSlateLayoutTransform(FVector2f(P))), T, F, ESlateDrawEffect::None, C);
 		}
+		/** Scritta al centro con un cartellino scuro dietro: si legge anche sopra la vetrina */
+		void Cartellino(const FString& T, FVector2D P, float Corpo, FLinearColor C)
+		{
+			if (T.IsEmpty()) return;
+			const FVector2D D(FSlateApplication::Get().GetRenderer()->GetFontMeasureService()->Measure(T, FCoreStyle::GetDefaultFontStyle("Bold", FMath::Max(6, FMath::RoundToInt(Corpo * U)))));
+			Riquadro(FVector2D(P.X - D.X * 0.5 - 14 * U, P.Y - 3 * U), D + FVector2D(28, 6) * U, Scuro.CopyWithNewOpacity(0.80f * C.A));
+			++L;
+			Testo(T, P, Corpo, C, 0.5f);
+		}
 	};
 
 	FString Migliaia(int64 N)
@@ -106,7 +115,7 @@ int32 SInterfaccia::OnPaint(const FPaintArgs&, const FGeometry& G, const FSlateR
 	Livello += 2;
 	N.Testo(TEXT("spine alla libertà"), FVector2D(Dim.X - 36 * U, 76 * U), 13, Panna, 1.f, false);
 	Livello += 2;
-	N.Testo(FString::Printf(TEXT("Tolte: %s"), *Migliaia(D->Contate)), FVector2D(Dim.X - 36 * U, 100 * U), 16, Panna, 1.f);
+	if (!D->bMenu) N.Testo(FString::Printf(TEXT("In tasca: %s    Da spendere: %s"), *Migliaia(D->Tasca), *Migliaia(D->Monete)), FVector2D(Dim.X - 36 * U, 100 * U), 16, Panna, 1.f);
 	Livello += 2;
 	if (D->Perfetti > 0)
 	{
@@ -153,6 +162,26 @@ int32 SInterfaccia::OnPaint(const FPaintArgs&, const FGeometry& G, const FSlateR
 		Livello += 2;
 	}
 
+	// quante cannucce restano, accanto all'acqua
+	if (D->bComprato)
+	{
+		N.Testo(D->Cannucce > 0 ? FString::Printf(TEXT("Cannucce: %d"), D->Cannucce) : FString(TEXT("Nessuna cannuccia")), FVector2D(132 * U, Dim.Y - 54 * U), 14, D->Cannucce > 0 ? Panna : FLinearColor(1.f, 0.45f, 0.35f));
+		Livello += 2;
+	}
+
+	// la durata, accanto all'oggetto in mano: come i punti vita
+	FVector2D Qui;
+	if (D->PuntoOggetto(Qui))
+	{
+		const float Resta = D->Durata();
+		const FVector2D Lunga(120 * U, 13 * U), O(FMath::Clamp(Qui.X * Pix + 34 * U, 20.0 * U, Dim.X - 160.0 * U), FMath::Clamp(Qui.Y * Pix - 8 * U, 130.0 * U, Dim.Y - 150.0 * U));
+		N.Riquadro(O - FVector2D(3, 3) * U, Lunga + FVector2D(6, 6) * U, Nuvola.CopyWithNewOpacity(0.85f)); ++Livello;
+		N.Riquadro(O, Lunga, Notte); ++Livello;
+		N.Riquadro(O, FVector2D(Lunga.X * Resta, Lunga.Y), Resta > 0.5f ? Verde : Resta > 0.2f ? Oro : Rosso); ++Livello;
+		N.Testo(TEXT("Cannuccia"), O + FVector2D(0, -27 * U), 13, Panna);
+		Livello += 2;
+	}
+
 	// il cerchio, sulla spina scelta
 	const FSpina* S = D->Scelta();
 	FVector2D C;
@@ -193,10 +222,17 @@ int32 SInterfaccia::OnPaint(const FPaintArgs&, const FGeometry& G, const FSlateR
 	{
 		N.Arco(FVector2D(MX, MY) * Pix, 4 * U, 0.f, 1.f, 3 * U, Panna); ++Livello;
 	}
+	else if (D->bMenu)
+	{
+		// in vetrina il menu e' la macchinetta stessa: qui solo il puntatore e una riga di aiuto
+		if (PC->GetMousePosition(MX, MY)) { N.Arco(FVector2D(MX, MY) * Pix, 9 * U, 0.f, 1.f, 5 * U, Notte.CopyWithNewOpacity(0.8f)); ++Livello; N.Arco(FVector2D(MX, MY) * Pix, 9 * U, 0.f, 1.f, 2.5f * U, Panna); ++Livello; }
+		if (D->VistaMenu > 0.9f) { N.Cartellino(D->ConsiglioMenu(), FVector2D(Dim.X * 0.5, Dim.Y - 88 * U), 19, Oro); Livello += 2; }
+	}
 	else if (!D->Gesti())
 	{
 		N.Arco(Dim * 0.5, 3 * U, 0.f, 1.f, 2.5f * U, Panna.CopyWithNewOpacity(D->CactusVicino() ? 1.f : 0.4f)); ++Livello;
-		if (D->CactusVicino() && D->Miscela < 0.05f) { N.Testo(D->CactusVicino()->RimasteTotali() > 0 ? TEXT("Clicca per spinare i rametti") : TEXT("Clicca per bere"), Dim * 0.5 + FVector2D(0, 26 * U), 17, Panna, 0.5f); Livello += 2; }
+		if (D->MacchinaVicina()) { N.Testo(D->Tasca > 0 ? FString::Printf(TEXT("E   versa %s e scegli"), *Migliaia(D->Tasca)) : FString(TEXT("E   guarda la vetrina")), Dim * 0.5 + FVector2D(0, 26 * U), 19, Panna, 0.5f); Livello += 2; }
+		else if (D->CactusVicino() && D->Miscela < 0.05f) { N.Testo(D->CactusVicino()->RimasteTotali() > 0 ? TEXT("Clicca per spinare i rametti") : D->Cannucce > 0 ? TEXT("Clicca per bere") : TEXT("Pulito: per bere serve una cannuccia"), Dim * 0.5 + FVector2D(0, 26 * U), 17, Panna, 0.5f); Livello += 2; }
 		else if (D->MercanteVicino()) { N.Testo(TEXT("E per comprare"), Dim * 0.5 + FVector2D(0, 26 * U), 17, Panna, 0.5f); Livello += 2; }
 	}
 
@@ -224,13 +260,15 @@ int32 SInterfaccia::OnPaint(const FPaintArgs&, const FGeometry& G, const FSlateR
 	}
 	if (D->AvvisoEta < 3.5f)
 	{
-		N.Testo(D->Avviso, FVector2D(Dim.X * 0.5, Dim.Y * 0.1), 22, Panna.CopyWithNewOpacity(FMath::Clamp(3.5f - D->AvvisoEta, 0.f, 1.f)), 0.5f);
+		const FLinearColor CA = Panna.CopyWithNewOpacity(FMath::Clamp(3.5f - D->AvvisoEta, 0.f, 1.f));
+		if (D->bMenu) N.Cartellino(D->Avviso, FVector2D(Dim.X * 0.5, 22 * U), 20, CA); else N.Testo(D->Avviso, FVector2D(Dim.X * 0.5, Dim.Y * 0.1 + 74 * U), 22, CA, 0.5f);
 		Livello += 2;
 	}
 
 	// comandi
 	FString Guida = TEXT("WASD cammina   Mouse guarda   Clic scegli il cactus   R fa ricrescere le spine   Tab numeri");
 	if (!D->Gesti() && D->Punture() > 0) Guida = TEXT("WASD cammina   Mouse guarda   Clic scegli il cactus   Q togli le spine dalla mano   Tab numeri");
+	if (D->bMenu) Guida = TEXT("Clic o WASD scegli   E o COMPRA per comprare   Tasto destro esci");
 	if (!D->bLavora && D->bMano) Guida = TEXT("Tieni premuto e rilascia   WASD cammina   Q abbassa la mano");
 	if (D->bLavora)
 	{
@@ -238,30 +276,30 @@ int32 SInterfaccia::OnPaint(const FPaintArgs&, const FGeometry& G, const FSlateR
 		if (const ACactusProva* K = D->CactusAttivo())
 		{
 			const int32 Restano = K->Rimaste(D->ZonaAttiva());
-			N.Testo(FString::Printf(TEXT("Rametto %d di %d   "), D->ZonaAttiva() + 1, K->Zone.Num()) + (Restano > 0 ? FString::Printf(TEXT("spine rimaste: %d"), Restano) : K->DaBere(D->ZonaAttiva()) ? FString(TEXT("pulito: c'è acqua")) : FString(TEXT("asciutto"))), FVector2D(36 * U, 28 * U), 17, Panna);
+			N.Testo(FString::Printf(TEXT("Rametto %d di %d   "), D->ZonaAttiva() + 1, K->Zone.Num()) + (Restano > 0 ? FString::Printf(TEXT("spine rimaste: %d"), Restano) : K->DaBere(D->ZonaAttiva()) ? FString(D->Cannucce > 0 ? TEXT("pulito: c'è acqua") : TEXT("pulito: serve una cannuccia")) : FString(TEXT("asciutto"))), FVector2D(36 * U, 28 * U), 17, Panna);
 			Livello += 2;
 		}
 	}
-	N.Testo(Guida, FVector2D(Dim.X * 0.5, Dim.Y - 44 * U), 13, Panna.CopyWithNewOpacity(0.85f), 0.5f, false);
+	if (D->bMenu) N.Cartellino(Guida, FVector2D(Dim.X * 0.5, Dim.Y - 42 * U), 13, Panna); else N.Testo(Guida, FVector2D(Dim.X * 0.5, Dim.Y - 44 * U), 13, Panna.CopyWithNewOpacity(0.85f), 0.5f, false);
 	Livello += 2;
 
 	if (D->bPannello)
 	{
 		const TArray<UParametriSpina::FVoce>& V = UParametriSpina::Voci();
 		const FVector2D O(36 * U, 76 * U);
-		N.Riquadro(O, FVector2D(430 * U, (150 + V.Num() * 27) * U), Scuro.CopyWithNewOpacity(0.82f)); ++Livello;
+		N.Riquadro(O, FVector2D(430 * U, (150 + V.Num() * 24) * U), Scuro.CopyWithNewOpacity(0.82f)); ++Livello;
 		N.Testo(TEXT("I numeri del gesto"), O + FVector2D(18, 12) * U, 17, Arancio);
 		N.Testo(TEXT("Frecce: scegli e cambia.  Tab: chiudi e salva"), O + FVector2D(18, 42) * U, 11, Panna, 0.f, false);
 		for (int32 I = 0; I < V.Num(); ++I)
 		{
 			const FLinearColor Col = I == D->VocePannello ? Oro : Panna;
-			const float Y = 70.f + I * 27.f;
+			const float Y = 70.f + I * 24.f;
 			N.Testo(V[I].Nome, O + FVector2D(18, Y) * U, 13, Col, 0.f, I == D->VocePannello);
 			N.Testo(FString::Printf(TEXT("%.2f"), P->*(V[I].Campo)), O + FVector2D(412, Y) * U, 13, Col, 1.f);
 		}
 		const int32 Tot = D->NumPresto + D->NumGiuste + D->NumPerfette + D->NumTardi;
 		const float Min = D->SecondiLavoro / 60.f;
-		const float Y = 82.f + V.Num() * 27.f;
+		const float Y = 82.f + V.Num() * 24.f;
 		N.Testo(FString::Printf(TEXT("Prese %d (perfette %d)   Presto %d   Punture %d"), D->NumGiuste + D->NumPerfette, D->NumPerfette, D->NumPresto, D->NumTardi), O + FVector2D(18, Y) * U, 13, Verde);
 		N.Testo(FString::Printf(TEXT("Riuscite %d%%   Spine al minuto %.0f"), Tot ? 100 * (D->NumGiuste + D->NumPerfette) / Tot : 0, Min > 0.05f ? (D->NumGiuste + D->NumPerfette) / Min : 0.f), O + FVector2D(18, Y + 27) * U, 13, Verde);
 		Livello += 2;

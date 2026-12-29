@@ -17,7 +17,8 @@ class UAnimSequence;
 enum class EEsito : uint8 { Nessuno, Presto, Giusto, Perfetto, Tardi };
 
 /** Le clip della mano (05_animazioni/clip/mano, scritte da anima_raccolta.py) */
-enum class EGesto : uint8 { Attesa, Prendi, Tira, Strappa, Getta, Puntura, Regge, Infila, Quanti };
+enum class EGesto : uint8 { Attesa, Prendi, Tira, Strappa, Getta, Puntura, Regge, Infila,
+	Riposo, Passo, Moneta, Tamburella, Quanti };	// da Riposo in poi: quando si passeggia (riposo.py)
 
 /** La cannuccia: in tasca, in mano, mentre si beve, mentre esce dal cactus */
 enum class EPaglia : uint8 { Tasca, Fuori, Beve, Sfila };
@@ -84,7 +85,21 @@ public:
 	float Lampo = 0.f;
 	EEsito UltimoEsito = EEsito::Nessuno;
 	int32 Perfetti = 0;				// la serie: sale con le perfette, scende se sbagli
-	int64 Contate = 0;				// spine della pena
+	int64 Contate = 0;				// spine della pena, gia' depositate
+	int64 Tasca = 0, TascaPena = 0;	// spine non ancora depositate: quanto valgono, e quante sono
+	int64 Monete = 0;				// depositate e ancora da spendere
+	int32 Cannucce = 0;				// compresa quella in mano
+	bool bComprato = false;			// la prima costa meno e si vende da sola
+	static constexpr int32 MaxCannucce = 10;
+	int32 Prezzo() const;
+	int32 Confezione() const;
+	bool TascaPiena() const;
+	bool MacchinaVicina() const { return Macchina.IsValid(); }
+	bool bMenu = false;				// si sta scegliendo in vetrina
+	float VistaMenu = 0.f;			// 1 = la camera e' davanti alla vetrina
+	FString ConsiglioMenu() const;	// una riga sull'oggetto scelto
+	float Durata() const;			// quanto resta all'oggetto in mano, da 0 a 1
+	bool PuntoOggetto(FVector2D& Fuori) const;	// dov'e' sullo schermo l'oggetto in mano
 	int32 NumPresto = 0, NumGiuste = 0, NumPerfette = 0, NumTardi = 0;
 	float SecondiLavoro = 0.f;
 	TArray<FScritta> Scritte;
@@ -148,11 +163,21 @@ private:
 	UPROPERTY() TObjectPtr<UStaticMeshComponent> Cannuccia;
 	UPROPERTY() TArray<FGoccia> Gocce;
 	float AcquaMeta = 1.f, Bevuta = 0.f, TempoPaglia = 0.f, DentroPaglia = 0.f;
+	// La mano a spasso: riposo, passo e, da fermi, un giochetto ogni tanto. La moneta entra ed esce dalla tasca, fuori dallo schermo
+	UPROPERTY() TObjectPtr<UStaticMeshComponent> Moneta;
+	EGesto Cambio = EGesto::Quanti;	// il gesto che comincia appena la mano e' fuori dallo schermo
+	EGesto UltimoGioco = EGesto::Quanti;
+	float Scesa = 0.f, Fermo = 0.f, Aspetta = 6.f, Strada = 0.f;
+	float DaParte = 0.f;			// 1 = davanti alla macchinetta la mano si leva di mezzo
 	float InTasca = 0.f;			// 1 = la mano e' scesa fuori dallo schermo, a prendere o posare la cannuccia
 	int32 Sorsi = 0;
+	int32 UsiRimasti = 1;
+	int32 Merce = 0;				// il posto scelto in vetrina
+	bool bRotta = false;			// si e' appena rotta: la mano torna in tasca prima di prenderne un'altra
 	bool bBucata = false;
 	TWeakObjectPtr<ACactusProva> Cactus, Vicino;
 	TWeakObjectPtr<class AAnimale> Mercante;
+	TWeakObjectPtr<class AMacchinetta> Macchina;
 	int32 Zona = 0;
 	int32 Indice = INDEX_NONE;		// spina scelta (nel cactus, o nella mano se bMano)
 	float Attesa = 0.f;				// solo mentre la camera cambia ramo o mano
@@ -184,6 +209,7 @@ private:
 	float Dentro(const TArray<FVector4>& Punti, const FQuat& Q, const FVector& Pinzata) const;
 	FVector2D Veduta(const FSpina& S, float* Tocca = nullptr) const;
 	FVector MiraDi(const FSpina& S) const;
+	FVector MiraCalma(const FSpina& S, const FVector2D& Da) const;
 	void CentraMouse();
 	void Lavora(float Dt);
 	void Entra(ACactusProva* C);
@@ -198,6 +224,10 @@ private:
 	void MuoviCatena(float Dt);
 	void Recita(float Dt);
 	void Inizia(EGesto G, float Sfuma);
+	bool HaMoneta() const { return Gesto == EGesto::Moneta; }
+	void Zonzo(float Dt);
+	void Gioca(EGesto G);
+	void MuoviMoneta();
 	void Getta();
 	void MuoviVolanti(float Dt);
 	// Cannuccia.cpp
@@ -214,6 +244,18 @@ private:
 	void Pulito();
 	void PulisciPerProva();
 	void MuoviPaglia(float Dt);
+	float Bevuto() const;
+	// Commercio.cpp
+	void InTascaSpine(int32 Valore);
+	int64 PerdiSpine(int32 Quanto);
+	void ApriMenu();
+	void ChiudiMenu();
+	void Menu(float Dt);
+	void ScegliMerce(int32 I);
+	bool InVendita(int32 I) const;
+	void Compra();
+	void Spezza();
+	void AutoMacchina(float Dt);
 	void Schizza(const FVector& Da, const FVector& N, int32 Quante);
 	void MuoviGocce(float Dt);
 	void Pannello();
@@ -228,6 +270,7 @@ private:
 
 	// Prova automatica (-ProvaAuto): usa le stesse funzioni del giocatore, fa le foto e scrive l'esito
 	bool bAuto = false, bAutoGiu = false, bAutoGiuPrima = false;
+	bool bAutoMacchina = false, bAutoE = false, bAutoFuori = false;	// -ProvaMacchinetta: deposito, acquisto, rottura (Commercio.cpp)
 	int32 AutoPasso = 0, AutoColpo = 0, AutoErrori = 0;
 	float AutoTempo = 0.f;
 	int32 AutoPunta = 0, AutoFila = 0, AutoAvanti = 0, AutoQuadro = 0;
@@ -235,6 +278,11 @@ private:
 	float AutoGiro = 0.f, AutoIndietro = 0.f, AutoSvelta = 0.f, AutoVistaPrima = 0.f;	// la passata da sinistra a destra: gradi all'indietro e gradi al secondo
 	float AutoBasso = 999.f;		// il punto piu' basso toccato da mano e catena mentre lavora
 	float AutoFilaTempo = 0.f;
+	float AutoCorsa = 0.f, AutoArrivo = 0.f, AutoDaFare = 0.f, AutoStrada = 0.f, AutoCampoMin = 999.f, AutoCampoMax = 0.f, AutoScorre = 0.f, AutoResta = 0.f;	// la camera al cactus: gradi al secondo, secondi per arrivare, gradi in tutto nella passata
+	FQuat AutoSguardo = FQuat::Identity;
+	int32 AutoGioco = 0;
+	float AutoDt = 0.016f;
+	bool bAutoOzio = false;	// -ProvaOzio: solo la mano che non lavora, dal passo 8 in poi
 	FVector2D AutoCursore = FVector2D(0.5, 0.5);
 	bool bAutoFoto = false, bAutoVisto = false;
 	void AutoVedute();

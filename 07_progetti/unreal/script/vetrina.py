@@ -4,14 +4,14 @@ import unreal
 from pathlib import Path
 _p = Path(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir())).parent / "script"
 exec((_p / "importa_animali.py").read_text(encoding="utf-8").split("\nPASSI = [")[0]); exec((_p / "oggetti_dati.py").read_text(encoding="utf-8")); ESITO = ESITO.with_name("vetrina.json"); VT = f"{G}/Maps/L_Vetrina"; RT = f"{G}/Ritrovamenti"; K = unreal.MathLibrary; CL = lambda n: unreal.load_class(None, f"/Script/DamnCactus.{n}")
-NOMI = {"cannuccia": "Cannuccia", "pinzette": "Pinzette", "coltellino": "Coltellino", "sega": "Sega", "pettine": "Pettine", "nastro": "Nastro", "pinza": "Pinza", "rullo": "Rullo", "rasoio": "Rasoio", "epilatore": "Epilatore", "aspiraspine": "Aspiraspine", "aspiraspine_bocca": "Bocca aspiraspine", "decespugliatore": "Decespugliatore", "motosega": "Motosega"}
+NOMI = {"cannuccia": "Cannuccia", "borraccia": "Borraccia", "pinzette": "Pinzette", "coltellino": "Coltellino", "sega": "Sega", "pettine": "Pettine", "nastro": "Nastro", "pinza": "Pinza", "rullo": "Rullo", "rasoio": "Rasoio", "epilatore": "Epilatore", "aspiraspine": "Aspiraspine", "aspiraspine_bocca": "Bocca aspiraspine", "decespugliatore": "Decespugliatore", "motosega": "Motosega"}
 att = unreal.get_editor_subsystem(unreal.EditorActorSubsystem); V = lambda *p: unreal.Vector(*map(float, p)); dentro = {}
 def apri():
     liv = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
     if not EAL.does_asset_exist(VT): esito["copia"] = bool(EAL.duplicate_asset(MAPPA, VT)); EAL.save_asset(VT, False)
     esito["aperto"] = liv.load_level(VT); nome = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world().get_name(); assert nome == "L_Vetrina", nome      # mai toccare il livello del gioco
     for a in att.get_all_level_actors():
-        if a.get_actor_label().startswith(("Cactus_", "Scatola", "Partenza", "V_")): att.destroy_actor(a)
+        if a.get_actor_label().startswith(("Cactus_", "Scatola", "Macchinetta", "Partenza", "V_")): att.destroy_actor(a)
     m = nuovo("M_Espositore", f"{G}/Materiali"); MEL.connect_material_property(E(m, "Constant3Vector", -400, 0, constant=unreal.LinearColor(.42, .27, .15, 1)), "", MP.MP_BASE_COLOR); MEL.connect_material_property(E(m, "Constant", -400, 200, r=.85), "", MP.MP_ROUGHNESS); chiudi(m)
 def metti(cl, n, p, yaw=0, rot=None): a = att.spawn_actor_from_class(cl, V(*p), rot or unreal.Rotator(roll=0, pitch=0, yaw=yaw)); a.set_actor_label("V_" + n); a.set_folder_path("Vetrina"); return a
 def cubo(n, p, s, rot=None): a = metti(unreal.StaticMeshActor, n, p, 0, rot); c = a.static_mesh_component; c.set_static_mesh(EAL.load_asset("/Engine/BasicShapes/Cube")); c.set_material(0, EAL.load_asset(f"{G}/Materiali/M_Espositore")); a.set_actor_scale3d(V(*[x / 100 for x in s])); return a
@@ -24,7 +24,7 @@ def montato(n, pezzi, gruppi=(), p=(0, 0, 0), yaw=0, urta=True, lontano=None, pe
 def attrezzi():
     for i, c in enumerate(ATTREZZI):
         y = -780 + i * 120; a = montato(c, oggetto(c), p=(500, y, 0), yaw=0 if c == "sega" else 90, cat=c == "motosega"); o, b = a.get_actor_bounds(False); alto = b.z * 2; base = 92 if alto < 45 else 70 if alto < 90 else 30; cubo("Base_" + c, (500, y, base / 2), (62, 78, base)); a.set_actor_location(V(500 - (o.x - 500), y - (o.y - y), base - (o.z - b.z) + .1), False, False); dentro[c] = [round(v * 2, 1) for v in (b.x, b.y, b.z)]; scritta(NOMI[c], (468, y, base - 9), 6.5)
-    montato("macchinetta", oggetto("macchinetta"), p=(520, 1010, 0), yaw=90, periodo=9.)
+    a = metti(CL("Macchinetta"), "macchinetta", (520, 1010, 0), 90); a.set_editor_property("pezzi", oggetto("macchinetta")); a.set_editor_property("merci", merci()); a.set_actor_location(V(520, 1010, 0), False, False)
 def cactus():
     for f, x, nomi in (("fico", 1500, "Fico d'India"), ("cholla", 2150, "Cholla"), ("saguaro", 3000, "Saguaro")):
         for i, q in enumerate("ABC"):

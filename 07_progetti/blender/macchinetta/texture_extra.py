@@ -25,9 +25,9 @@ sporco = np.where(ar, np.clip(sporco * .55 + nuda * .15, 0, .8), sporco); usura 
 # ---------- ferro: bruno caldo e liscio, chiaro dove si tocca, scuro nei solchi
 fe = K("Ferro") | K("FerroScuro") | K("Lamiera"); C[fe] = lin(BASE)[cl][fe] * (1 + .30 * (largo[fe] - .5) + .16 * (medio[fe] - .5))[:, None]
 tinta(fe, (124, 80, 58), sm(.46, .74, fbm(pos, 14, 91, 4)) * .62); tinta(fe, (208, 194, 178), sm(.55, .80, fbm(pos, 26, 95, 3)) * .30); tinta(fe, (66, 44, 34), sm(.15, .70, 1 - ao) * .85)
-la_ = K("Lamiera"); rr_ = np.hypot(MX + 106, MA - 302); tinta(la_, (214, 188, 154), sm(207, 220, rr_) * .8); tinta(la_, (150, 108, 76), sm(.50, .80, fbm(pos * [1, 1, .35], 12, 97)) * .35)
+la_ = K("Lamiera"); rr_ = np.hypot(MX - 846, MA + 330); tinta(la_, (214, 188, 154), sm(166, 176, rr_) * .8); tinta(la_, (150, 108, 76), sm(.50, .80, fbm(pos * [1, 1, .35], 12, 97)) * .35)
 # ---------- cifre: disegnate con un carattere, posate per posizione
-F1 = lambda s: ImageFont.truetype("arialbd.ttf", s)
+F1 = lambda s: ImageFont.truetype("arialbd.ttf", s); F2 = lambda s: ImageFont.truetype(QUI + "../../../../_libreria/font/Roboto-BoldCondensed.ttf", s)
 def scritta(t, px_, wh, fin=None):      # fin: lato in texel sul modello, per bordi sfumati di un texel
     im = Image.new("L", wh, 0); ImageDraw.Draw(im).text((wh[0] / 2, wh[1] / 2), t, 255, F1(px_), anchor="mm"); return np.asarray(im.resize((fin, fin), Image.LANCZOS) if fin else im, np.float32) / 255
 def posa(m, img, u, v):      # u, v in 0..1 sulle facce di m; bilineare, senno' i bordi delle cifre vengono a gradini
@@ -36,15 +36,15 @@ def posa(m, img, u, v):      # u, v in 0..1 sulle facce di m; bilineare, senno' 
     o[i] = (img[b, a] * (1 - fx) + img[b, a + 1] * fx) * (1 - fy) + (img[b + 1, a] * (1 - fx) + img[b + 1, a + 1] * fx) * fy; return o
 ta = K("Tasti"); front = ta & (nor[:, 1] < -.6)
 for i, t in enumerate(["1", "2", "3", "4", "5", "6", "7", "8", "9", "*", "0", "#", "A", "B", "C"]):
-    cx_, cz_ = 428 + i % 3 * 40, 1037 - i // 3 * 45; vic = (np.abs(MX - cx_) < 19) & (np.abs(MZ - cz_) < 21)
+    cx_, cz_ = 372 + i % 3 * 40, 963 - i // 3 * 45; vic = (np.abs(MX - cx_) < 19) & (np.abs(MZ - cz_) < 21)
     if i == 11: tinta(ta & vic, (196, 44, 34), np.ones(N) * .92)
     tinta(ta, (54, 42, 34), posa(front & vic, scritta(t, 340, (400, 400), 150), (MX - cx_) / 30 + .5, (MZ - cz_) / 30 + .5) * (.6 + .5 * medio))
 tinta(ta, (120, 92, 66), sm(.5, .75, fbm(pos, 90, 101)) * .5)
-ru = K("Rulli"); an = np.degrees(np.arctan2(MZ - 322, MA - 52))      # 0 davanti, positivo in su
-for i in range(3):      # rulli uguali, da 0 a 9: a riposo segnano 000 (cifra centrata a 30 gradi, dove cade lo sguardo); una cifra = 36 gradi attorno a X
+ru = K("Rulli"); an = np.degrees(np.arctan2(MZ - 1135, MA - 34)); RUL = [294 + 15.5 + i * 32 + 8 * ((i > 0) + (i > 3)) for i in range(7)]      # 0 davanti, positivo in su
+for i in range(7):      # rulli uguali, da 0 a 9: a riposo segnano 0 000 000 (cifra centrata a 8 gradi, dove cade lo sguardo); una cifra = 36 gradi attorno a X
     mio = ru & (ob == nomi.index(f"rullo_{i + 1}")) & (np.abs(nor[:, 0]) < .7)
     for c_ in range(10):
-        da_ = (an - (30 - 36 * c_) + 180) % 360 - 180; tinta(ru, (52, 40, 34), posa(mio & (np.abs(da_) < 18), scritta(str(c_), 700, (600, 600), 200), (MX - (372 + i * 74.5)) / 50 + .5, da_ / 38 + .5) * (.72 + .3 * medio))
+        da_ = (an - (8 - 36 * c_) + 180) % 360 - 180; tinta(ru, (52, 40, 34), posa(mio & (np.abs(da_) < 18), scritta(str(c_), 700, (600, 600), 200), (MX - RUL[i]) / 28 + .5, da_ / 38 + .5) * (.72 + .3 * medio))
 tinta(ru, (150, 118, 86), sm(.45, .75, fbm(pos, 40, 103)) * .35)
 # ---------- pannello solare: coordinate sue
 import math as _m
@@ -54,20 +54,38 @@ riga = np.maximum(sm(cu / 2 - 2.6, cu / 2 - 1.4, fu), sm(cv / 2 - 2.6, cv / 2 - 
 tinta(ce, (40, 52, 92), sm(.4, .6, fbm(np.floor(np.stack([pu / cu, pv / cv, pv * 0], 1)) + .5, 3.7, 105, 1)) * .6); tinta(ce, (112, 126, 160), np.maximum(sm(.9, .5, np.abs(fu - cu / 6)), sm(.6, .3, np.abs((pv / 5.6) % 1 - .5) * 5.6) * .35) * .55); tinta(ce, (206, 210, 216), np.maximum(riga, angolo) * .9)
 polv = sm(.40, .80, fbm(pos, 9, 107, 5) + .16 * np.exp(-np.minimum(pv, 454 - pv) / 40) + .10 * np.exp(-pv / 90)) * ce; tinta(ce, (176, 140, 104), np.clip(polv * .62 + .14, 0, 1)); sporco = np.where(ce, polv * .8, sporco)
 # ---------- nastro, cartone, legno, interno, lama, spine
-rn = np.hypot(MX + 91, MZ - 890); na = K("Nastro"); tinta(na & (np.abs(nor[:, 1]) > .7), (92, 86, 80), (.5 + .5 * np.cos(rn * 2 * np.pi / 4.7)) * (.35 + .5 * fine)); tinta(na, (120, 98, 76), sm(.5, .75, medio) * .35)
+# ---------- scritte fisse e simbolo della spina. Nomi, prezzi e soldi li scrive il gioco
+def testo_(m, t, cx, cz, h, col, forza=.92, ppm=5.):      # h: altezza delle maiuscole in mm; ppm: punti per mm, vicino ai texel veri
+    f = F2(400); b = f.getbbox(t); q = f.getbbox("H"); k = (q[3] - q[1]) / h; W_, H_ = b[2] - b[0] + 80, q[3] - q[1] + 240; im = Image.new("L", (W_, H_), 0); ImageDraw.Draw(im).text((40 - b[0], 120 - q[1]), t, 255, f)
+    im = im.resize((max(2, int(W_ / k * ppm)), max(2, int(H_ / k * ppm))), Image.LANCZOS); tinta(m, col, posa(m & (nor[:, 1] < -.6), np.asarray(im, np.float32) / 255, (MX - cx) / (W_ / k) + .5, (MZ - cz) / (H_ / k) + .5) * forza * (.86 + .2 * medio))
+def spina_(m, cx, cz, h, ppm=6.):      # una spina vera: base tonda, punta sottile, storta di 35 gradi; crema col contorno scuro
+    for gr, col in ((.115, (62, 40, 28)), (0, (246, 226, 168))):
+        im = Image.new("L", (400, 400), 0); d = ImageDraw.Draw(im); a = np.radians(35); u = np.array([np.sin(a), -np.cos(a)]); w = np.array([u[1], -u[0]]); P0 = np.array([200, 200]) - u * 150
+        for t in np.linspace(0, 1, 90): r = max(1, 34 * (1 - t) ** .8 + 400 * gr * .5); c_ = P0 + u * 300 * t + w * 26 * np.sin(np.pi * t); d.ellipse([*(c_ - r), *(c_ + r)], 255)
+        n_ = max(4, int(h * ppm)); tinta(m, col, posa(m & (nor[:, 1] < -.6), np.asarray(im.resize((n_, n_), Image.LANCZOS), np.float32) / 255, (MX - cx) / h + .5, (MZ - cz) / h + .5))
+SCURO = (62, 42, 32)
+testo_(O("insegna"), "DAMN CACTUS", -222, 1698, 44, (122, 34, 18)); testo_(O("targa_soldi"), "DA SPENDERE", 412, 1616, 19, SCURO); testo_(O("scheda"), "DURATA", 412 - 125 + 34, 1392, 13, (44, 38, 34)); testo_(O("targa_liberta"), "ALLA LIBERTÀ", 412, 1048, 15, (44, 38, 34)); testo_(O("pulsante"), "COMPRA", 412, 1262, 36, (250, 226, 196))
+spina_(O("targa_soldi"), 412 + 62, 1576, 36); spina_(O("scheda"), 412 + 62, 1434, 36)
+for z_, n_, passo_ in ((1404, 5, 145), (1156, 5, 145), (908, 4, 181)):
+    for i_ in range(n_): spina_(O("targhette"), -150 + passo_ * (i_ - (n_ - 1) / 2) + (25 if n_ == 5 else 32), z_ - 38.5, 19)
+sml = K("Smalto"); tinta(sml, (150, 104, 70), sm(.60, .80, fbm(pos, 30, 151, 4)) * .45)
+lu_ = O("lucchetto") & (nor[:, 1] < -.6); tinta(lu_, (30, 22, 18), np.maximum(sm(4.6, 3.8, np.hypot(MX + 359.5, MZ - 854)), ((np.abs(MX + 359.5) < 1.8) & (MZ < 854) & (MZ > 843)) * 1.))
+for x0, z0, n_ in ((-520, 690, 5), (-430, 696, 5), (-340, 688, 5), (-512, 616, 5), (-424, 610, 3), (110, 560, 5), (196, 554, 4)):      # i giorni contati sulla vernice
+    for k_ in range(min(n_, 4)): riga_(FR, (x0 + 15 * k_ + k_ % 2 * 2, z0 + 48 + k_ % 3 * 3), (x0 + 15 * k_ - 3, z0 + k_ % 2 * 4), 2.6, (92, 52, 40), .9)
+    if n_ == 5: riga_(FR, (x0 - 14, z0 + 8), (x0 + 62, z0 + 42), 2.6, (92, 52, 40), .9)
 le = K("Legno"); vena = .5 + .5 * np.sin(MX * .55 + 9 * fbm(pos * [3, 3, .35], 22, 109)); tinta(le, (74, 38, 24), vena * .55); tinta(le, (164, 108, 72), sm(.58, .7, fbm(pos * [1, 1, .3], 60, 111)) * .5)
 tinta(K("Interno"), (120, 88, 60), sm(.45, .75, fbm(pos, 7, 113)) * .45 + sm(.6, 1, nor[:, 2]) * .4); ac = K("Acciaio"); tinta(ac, (108, 70, 48), sm(.62, .74, fbm(pos, 55, 115, 5)) * .7)
 sp = K("Spine"); tinta(sp, (196, 158, 92), sm(.4, .7, fbm(pos * [1, 1, .4], 18, 117)) * .55); tinta(sp, (240, 230, 190), sm(.5, .75, fbm(pos, 26, 119)) * .5)
-E[:] = 0
+E[:] = 0; E[K("Luce")] = lin(np.array([255, 206, 122.]))
 
 sporco = np.where(fe, sporco * .45, sporco)
-tinta(ac & O("molle"), (96, 84, 74), np.ones(N) * .55)      # le molle restano indietro rispetto alla merce
+tinta(ac & O("spirale"), (112, 98, 86), np.ones(N) * .45)      # le spirali restano indietro rispetto alla merce
 # ---------- vetro: polvere negli angoli e in basso, centro pulito, crepe sui punti misurati nel disegno
-ve = K("Vetro"); ix_ = np.flatnonzero(ve); vx, vz = MX[ix_], MZ[ix_]; U_, V_ = (vx + 105) / 747, (vz - 1058) / 1099      # -0,5..0,5
+ve = K("Vetro"); ix_ = np.flatnonzero(ve); vx, vz = MX[ix_], MZ[ix_]; U_, V_ = (vx + 150) / 731, (vz - 1215) / 785      # -0,5..0,5
 b_ = np.minimum(.5 - np.abs(U_), (.5 - np.abs(V_)) * 1.35); n1, n2 = fbm(pos[ix_], 5, 131, 6), fbm(pos[ix_], 60, 137, 4)
-p_ = n1 + .30 * np.exp(-np.clip(b_, 0, 1) / .10) + .20 * sm(.0, -.42, V_) - .13 * np.exp(-(U_ ** 2 / .07 + (V_ - .06) ** 2 / .05)); velo = sm(.57, .95, p_ + .18 * (n2 - .5))
-c_v = np.array([196, 154, 106.]) + (n2[:, None] - .5) * 46; op = .12 + .56 * velo
-CREPE = [[[-122,1620],[-73,1472],[-53,1361],[-31,1268],[-58,1147],[-73,1009],[-103,896]],[[188,1623],[72,1436],[-31,1268]],[[-54,823],[-59,724],[-49,619]],[[-59,798],[-155,674],[-284,601],[-476,511]],[[-14,737],[23,601]],[[277,1220],[176,1117],[236,1023],[275,947]]]
+p_ = n1 + .30 * np.exp(-np.clip(b_, 0, 1) / .10) + .20 * sm(.0, -.42, V_) - .13 * np.exp(-(U_ ** 2 / .07 + (V_ - .06) ** 2 / .05)); velo = sm(.70, 1.2, p_ + .16 * (n2 - .5))      # e' anche il menu: la polvere resta negli angoli
+c_v = np.array([196, 154, 106.]) + (n2[:, None] - .5) * 46; op = .03 + .34 * velo
+CREPE = [[[36,1607],[70,1560],[92,1528],[84,1508],[96,1486]],[[150,1607],[118,1556],[92,1528]],[[215,1466],[160,1500],[92,1528]],[[92,1528],[40,1470],[22,1404]],[[215,970],[150,922],[112,888],[60,870]],[[112,888],[88,896]],[[150,922],[168,900],[215,892]],[[-515,1540],[-470,1572],[-440,1607]]]
 dc = np.full(len(ix_), 99., np.float32); rc = np.random.default_rng(1)
 for c0 in CREPE:
     pt = []

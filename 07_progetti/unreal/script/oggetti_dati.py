@@ -1,7 +1,8 @@
 """Come si montano e si muovono attrezzi, macchinetta e cactus in Unreal: legge parti.json e posizioni_*.json. Lo usano importa_oggetti.py e vetrina.py (dopo importa_cactus_mano.py, da cui prende RADICE, G, EAL...).
 Dal Blender all'Unreal la Y cambia segno: una rotazione attorno a X o Z cambia verso, attorno a Y no."""
+import math
 PROPS = RADICE / "02_modelli/props"; OG = f"{G}/Oggetti"
-ATTREZZI = ["cannuccia", "pinzette", "coltellino", "sega", "pettine", "nastro", "pinza", "rullo", "rasoio", "epilatore", "aspiraspine", "aspiraspine_bocca", "decespugliatore", "motosega"]
+ATTREZZI = ["cannuccia", "borraccia", "pinzette", "coltellino", "sega", "pettine", "nastro", "pinza", "rullo", "rasoio", "epilatore", "aspiraspine", "aspiraspine_bocca", "decespugliatore", "motosega"]
 ALTRI = ["macchinetta", "mangianastri"]
 _M = {n.replace("_", ""): getattr(unreal.MotoPezzo, n) for n in dir(unreal.MotoPezzo) if n.isupper()}; VV, GI = _M["VAEVIENE"], _M["GIRA"]
 # pezzo: (moto, asse in Unreal, gradi in Unreal o gradi al secondo, corsa in cm, tempi)
@@ -9,7 +10,7 @@ MOTI = {"SM_AspiraspineBocca_Canna": (VV, None, 0, (0, 0, 20), None), "SM_Aspira
  "SM_Coltellino_Lama": (VV, "Y", 180, None, None), "SM_Decespugliatore_Testina": (GI, (0, -.77, .64), 1500, None, None), "SM_Decespugliatore_Grilletto": (VV, "X", 6, None, None), "SM_Decespugliatore_Maniglia": (VV, None, 0, (0, 16, 0), (.02, .06, .08, .16)),
  "SM_Epilatore_Testina": (GI, "X", 900, None, None), "SM_Motosega_Grilletto": (VV, "Y", 8, None, None), "SM_Pinza_BraccioDx": (VV, "Y", -3.4, None, None), "SM_Pinza_BraccioSx": (VV, "Y", 3.4, None, None), "SM_Pinzette_BraccioDx": (VV, "Y", -2.4, None, None), "SM_Pinzette_BraccioSx": (VV, "Y", 2.4, None, None), "SM_Rullo_Rullo": (GI, "X", 200, None, None),
  "SM_Mangianastri_BobinaSx": (GI, "Z", 110, None, None), "SM_Mangianastri_BobinaDx": (GI, "Z", 70, None, None), "SM_Mangianastri_Play": (VV, "X", -4, None, (.02, .04, .94, .97)),
- "SM_Macchinetta_Gancio": (VV, "X", 75, None, (.10, .20, .86, .95)), "SM_Macchinetta_Sportello": (VV, "Z", 100, None, (.24, .44, .62, .82)), "SM_Macchinetta_Sportellino": (VV, "X", 55, None, (.02, .08, .88, .98)), "SM_Macchinetta_Rullo1": (GI, "X", 18, None, None), "SM_Macchinetta_Rullo2": (GI, "X", 60, None, None), "SM_Macchinetta_Rullo3": (GI, "X", 200, None, None), "SM_Macchinetta_Manovella": (GI, "X", 120, None, None)}
+ "SM_Macchinetta_Gancio": (VV, "X", 75, None, (.10, .20, .86, .95)), "SM_Macchinetta_Sportello": (VV, "Z", 100, None, (.24, .44, .62, .82)), "SM_Macchinetta_Sportellino": (VV, "X", 55, None, (.02, .08, .88, .98)), "SM_Macchinetta_Rullo1": (GI, "X", 18, None, None), "SM_Macchinetta_Rullo2": (GI, "X", 60, None, None), "SM_Macchinetta_Rullo3": (GI, "X", 200, None, None), **{f"SM_Macchinetta_Rullo{i}": (GI, "X", 60 * (i - 2), None, None) for i in (4, 5, 6, 7)}, "SM_Macchinetta_Manovella": (GI, "X", 120, None, None)}
 ASSI = {"X": (1, 0, 0), "Y": (0, 1, 0), "Z": (0, 0, 1)}
 def cart(n): return {"SM_Sega": "sega"}.get(n) or max((c for c in ATTREZZI + ALTRI if n.lower().startswith("sm_" + c.replace("_", ""))), key=len)
 def mesh(n): return EAL.load_asset(f"{OG}/{cart(n)}/{n}")
@@ -31,10 +32,19 @@ def oggetto(c):
     return out
 def catena(a):
     a.set_editor_property("maglie", [EAL.load_asset(f"{OG}/motosega/SM_Motosega_Maglia{i}") for i in (1, 2, 3, 4)]); a.set_editor_property("giro_catena", unreal.Vector4(4.02, 38.6, 65.4, -1.15)); a.set_editor_property("quante_maglie", 56); a.set_editor_property("velocita_catena", 160.0)
+# quanti gesti dura ogni cosa (00_design/economia.py); la borraccia non si rompe
+USI = {"cannuccia": 1, "coltellino": 25, "borraccia": 250, "pinzette": 250, "pettine": 170, "sega": 15, "nastro": 170, "pinza": 125, "rullo": 100, "rasoio": 100, "motosega": 20, "epilatore": 100, "decespugliatore": 85, "aspiraspine": 65}
+def merci():
+    """I quattordici posti della vetrina, da posti.json (lo scrive vetrina_piena.py in Blender)."""
+    out = []
+    for d in json.loads((PROPS / "macchinetta/posti.json").read_text(encoding="utf-8")):
+        x, z, p = d["posto_mm"]; m = unreal.Merce(); n = max(1, min(11, round(1 + 10 * math.log(USI[d["oggetto"]]) / math.log(250))))
+        for k, v in (("oggetto", d["oggetto"]), ("nome", d["nome"]), ("prezzo", d["prezzo"]), ("libera", d["libero"]), ("tacche", n), ("dove", unreal.Vector(x / 10, z / 10, p / 10)), ("posto", tr(d["posizione_cm"], d["quaternione_xyzw"], d["scala"])), ("pezzi", oggetto(d["oggetto"]))): m.set_editor_property(k, v)
+        out.append(m)
+    return out
 # ---------- cactus
 def qm(a, b): x, y, z, w = a; X, Y, Z, W = b; return (w*X+x*W+y*Z-z*Y, w*Y-x*Z+y*W+z*X, w*Z+x*Y-y*X+z*W, w*W-x*X-y*Y-z*Z)
 def qv(q, v): x, y, z, w = q; t = (2*(y*v[2]-z*v[1]), 2*(z*v[0]-x*v[2]), 2*(x*v[1]-y*v[0])); return (v[0]+w*t[0]+y*t[2]-z*t[1], v[1]+w*t[1]+z*t[0]-x*t[2], v[2]+w*t[2]+x*t[1]-y*t[0])
-import math
 def verso(d, giro):
     l = math.sqrt(sum(x*x for x in d)); d = [x/l for x in d]; w = 1 + d[2]; q = (-d[1], d[0], 0, w) if w > 1e-5 else (1, 0, 0, 0); n = math.sqrt(sum(x*x for x in q)); return qm(tuple(x/n for x in q), (0, 0, math.sin(giro/2), math.cos(giro/2)))
 FAMIGLIE = {"fico": ("Fico", "SM_Fico_", "spine", "coperte", "SM_SpinaFico_"), "cholla": ("Cholla", "SM_Cholla_", "ciuffi", "coperti", "SM_Ciuffo_"), "saguaro": ("Saguaro", "SM_Saguaro_", "ciuffi", "coperti", "SM_Ciuffo12_")}

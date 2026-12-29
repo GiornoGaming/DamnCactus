@@ -43,6 +43,7 @@ DerivedDataCache/
 07_progetti/unreal/DamnCactus/Content/DamnCactus/Venditore/A_Venditore_*.uasset
 07_progetti/blender/venditore/venditore_anim_*.blend
 07_progetti/blender/venditore/venditore_unreal_*.blend
+07_progetti/blender/venditore/prove/
 
 # --- Su GitHub va solo cio' che serve a far girare e modificare il gioco: il resto rimane sul disco ---
 # Le immagini si vedono sulla bacheca nelle versioni leggere di web/. Di un concept approvato si tiene anche

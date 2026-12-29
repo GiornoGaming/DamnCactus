@@ -81,4 +81,37 @@ for k in range(26):
         j = i + int(SR * a)
         if j < len(d): d[j] += random.uniform(-1, 1) * g * math.exp(-i / SR * 330)
 scrivi("piega", d, 0.7)
+# versa: spine secche che cadono nell'imbuto di latta
+d = [0.0] * int(SR * 1.1)
+for k in range(34):
+    a = 0.30 + 0.022 * k + random.uniform(0, 0.02); g = random.uniform(0.35, 1); n = random.uniform(1500, 3400)
+    for i in durata(0.06):
+        j = i + int(SR * a)
+        if j < len(d): t = i / SR; d[j] += g * (0.6 * seno(n, t) * math.exp(-t * 90) + 0.5 * random.uniform(-1, 1) * math.exp(-t * 300) + 0.25 * seno(410, t) * math.exp(-t * 60))
+scrivi("versa", d, 0.6)
+# macchina: il tasto, la spirale che gira, il tonfo nel cassetto, lo sportellino (tempi in Macchinetta.cpp)
+d = [0.0] * int(SR * 2.8)
+def colpo(a, g, f, s, rumore):
+    for i in durata(0.3):
+        j = i + int(SR * a)
+        if j < len(d): t = i / SR; d[j] += g * (seno(f, t) * math.exp(-t * s) + rumore * random.uniform(-1, 1) * math.exp(-t * 190))
+colpo(0.0, 0.5, 700, 90, 0.8)
+def motore(da, a, g):      # ronzio di un motorino con gli ingranaggi
+    for i in range(int(SR * (a - da))):
+        t = i / SR; e = min(1, t / 0.08) * min(1, (a - da - t) / 0.1); d[i + int(SR * da)] += g * e * (0.6 * seno(82, t) + 0.35 * seno(164, t) + 0.22 * seno(247, t) * (0.5 + 0.5 * seno(19, t)) + 0.10 * random.uniform(-1, 1))
+motore(0.12, 1.05, 0.5); motore(1.85, 2.5, 0.28)
+for k in range(9): colpo(0.16 + 0.1 * k, 0.12, 900 + 40 * (k % 2), 110, 0.8)
+colpo(1.48, 1.0, 95, 16, 0.5); colpo(1.60, 0.45, 520, 40, 0.7); colpo(2.32, 0.25, 640, 50, 0.6)
+scrivi("macchina", d, 0.75)
+# scegli: un tocco leggero sul vetro
+scrivi("scegli", [(seno(1250, i / SR) + 0.4 * seno(2100, i / SR)) * math.exp(-i / SR * 75) for i in durata(0.12)], 0.45)
+# rotta: la cannuccia di carta che si spezza, due schiocchi e un fruscio
+d = [0.0] * int(SR * 0.4)
+for a, g, f in ((0.0, 1.0, 1150), (0.045, 0.7, 760)):
+    for i in durata(0.12):
+        j = i + int(SR * a); t = i / SR; d[j] += g * (random.uniform(-1, 1) * math.exp(-t * 150) + 0.5 * seno(f, t) * math.exp(-t * 70))
+z = 0.0
+for i in range(len(d)):
+    t = i / SR; z += (random.uniform(-1, 1) - z) * 0.5; d[i] += 0.3 * z * math.exp(-abs(t - 0.12) * 16)
+scrivi("rotta", d, 0.8)
 print("suoni in", FUORI)

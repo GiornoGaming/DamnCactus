@@ -1,6 +1,6 @@
 {
  "nome": "Macchinetta",
- "lavoro": "macchinetta_v002",
+ "lavoro": "macchinetta_v003",
  "tipo": "prop",
  "altezza_m": 1.75,
  "px_cima": 350,
@@ -20,88 +20,88 @@
  },
  "primi_piani": [
   {
-   "nome": "vetrina",
+   "nome": "menu",
    "occhio": [
-    -1.2,
-    -4.2,
-    1.2
+    0,
+    -2.6,
+    1.33
    ],
    "mira": [
-    -0.1,
-    -0.4,
-    1.15
+    0,
+    -0.44,
+    1.33
    ],
-   "lente": 120
+   "lente": 62
+  },
+  {
+   "nome": "vetrina",
+   "occhio": [
+    -0.9,
+    -2.6,
+    1.55
+   ],
+   "mira": [
+    -0.15,
+    -0.5,
+    1.28
+   ],
+   "lente": 80
+  },
+  {
+   "nome": "colonna",
+   "occhio": [
+    0.2,
+    -1.9,
+    1.4
+   ],
+   "mira": [
+    0.41,
+    -0.43,
+    1.33
+   ],
+   "lente": 85
   },
   {
    "nome": "tasti",
    "occhio": [
-    -0.6,
-    -2.6,
-    1.0
+    0.1,
+    -2.0,
+    1.2
    ],
    "mira": [
-    0.45,
-    -0.44,
-    0.85
+    0.42,
+    -0.43,
+    0.88
    ],
-   "lente": 110
+   "lente": 85
   },
   {
    "nome": "imbuto",
    "occhio": [
-    -1.3,
-    -3.6,
-    0.8
+    2.0,
+    -3.0,
+    1.9
    ],
    "mira": [
-    0.1,
-    -0.6,
-    0.38
+    0.72,
+    -0.1,
+    1.05
    ],
-   "lente": 105
+   "lente": 85
   },
   {
-   "nome": "pannello",
+   "nome": "tubo",
    "occhio": [
-    -1.4,
-    -3.2,
-    2.9
+    1.55,
+    -0.95,
+    1.12
    ],
    "mira": [
-    0.12,
-    -0.2,
-    1.93
+    0.76,
+    -0.1,
+    0.95
    ],
-   "lente": 110
-  },
-  {
-   "nome": "rulli_vicino",
-   "occhio": [
-    0.36,
-    -1.35,
-    0.52
-   ],
-   "mira": [
-    0.446,
-    -0.52,
-    0.335
-   ],
-   "lente": 120
-  },
-  {
-   "nome": "tasti_vicino",
-   "occhio": [
-    0.4,
-    -1.15,
-    0.98
-   ],
-   "mira": [
-    0.468,
-    -0.46,
-    0.945
-   ],
-   "lente": 120
+   "lente": 85
   }
  ],
  "classi": [
@@ -284,44 +284,6 @@
    }
   },
   {
-   "nome": "Nastro",
-   "tipo": "vetro",
-   "colore": [
-    146,
-    140,
-    134
-   ],
-   "roughness": 0.45,
-   "sporco": 0.4,
-   "vista": {
-    "colore": [
-     0.27,
-     0.25,
-     0.235
-    ],
-    "rough": 0.45
-   }
-  },
-  {
-   "nome": "Cartone",
-   "tipo": "vetro",
-   "colore": [
-    176,
-    124,
-    72
-   ],
-   "roughness": 0.85,
-   "sporco": 0.4,
-   "vista": {
-    "colore": [
-     0.42,
-     0.2,
-     0.065
-    ],
-    "rough": 0.85
-   }
-  },
-  {
    "nome": "Celle",
    "tipo": "vetro",
    "colore": [
@@ -380,6 +342,86 @@
    }
   },
   {
+   "nome": "Smalto",
+   "tipo": "vetro",
+   "colore": [
+    232,
+    218,
+    186
+   ],
+   "roughness": 0.38,
+   "sporco": 0.5,
+   "vista": {
+    "colore": [
+     0.8,
+     0.7,
+     0.49
+    ],
+    "rough": 0.4
+   }
+  },
+  {
+   "nome": "Rosso",
+   "tipo": "vernice",
+   "colore": [
+    206,
+    50,
+    38
+   ],
+   "usura": 0.5,
+   "usura_base": 0.0008,
+   "roughness": 0.42,
+   "sporco": 0.5,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.6,
+     0.03,
+     0.02
+    ],
+    "rough": 0.4
+   }
+  },
+  {
+   "nome": "Verde",
+   "tipo": "vetro",
+   "colore": [
+    104,
+    206,
+    74
+   ],
+   "roughness": 0.35,
+   "sporco": 0.1,
+   "vista": {
+    "colore": [
+     0.14,
+     0.62,
+     0.07
+    ],
+    "rough": 0.35
+   }
+  },
+  {
+   "nome": "Luce",
+   "tipo": "luce",
+   "colore": [
+    255,
+    214,
+    140
+   ],
+   "roughness": 0.2,
+   "sporco": 0,
+   "vista": {
+    "colore": [
+     1,
+     0.67,
+     0.26
+    ],
+    "rough": 0.2,
+    "luce": 4
+   }
+  },
+  {
    "nome": "Vetro",
    "tipo": "trasparente",
    "colore": [
@@ -404,10 +446,7 @@
  "cuciture_gradi": {
   "sportello": 40,
   "corpo": 40,
-  "colonna": 40,
-  "pettine": 40,
-  "lama": 50,
-  "base_contatore": 40
+  "colonna": 40
  },
  "graffi": 40,
  "scheggiature": 18,
@@ -422,20 +461,23 @@
     "vetro",
     "cornice",
     "cornice_cassetto",
+    "targa_soldi",
+    "viti_soldi",
+    "scheda",
+    "viti_scheda",
+    "barra_fondo",
+    "barra_cornice",
+    "cornice_pulsante",
     "colonna",
-    "fessura",
     "tasca",
     "tastiera",
     "tasti",
-    "cappuccio",
-    "mensola",
+    "insegna",
     "base_contatore",
     "viti",
     "guance",
-    "imbuto",
-    "staffa",
-    "bulloni",
-    "braccio_staffa",
+    "targa_liberta",
+    "viti_liberta",
     "ala_sportello_su",
     "ala_sportello_giu"
    ],
@@ -457,9 +499,9 @@
    ],
    "padre": "Sportello",
    "perno": [
-    372,
-    52,
-    322
+    309.5,
+    34,
+    1135
    ],
    "asse": "X",
    "prova": [
@@ -474,9 +516,9 @@
    ],
    "padre": "Sportello",
    "perno": [
-    446.5,
-    52,
-    322
+    349.5,
+    34,
+    1135
    ],
    "asse": "X",
    "prova": [
@@ -491,9 +533,77 @@
    ],
    "padre": "Sportello",
    "perno": [
-    521,
-    52,
-    322
+    381.5,
+    34,
+    1135
+   ],
+   "asse": "X",
+   "prova": [
+    0,
+    324
+   ]
+  },
+  {
+   "nome": "Rullo4",
+   "pezzi": [
+    "rullo_4"
+   ],
+   "padre": "Sportello",
+   "perno": [
+    413.5,
+    34,
+    1135
+   ],
+   "asse": "X",
+   "prova": [
+    0,
+    324
+   ]
+  },
+  {
+   "nome": "Rullo5",
+   "pezzi": [
+    "rullo_5"
+   ],
+   "padre": "Sportello",
+   "perno": [
+    453.5,
+    34,
+    1135
+   ],
+   "asse": "X",
+   "prova": [
+    0,
+    324
+   ]
+  },
+  {
+   "nome": "Rullo6",
+   "pezzi": [
+    "rullo_6"
+   ],
+   "padre": "Sportello",
+   "perno": [
+    485.5,
+    34,
+    1135
+   ],
+   "asse": "X",
+   "prova": [
+    0,
+    324
+   ]
+  },
+  {
+   "nome": "Rullo7",
+   "pezzi": [
+    "rullo_7"
+   ],
+   "padre": "Sportello",
+   "perno": [
+    517.5,
+    34,
+    1135
    ],
    "asse": "X",
    "prova": [
@@ -509,9 +619,9 @@
    ],
    "padre": "Sportello",
    "perno": [
-    600,
-    52,
-    322
+    542,
+    34,
+    1135
    ],
    "asse": "X",
    "prova": [
@@ -526,9 +636,9 @@
    ],
    "padre": "Sportello",
    "perno": [
-    -97,
+    -150,
     -28,
-    326
+    382
    ],
    "asse": "X",
    "prova": [
@@ -537,28 +647,67 @@
    ]
   },
   {
+   "nome": "Pulsante",
+   "pezzi": [
+    "pulsante"
+   ],
+   "padre": "Sportello",
+   "perno": [
+    412,
+    12,
+    1262
+   ]
+  },
+  {
+   "nome": "Tacca",
+   "pezzi": [
+    "tacca"
+   ],
+   "padre": "Sportello",
+   "perno": [
+    302,
+    13,
+    1360
+   ]
+  },
+  {
+   "nome": "Spirale",
+   "pezzi": [
+    "spirale"
+   ],
+   "perno": [
+    -440.0,
+    -84,
+    1459
+   ],
+   "asse": "Y",
+   "prova": [
+    0,
+    360
+   ]
+  },
+  {
+   "nome": "Lucchetto",
+   "pezzi": [
+    "lucchetto",
+    "arco"
+   ],
+   "perno": [
+    -359.5,
+    -38,
+    888
+   ]
+  },
+  {
    "nome": "SpineImbuto",
    "pezzi": [
     "fondo_spine",
     "spine_sopra"
    ],
-   "padre": "Sportello",
    "perno": [
-    -106,
-    302,
-    334
-   ]
-  },
-  {
-   "nome": "SpineSotto",
-   "pezzi": [
-    "spine_sotto"
-   ],
-   "padre": "Sportello",
-   "perno": [
-    -106,
-    302,
-    200
+    846,
+    -330,
+    1160
    ]
   },
   {
@@ -567,8 +716,8 @@
     "spine_terra"
    ],
    "perno": [
-    184,
-    492,
+    866,
+    -270,
     0
    ]
   },
@@ -587,82 +736,6 @@
     0,
     -75
    ]
-  },
-  {
-   "nome": "MercePinzetta",
-   "pezzi": [
-    "pinzetta"
-   ],
-   "perno": [
-    -362,
-    -46,
-    1366
-   ]
-  },
-  {
-   "nome": "MercePettine",
-   "pezzi": [
-    "pettine"
-   ],
-   "perno": [
-    -121,
-    -45,
-    1350
-   ]
-  },
-  {
-   "nome": "MerceNastro",
-   "pezzi": [
-    "nastro",
-    "anima",
-    "linguetta"
-   ],
-   "perno": [
-    -91,
-    -58,
-    949
-   ]
-  },
-  {
-   "nome": "MerceSega",
-   "pezzi": [
-    "manico",
-    "ceppo",
-    "lama",
-    "rivetti"
-   ],
-   "perno": [
-    119,
-    -48,
-    1330
-   ],
-   "usa": "SM_Sega",
-   "matrice": [
-    [
-     -0.0,
-     0.01257,
-     0.71989,
-     0.13436
-    ],
-    [
-     0.72,
-     0,
-     0,
-     -0.386
-    ],
-    [
-     0,
-     0.71989,
-     -0.01257,
-     1.30237
-    ],
-    [
-     0,
-     0,
-     0,
-     1
-    ]
-   ]
   }
  ],
  "davanti_mm": 434,
@@ -671,11 +744,7 @@
    "nome": "aperto",
    "angoli": {
     "Sportello": -100,
-    "Gancio": -75,
-    "Rullo1": -36,
-    "Rullo2": -72,
-    "Rullo3": -108,
-    "Manovella": 130
+    "Gancio": -75
    },
    "occhio": [
     1.9,
@@ -683,38 +752,58 @@
     2.0
    ],
    "mira": [
-    -0.25,
-    -0.5,
+    -0.1,
+    -0.4,
     0.95
    ],
-   "lente": 50
+   "lente": 45
   },
   {
    "nome": "contatore",
    "angoli": {
-    "Rullo1": -36,
-    "Rullo2": -72,
-    "Rullo3": -108,
+    "Rullo1": 0,
+    "Rullo2": -324,
+    "Rullo3": -324,
+    "Rullo4": -324,
+    "Rullo5": -288,
+    "Rullo6": -108,
+    "Rullo7": -288,
     "Manovella": 130,
     "Sportellino": -45
    },
    "occhio": [
-    -0.3,
-    -2.6,
-    0.95
+    -0.4,
+    -3.0,
+    1.3
    ],
    "mira": [
-    0.25,
-    -0.45,
-    0.31
+    0.05,
+    -0.43,
+    0.95
    ],
-   "lente": 70
+   "lente": 50
   }
  ],
  "densita": {
-  "rullo_1": 4,
-  "rullo_2": 4,
-  "rullo_3": 4,
-  "tasti": 5
+  "rullo_1": 3,
+  "rullo_2": 3,
+  "rullo_3": 3,
+  "rullo_4": 3,
+  "rullo_5": 3,
+  "rullo_6": 3,
+  "rullo_7": 3,
+  "tasti": 4,
+  "targhette": 2.8,
+  "targa_soldi": 2.4,
+  "scheda": 2,
+  "pulsante": 2.6,
+  "insegna": 2.6,
+  "targa_liberta": 3,
+  "lucchetto": 2,
+  "ripiani": 1.4,
+  "spirale": 1.6,
+  "tacca": 2,
+  "barra_cornice": 1.5,
+  "tubo": 1.6
  }
 }

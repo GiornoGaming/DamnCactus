@@ -2,13 +2,13 @@
  "nota": "posizione_cm: in Unreal, dal padre (Y gia' cambiata di segno). corsa_blender: gradi in Blender; il verso in Unreal si prova al primo import. usa: al posto di quel pezzo va il modello indicato, con posizione, quaternione (assi di Unreal) e scala.",
  "pezzi": {
   "SM_Macchinetta": {
-   "triangoli": 18050,
+   "triangoli": 25938,
    "materiali": [
     "Corpo"
    ]
   },
   "SM_Macchinetta_Sportello": {
-   "triangoli": 13848,
+   "triangoli": 14142,
    "materiali": [
     "Corpo",
     "Vetro"
@@ -26,15 +26,15 @@
    ]
   },
   "SM_Macchinetta_Rullo1": {
-   "triangoli": 444,
+   "triangoli": 412,
    "materiali": [
     "Corpo"
    ],
    "padre": "SM_Macchinetta_Sportello",
    "posizione_cm": [
-    99.6,
-    19.8,
-    32.2
+    93.35,
+    18.0,
+    113.5
    ],
    "asse": "X",
    "corsa_blender": [
@@ -43,15 +43,15 @@
    ]
   },
   "SM_Macchinetta_Rullo2": {
-   "triangoli": 444,
+   "triangoli": 412,
    "materiali": [
     "Corpo"
    ],
    "padre": "SM_Macchinetta_Sportello",
    "posizione_cm": [
-    107.05,
-    19.8,
-    32.2
+    97.35,
+    18.0,
+    113.5
    ],
    "asse": "X",
    "corsa_blender": [
@@ -60,15 +60,83 @@
    ]
   },
   "SM_Macchinetta_Rullo3": {
-   "triangoli": 444,
+   "triangoli": 412,
    "materiali": [
     "Corpo"
    ],
    "padre": "SM_Macchinetta_Sportello",
    "posizione_cm": [
-    114.5,
-    19.8,
-    32.2
+    100.55,
+    18.0,
+    113.5
+   ],
+   "asse": "X",
+   "corsa_blender": [
+    0,
+    324
+   ]
+  },
+  "SM_Macchinetta_Rullo4": {
+   "triangoli": 412,
+   "materiali": [
+    "Corpo"
+   ],
+   "padre": "SM_Macchinetta_Sportello",
+   "posizione_cm": [
+    103.75,
+    18.0,
+    113.5
+   ],
+   "asse": "X",
+   "corsa_blender": [
+    0,
+    324
+   ]
+  },
+  "SM_Macchinetta_Rullo5": {
+   "triangoli": 412,
+   "materiali": [
+    "Corpo"
+   ],
+   "padre": "SM_Macchinetta_Sportello",
+   "posizione_cm": [
+    107.75,
+    18.0,
+    113.5
+   ],
+   "asse": "X",
+   "corsa_blender": [
+    0,
+    324
+   ]
+  },
+  "SM_Macchinetta_Rullo6": {
+   "triangoli": 412,
+   "materiali": [
+    "Corpo"
+   ],
+   "padre": "SM_Macchinetta_Sportello",
+   "posizione_cm": [
+    110.95,
+    18.0,
+    113.5
+   ],
+   "asse": "X",
+   "corsa_blender": [
+    0,
+    324
+   ]
+  },
+  "SM_Macchinetta_Rullo7": {
+   "triangoli": 412,
+   "materiali": [
+    "Corpo"
+   ],
+   "padre": "SM_Macchinetta_Sportello",
+   "posizione_cm": [
+    114.15,
+    18.0,
+    113.5
    ],
    "asse": "X",
    "corsa_blender": [
@@ -83,9 +151,9 @@
    ],
    "padre": "SM_Macchinetta_Sportello",
    "posizione_cm": [
-    122.4,
-    19.8,
-    32.2
+    116.6,
+    18.0,
+    113.5
    ],
    "asse": "X",
    "corsa_blender": [
@@ -100,9 +168,9 @@
    ],
    "padre": "SM_Macchinetta_Sportello",
    "posizione_cm": [
-    52.7,
+    47.4,
     11.8,
-    32.6
+    38.2
    ],
    "asse": "X",
    "corsa_blender": [
@@ -110,43 +178,88 @@
     -55
    ]
   },
-  "SM_Macchinetta_SpineImbuto": {
-   "triangoli": 2252,
+  "SM_Macchinetta_Pulsante": {
+   "triangoli": 236,
    "materiali": [
     "Corpo"
    ],
    "padre": "SM_Macchinetta_Sportello",
    "posizione_cm": [
-    51.8,
-    44.8,
-    33.4
+    103.6,
+    15.8,
+    126.2
    ],
    "asse": null,
    "corsa_blender": null
   },
-  "SM_Macchinetta_SpineSotto": {
-   "triangoli": 900,
+  "SM_Macchinetta_Tacca": {
+   "triangoli": 156,
    "materiali": [
     "Corpo"
    ],
    "padre": "SM_Macchinetta_Sportello",
    "posizione_cm": [
-    51.8,
-    44.8,
-    20.0
+    92.6,
+    15.9,
+    136.0
    ],
    "asse": null,
    "corsa_blender": null
   },
-  "SM_Macchinetta_SpineTerra": {
-   "triangoli": 1300,
+  "SM_Macchinetta_Spirale": {
+   "triangoli": 1064,
    "materiali": [
     "Corpo"
    ],
    "padre": "SM_Macchinetta",
    "posizione_cm": [
-    18.4,
-    92.6,
+    -44.0,
+    35.0,
+    145.9
+   ],
+   "asse": "Y",
+   "corsa_blender": [
+    0,
+    360
+   ]
+  },
+  "SM_Macchinetta_Lucchetto": {
+   "triangoli": 388,
+   "materiali": [
+    "Corpo"
+   ],
+   "padre": "SM_Macchinetta",
+   "posizione_cm": [
+    -35.95,
+    39.6,
+    88.8
+   ],
+   "asse": null,
+   "corsa_blender": null
+  },
+  "SM_Macchinetta_SpineImbuto": {
+   "triangoli": 2252,
+   "materiali": [
+    "Corpo"
+   ],
+   "padre": "SM_Macchinetta",
+   "posizione_cm": [
+    84.6,
+    10.4,
+    116.0
+   ],
+   "asse": null,
+   "corsa_blender": null
+  },
+  "SM_Macchinetta_SpineTerra": {
+   "triangoli": 800,
+   "materiali": [
+    "Corpo"
+   ],
+   "padre": "SM_Macchinetta",
+   "posizione_cm": [
+    86.6,
+    16.4,
     0.0
    ],
    "asse": null,
@@ -168,64 +281,6 @@
     0,
     -75
    ]
-  },
-  "SM_Macchinetta_MercePinzetta": {
-   "triangoli": 420,
-   "materiali": [
-    "Corpo"
-   ],
-   "padre": "SM_Macchinetta",
-   "posizione_cm": [
-    -36.2,
-    38.8,
-    136.6
-   ],
-   "asse": null,
-   "corsa_blender": null
-  },
-  "SM_Macchinetta_MercePettine": {
-   "triangoli": 1156,
-   "materiali": [
-    "Corpo"
-   ],
-   "padre": "SM_Macchinetta",
-   "posizione_cm": [
-    -12.1,
-    38.9,
-    135.0
-   ],
-   "asse": null,
-   "corsa_blender": null
-  },
-  "SM_Macchinetta_MerceNastro": {
-   "triangoli": 1116,
-   "materiali": [
-    "Corpo"
-   ],
-   "padre": "SM_Macchinetta",
-   "posizione_cm": [
-    -9.1,
-    37.6,
-    94.9
-   ],
-   "asse": null,
-   "corsa_blender": null
-  },
-  "SM_Macchinetta_MerceSega": {
-   "usa": "SM_Sega",
-   "padre": "SM_Macchinetta",
-   "posizione_cm": [
-    13.436,
-    38.6,
-    130.237
-   ],
-   "quaternione_xyzw": [
-    -0.504346,
-    0.504346,
-    -0.495616,
-    0.495616
-   ],
-   "scala": 0.72
   }
  }
 }

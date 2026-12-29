@@ -3,16 +3,16 @@
  "scala": 100.0,
  "misure": [
   [
-   149.3,
+   141.83,
    52.94,
    189.25
   ]
  ],
- "triangoli": 47800,
+ "triangoli": 54114,
  "ossa": 71,
  "clip": {
   "attesa": {
-   "secondi": 37.0833,
+   "secondi": 42.4667,
    "ciclo": true
   },
   "vendita": {

@@ -1,5 +1,6 @@
 """Movimenti del venditore (60 fps). Non cammina mai: compare gia' fermo e a mani vuote. Due clip: attesa (ciclo lungo) e vendita (quando chi gioca compra).
 Corpo, gambe e testa vengono dalle attese recitate del Game Animation Sample di Epic, messe sulla sua figura curva. Le mani stanno raccolte davanti alla pancia e ogni tanto si strofinano: il ritmo e' quello di wash_hands (Motifect, Fab).
+Una volta per giro si guarda intorno, prima a sinistra e poi a destra (look_around_idle di Mixamo: dall'attore solo tempi e giro di busto e testa).
 Nella vendita la destra gira attorno al fianco, fruga dietro la vita sotto il mantello (che si scosta), poi porge. Le mani si toccano senza entrarsi dentro: si controlla con ../_comuni/compenetra.py.
 blender -b --factory-startup venditore_rig_v001.blend -P anima_venditore.py   (prima, una volta: esporta_attese_gas.py e esporta_motifect.py in Unreal, poi leggi_mocap.py)"""
 import bpy,sys; sys.path.insert(0,(__import__("os").path.abspath(__file__).replace("\\","/").split("07_progetti")[0]+"07_progetti/blender/_comuni")); from moto import *; import naturale as na
@@ -104,34 +105,41 @@ def pq(N,K):
 APPOGGIO=[[("spine_03",.65)],[("pelvis",.60)],[("pelvis",.40)],[("pelvis",.22)]]
 # raccolte: la sinistra davanti alla pancia, il palmo verso di se'; la destra le sta sopra, posata sul dorso
 FL,NL=Vector((-1,-.10,-.20)).normalized(),Vector((-.10,-.78,.62)); NL=(NL-FL*NL.dot(FL)).normalized(); QL=mano_q("_l",FL,NL); FR=Vector((1,-.06,-.30)).normalized(); NR=(NL-FR*NL.dot(FR)).normalized(); QR=mano_q("_r",FR,NR)
-CEN=Vector((-.015,-.430,1.085)); SPESSO=.128                                                                    # punto dove si toccano; quanto e' spessa una mano
-WL=np.array(CEN-FL*.095); WR=np.array(CEN+NL*SPESSO-FR*.090+Vector((0,0,.012))); GR=[(.9,.55,-.45),(-.9,.55,-.45)]
+CEN=Vector((-.010,-.440,1.085)); SPESSO=.088                                                                    # punto dove si toccano; quanto e' spessa una mano
+WL=np.array(CEN-FL*.090); WR=np.array(CEN+NL*SPESSO-FR*.072+Vector((0,0,.008))); GR=[(1.05,.40,-.42),(-.9,.55,-.45)]
 PL,PR=np.array([.420,-.05,.835]),np.array([-.420,-.05,.835]); QPL=mano_q("_l",(.10,-.12,-1),(1,-.25,.10)); QPR=mano_q("_r",(-.10,-.12,-1),(-1,-.25,.10)); GP=[(1,.55,-.1),(-1,.55,-.1)]
 DL,DR,MOL=(20,28,12),(-16,6,2),(20,28,10)
 def strofina(N,tratti):
     """Il movimento relativo delle mani dell'attore che se le lava, preso dove si toccano e rallentato: [N+1,3] metri (lungo le dita, di traverso, rotazione in gradi)."""
     M,q=leggi("wash_hands"); p=lambda s:(M[:,q.index(s+"Hand"),:3,3]+M[:,q.index(s+"HandMiddle1"),:3,3])/2; d=(p("Right")-p("Left"))[95:415]; d=na.molla(d-d.mean(0),5,1.); o=np.zeros((N+1,3))
     for a,b,k in tratti:
-        n=b-a; u=np.linspace(0,len(d)-1,n+1); i=np.minimum(u.astype(int),len(d)-2); w=(u-i)[:,None]; x=d[i]*(1-w)+d[i+1]*w; fi=np.array([dolce(0,40,f)*dolce(n,n-50,f) for f in range(n+1)])[:,None]; o[a:b+1]+=x[:,[1,2,0]]*fi*k*np.array([1.15,1.0,260])
+        n=b-a; u=np.linspace(0,len(d)-1,n+1); i=np.minimum(u.astype(int),len(d)-2); w=(u-i)[:,None]; x=d[i]*(1-w)+d[i+1]*w; fi=np.array([dolce(0,40,f)*dolce(n,n-50,f) for f in range(n+1)])[:,None]; o[a:b+1]+=x[:,[1,2,0]]*fi*k*np.array([.92,.80,260])
     return o
 def raccolte(N,sf,re=0):
     """Polsi e versi con le mani raccolte; sf e' lo strofinare."""
     wl=np.repeat(WL[None],N+1,0); wr=wl*0+WR; T=np.array(FL.cross(NL)); wr=wr+sf[:,:1]*np.array(FR)+sf[:,1:2]*T; wl=wl-.35*sf[:,:1]*np.array(FR)-.25*sf[:,1:2]*T; z=np.zeros((N+1,3)); z[:,2]=re
     return wl+z,wr+z,[Quaternion(NL,G_(-.3*s))@QL for s in sf[:,2]],[Quaternion(NL,G_(s))@QR for s in sf[:,2]]
+def sguardo(N,da):
+    """Il giro di busto e testa dell'attore che si guarda intorno, ridotto e senza strappi, dal fotogramma da: (petto, testa) in gradi; parte e finisce a zero."""
+    z=np.load(MO+"mixamo_look_around_idle.npz"); X,RI,q=z["M"].astype(float),z["R"].astype(float),list(z["nomi"]); o=[]
+    for b,k,l in(("Spine2",.55,42),("Head",.75,88)):
+        D=X[:,q.index(b),:3,:3]@RI[q.index(b),:3,:3].T; g=np.degrees(np.unwrap(np.arctan2(D[:,1,0],D[:,0,0]))); g=l*np.tanh((g-g[0])*k/l); g-=np.linspace(0,g[-1],len(g)); o.append(np.interp((np.arange(N+1)-da)/1.3,np.arange(len(g)),g,left=0,right=0))
+    return o
 def attesa():
-    A,R_="M_Relaxed_Stand_Idle_",lambda n:len(leggi("M_Relaxed_Stand_Idle_"+n)[0]); Y=recita([(A+"Loop",0,430),(A+"Break_v02",0,R_("Break_v02")),(A+"Loop",120,430),(A+"Break_v12",0,R_("Break_v12")),(A+"Loop",200,440)]); N=len(Y)-1; re=na.respiro(N,10,3); r=na.rumore(N,.35,7,6); v12=int((404+R_("Break_v02")-26+310-26)*1.18); f12=v12+int(R_("Break_v12")*1.18); print("ATTESA",N,"v12",v12,f12)
+    A,R_="M_Relaxed_Stand_Idle_",lambda n:len(leggi("M_Relaxed_Stand_Idle_"+n)[0]); Y=recita([(A+"Loop",0,430),(A+"Break_v02",0,R_("Break_v02")),(A+"Loop",120,430),(A+"Loop",90,390),(A+"Break_v12",0,R_("Break_v12")),(A+"Loop",200,440)]); N=len(Y)-1; re=na.respiro(N,11,3); r=na.rumore(N,.35,7,6); v12=int((404+R_("Break_v02")-26+310-26+300-26)*1.18); SG=v12-int(300*1.18)+34; f12=v12+int(R_("Break_v12")*1.18); print("ATTESA",N,"sguardo",SG,SG+312,"v12",v12,f12)
     piu=np.zeros((N+1,9)); piu[:,0]=-1.8*re+1.0*r[:,0]; piu[:,3]=1.2*re+2.0*r[:,1]; piu[:,4]=2.5*r[:,2]; piu[:,5]=1.6*r[:,3]
     # guarda le mani mentre le strofina, poi alza la testa verso l'orizzonte
-    ST=[(150,520,1.),(int(N*.86),int(N*.86)+270,.8)]; sg=na.salti([(0,(0,0)),(140,(7,-3)),(380,(3,2)),(500,(-8,-14)),(640,(-5,-10)),(720,(0,0)),(v12+150,(-9,13)),(v12+330,(-7,-4)),(v12+430,(0,0)),(int(N*.86),(6,4)),(int(N*.95),(0,0))],N); piu[:,3:5]+=na.molla(sg,.6,.85,True)
-    sf=strofina(N,ST); a=na.rumore(N,.6,31,4); wl,wr,ql,qr=raccolte(N,sf,.006*re+.003*a[:,0])
+    F2=N-312; ST=[(150,520,1.),(F2,F2+270,.8)]; sg=na.salti([(0,(0,0)),(140,(7,-3)),(380,(3,2)),(500,(-8,-14)),(640,(-5,-10)),(720,(0,0)),(v12+150,(-9,13)),(v12+330,(-7,-4)),(v12+430,(0,0)),(F2,(6,4)),(N-111,(0,0))],N); piu[:,3:5]+=na.molla(sg,.6,.85,True)
+    pe_,te_=sguardo(N,SG); ap=np.abs(pe_)/42; piu[:,2]+=pe_; piu[:,4]+=te_-pe_; piu[:,6]+=.018*np.sin(np.radians(pe_)); piu[:,0]+=4*ap; piu[:,3]-=7*np.abs(te_)/88; piu[:,5]-=.07*te_
+    sf=strofina(N,ST); a=na.rumore(N,.6,31,4); wl,wr,ql,qr=raccolte(N,sf,.006*re+.003*a[:,0]); gs=np.clip(pe_/30,0,1)[:,None]*np.array([.006,-.022,.004]); wl=wl+gs; wr=wr+gs      # girando a sinistra le mani si staccano un poco dalla pancia, insieme
     # a meta' lascia cadere le braccia, cambia gamba, si guarda intorno; poi le mani si ritrovano, prima una e poi l'altra
     P=Y[:,:,:3,3]; T0,T1=v12+20,f12-250; o={}; di=na.molla(na.salti([(0,0.),(T0+160,1.),(T0+176,.1),(T0+190,.8),(T0+206,0)],N),3,.8,True)[:,0]
     for su,s,w,q,pe,qp,D0,rit,g0,gp in(("_l",1,wl,ql,PL,QPL,DL,9,GR[0],GP[0]),("_r",-1,wr,qr,PR,QPR,DR,0,GR[1],GP[1])):
         t=na.filo([(0,0.),(T0+rit,0.),(T0+64+rit,1.),(T1-rit,1.),(T1+82-rit,0.),(N,0.)],N)[:,0]; b=P[:,IX["hand"+su]]-P[:,IX["upperarm"+su]]; h=pe+(b-b[T0+100])*np.array([.55,.75,.8]); h[:,0]=s*np.maximum(s*h[:,0],.40); arco=np.sin(np.pi*t)[:,None]; tm=np.maximum(0,np.minimum(1,t))
         p=w*(1-t[:,None])+h*t[:,None]+arco*np.array([s*.150,-.105,.035]); lat=np.minimum(1,tm*1.5)*0
         R=Y[:,IX["hand"+su],:3,:3]; qd=[tra(q[f],Quaternion().slerp(Matrix((R[f]@R[T0+100].T).tolist()).to_quaternion(),.6)@qp,float(tm[f])) for f in range(N+1)]; go=np.array(g0)*(1-t[:,None])+np.array(gp)*t[:,None]
-        e=np.array(D0)*(1-t[:,None])+np.array(MOL)*t[:,None]+np.array([14,18,4])*arco*-.6; e[:,0]+=3*a[:,1]+abs(sf[:,0])*160; e[:,1]+=4*a[:,2]+(26*di if s<0 else 0); e[:,0]+=22*di if s<0 else 0; o[su]=((p,qd,go,tm),e)
-    sp=np.zeros((N+1,4)); sp[:,0]=sp[:,2]=1.5*re; return scena(Y,piu,o["_l"][0],o["_r"][0],o["_l"][1],o["_r"][1],sp,True,.68)
+        e=np.array(D0)*(1-t[:,None])+np.array(MOL)*t[:,None]+np.array([14,18,4])*arco*-.6+np.array([10,12,4])*ap[:,None]; e[:,0]+=3*a[:,1]+abs(sf[:,0])*160; e[:,1]+=4*a[:,2]+(26*di if s<0 else 0); e[:,0]+=22*di if s<0 else 0; o[su]=((p,qd,go,tm),e)
+    sp=np.zeros((N+1,4)); sp[:,0]=sp[:,2]=1.5*re+3*ap; return scena(Y,piu,o["_l"][0],o["_r"][0],o["_l"][1],o["_r"][1],sp,True,.68)
 # ---- vendita: alza la testa e ti guarda, la destra va dietro il fianco sotto il mantello e fruga mentre lui continua a guardarti, torna davanti e porge, aspetta, chiude la mano su cio' che riceve e se la riporta alla pancia, contento
 NV=520; PORGE,CHIUDE=212,306
 def vendita():

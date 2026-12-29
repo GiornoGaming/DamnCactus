@@ -40,7 +40,7 @@ void ADetenuto::FaiCannuccia()
 }
 
 /** La cannuccia e' fuori e la mano e' libera di infilarla */
-bool ADetenuto::PagliaPronta() const { return Paglia == EPaglia::Fuori && InTasca < 0.05f && Cactus.IsValid() && Cactus->DaBere(Zona); }
+bool ADetenuto::PagliaPronta() const { return Paglia == EPaglia::Fuori && !bRotta && InTasca < 0.05f && Cactus.IsValid() && Cactus->DaBere(Zona); }
 
 /** Dove sta la mano, nel mondo, con il capo della cannuccia a tanti centimetri dentro il cactus */
 FTransform ADetenuto::PosaPaglia(const FSpina& S, float Dentro, const FVector2D& Da) const
@@ -84,6 +84,9 @@ FVector2D ADetenuto::VedutaPaglia(const FSpina& S, float* Mano0, float* Storta) 
 	return Meglio;
 }
 
+/** Quanta parte del sorso e' gia' bevuta, da 0 a 1 */
+float ADetenuto::Bevuto() const { return Paglia == EPaglia::Beve ? FMath::Clamp((TempoPaglia - InBocca) / (Sazio - InBocca), 0.f, 1.f) : 0.f; }
+
 /** Il beccuccio, nel mondo */
 FVector ADetenuto::Bocca() const { return Cannuccia ? Cannuccia->GetComponentTransform().TransformPosition(Beccuccio) : FVector::ZeroVector; }
 
@@ -120,6 +123,7 @@ bool ADetenuto::ManoPaglia(const FTransform& Occhio, FVector& Dove, FQuat& Giro,
 void ADetenuto::Infila(float Dt)
 {
 	FSpina& S = Cactus->Spine[Indice];
+	if (Cannucce == 0 && AppenaPremuto(EKeys::LeftMouseButton)) { Dice(TEXT("Per bere serve una cannuccia: comprala alla macchinetta")); Suona(TEXT("presto"), 0.6f, 0.8f); return; }
 	if (AppenaPremuto(EKeys::LeftMouseButton)) bInCoda = true;
 	else if (!Premuto(EKeys::LeftMouseButton)) bInCoda = false;
 	if (!bPreme)
@@ -208,14 +212,17 @@ void ADetenuto::Bevi(float Dt)
 			Cactus->Zone[Zona].Acqua = 0.f;
 			Paglia = EPaglia::Sfila;
 			TempoPaglia = 0.f;
+			bRotta = --UsiRimasti <= 0;
 		}
 		return;
 	}
 	if (TempoPaglia < 0.3f) return;
+	const bool bOra = bRotta;	// tirandola fuori si spezza: lo si dice al posto del solito avviso
+	if (bOra) Spezza();
 	Paglia = EPaglia::Fuori;
 	Indice = VistaPer = INDEX_NONE;
-	if (Cactus->DaFare()) { Dice(TEXT("Rametto asciutto. Avanti il prossimo")); Prossimo(1); return; }
-	Dice(TEXT("Cactus pulito e asciutto!"));
+	if (Cactus->DaFare()) { if (!bOra) Dice(TEXT("Rametto asciutto. Avanti il prossimo")); Prossimo(1); return; }
+	if (!bOra) Dice(TEXT("Cactus pulito e asciutto!"));
 	Esci();
 }
 
@@ -238,7 +245,7 @@ void ADetenuto::Pulito()
 	Indice = VistaPer = INDEX_NONE;
 	Attesa = FMath::Max(Attesa, 0.35f);
 	CentraMouse();
-	Dice(Bevute == 0 ? TEXT("Rametto pulito! Tieni premuto per infilare la cannuccia, rilascia sulla zona accesa e bevi") : TEXT("Rametto pulito! Adesso si beve"));
+	Dice(Cannucce == 0 ? TEXT("Rametto pulito! Per bere serve una cannuccia: comprala alla macchinetta") : Bevute == 0 ? TEXT("Rametto pulito! Tieni premuto per infilare la cannuccia, rilascia sulla zona accesa e bevi") : TEXT("Rametto pulito! Adesso si beve"));
 }
 
 /** Tira fuori la cannuccia quando c'e' da bere, la rimette via quando si torna alle spine. E la sete, che scende piano */
@@ -251,7 +258,7 @@ void ADetenuto::MuoviPaglia(float Dt)
 	if (Era > 0.f && AcquaMeta <= 0.f) Dice(TEXT("Gola secca: la mano trema"));
 
 	if (Paglia == EPaglia::Beve || Paglia == EPaglia::Sfila) return;
-	const bool bServe = bLavora && !bMano && Cactus.IsValid() && Cactus->DaBere(Zona) && Miscela > 0.5f;
+	const bool bServe = Cannucce > 0 && !bRotta && bLavora && !bMano && Cactus.IsValid() && Cactus->DaBere(Zona) && Miscela > 0.5f;
 	const float Passo = Dt / 0.26f;
 	if (Paglia == EPaglia::Tasca)
 	{
@@ -267,6 +274,7 @@ void ADetenuto::MuoviPaglia(float Dt)
 	{
 		InTasca = 1.f;
 		Paglia = EPaglia::Tasca;
+		bRotta = false;
 		Cannuccia->SetVisibility(false);
 		Inizia(EGesto::Attesa, 0.f);
 	}
