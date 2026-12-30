@@ -97,7 +97,8 @@ void ACactusProva::Mappa()
 	{
 		const FVector F = Zone[Z].Fuori.GetSafeNormal2D(), Destra = F ^ FVector::UpVector;	// la destra di chi guarda il cactus
 		float Largo = 20.f, Basso = BIG_NUMBER, Alto = -BIG_NUMBER;
-		auto Gradi = [&](const FSpina& S) { return FMath::Clamp(FMath::RadiansToDegrees(FMath::Atan2(S.Dir | Destra, S.Dir | F)), -110.0, 110.0); };
+		// sul tronco le spine puntano da tutte le parti: conta la costa su cui sono piantate
+		auto Gradi = [&](const FSpina& S) { const FVector D = S.Costa.IsZero() ? S.Dir : S.Costa; return FMath::Clamp(FMath::RadiansToDegrees(FMath::Atan2(D | Destra, D | F)), -110.0, 110.0); };
 		for (const FSpina& S : Spine) if (S.Zona == Z)
 		{
 			Largo = FMath::Max<float>(Largo, FMath::Abs(Gradi(S)));
@@ -105,6 +106,18 @@ void ACactusProva::Mappa()
 		}
 		Zone[Z].Largo = Largo;
 		for (FSpina& S : Spine) if (S.Zona == Z) S.Sul = FVector2D(Gradi(S) / Largo, 2.0 * (S.Base.Z - Basso) / FMath::Max(1.f, Alto - Basso) - 1.0);
+		// le coste: dove fra una spina e l'altra c'e' un vuoto ne comincia una nuova
+		TArray<FSpina*> Fila;
+		for (FSpina& S : Spine) if (S.Zona == Z) Fila.Add(&S);
+		Fila.Sort([](const FSpina& A, const FSpina& B) { return A.Sul.X < B.Sul.X; });
+		int32 N = 0;
+		double Inizio = Fila.Num() ? Fila[0]->Sul.X : 0.0, Prima = Inizio;
+		for (FSpina* S : Fila)
+		{
+			if (S->Sul.X - Prima > 0.11 || S->Sul.X - Inizio > 0.3) { ++N; Inizio = S->Sul.X; }
+			Prima = S->Sul.X;
+			S->Striscia = N;
+		}
 	}
 }
 
@@ -164,12 +177,42 @@ void ACactusProva::FaiTondo(FRandomStream& Caso)
 		Zone.Add({ (Rel * Qui).TransformPosition(FVector(22.f, 0.f, 23.f)) + Fuori * (10.5f * Grandezza - 9.f), Fuori });
 	}
 	for (const FVector2f& U : Uovo) Solidi.Add(FVector4(Qui.TransformPosition(FVector(0, 0, U.X)), U.Y * Grandezza));
-	// Le spine del tronco: grosse, fuori portata a mani nude (zona -1). Dove passa un rametto non ci sono
+	// Il tronco: un lato fra un rametto e l'altro, da lavorare con le pinzette. Non ha acqua da bere
+	Rametti = Zone.Num();
+	for (int32 I = 0; I < Rametti; ++I)
+	{
+		const FVector F = (Zone[I].Fuori.GetSafeNormal2D() + Zone[(I + 1) % Rametti].Fuori.GetSafeNormal2D()).GetSafeNormal();
+		const FVector Fuori = Rametti > 2 ? F : FVector(FRotator(0.f, 90.f, 0.f).RotateVector(Zone[I].Fuori.GetSafeNormal2D()));
+		FZonaCactus Z;
+		Z.Centro = Qui.TransformPosition(FVector(0, 0, 58.f)) + Fuori * 38.f * Grandezza;
+		Z.Fuori = Fuori;
+		Z.Acqua = 0.f;
+		Zone.Add(Z);
+	}
+	// Le coste del tronco: girandogli attorno, fra una e l'altra ci sono piu' di tre gradi senza spine
+	TArray<FVector2D> Coste;	// dove finisce e dove guarda, in gradi
+	{
+		TArray<double> Giri;
+		for (const FPosto& X : PostiTronco) Giri.Add(FMath::Fmod(FMath::RadiansToDegrees(FMath::Atan2(X.Y, X.X)) + 360.0, 360.0));
+		Giri.Sort();
+		for (int32 I = 0, Da = 0; I < Giri.Num(); ++I)
+			if (I + 1 == Giri.Num() || Giri[I + 1] - Giri[I] > 3.0) { Coste.Add(FVector2D(Giri[I] + 0.01, (Giri[Da] + Giri[I]) * 0.5)); Da = I + 1; }
+	}
+	// Le sue spine: grosse, scure, fuori portata a mani nude. Dove passa un rametto non ci sono
 	for (const FPosto& X : PostiTronco)
 	{
 		const FVector A(X.X, X.Y, X.Z), B = A + FVector(X.DX, X.DY, X.DZ) * X.Lunga;
-		const bool bCoperta = Assi.ContainsByPredicate([&](const FVector4f& P) { return FMath::PointDistToSegment(FVector(P.X, P.Y, P.Z), A, B) < P.W + 2.f; });
-		if (!bCoperta) NuovaSpina(X, Qui, -1, Caso);
+		auto Vicino = [&](float Cm) { return Assi.ContainsByPredicate([&](const FVector4f& P) { return FMath::PointDistToSegment(FVector(P.X, P.Y, P.Z), A, B) < P.W + Cm; }); };
+		if (Vicino(2.f)) continue;
+		int32 Lato = Rametti;
+		const double Az = FMath::Fmod(FMath::RadiansToDegrees(FMath::Atan2(X.Y, X.X)) + 360.0, 360.0);
+		const FVector2D* Costa = Coste.FindByPredicate([Az](const FVector2D& K) { return Az <= K.X; });
+		const FVector V = Qui.TransformVectorNoScale(FRotator(0.f, Costa->Y, 0.f).Vector()).GetSafeNormal2D();
+		for (int32 Z = Rametti; Z < Zone.Num(); ++Z) if ((V | Zone[Z].Fuori) > (V | Zone[Lato].Fuori)) Lato = Z;
+		NuovaSpina(X, Qui, Lato, Caso);
+		Spine.Last().Costa = V;
+		// vicino a terra la camera finisce nella sabbia, attaccato a un rametto la mano non ci sta: restano li', di contorno
+		if (Spine.Last().Base.Z - GetActorLocation().Z < QuotaMinima || Vicino(7.f)) Spine.Last().Zona = -1;
 	}
 }
 
@@ -180,6 +223,7 @@ void ACactusProva::FaiBotte(FRandomStream& Caso)
 	// Le zone: un lato dopo l'altro, a serpentina (sotto, sopra, sopra, sotto) cosi' la camera fa sempre passi corti
 	auto Quale = [](int32 Lato, bool bSopra) { return Lato * 2 + ((Lato % 2 == 0) == bSopra ? 1 : 0); };
 	Zone.SetNum(Lati * 2);
+	Rametti = Zone.Num();
 	for (int32 I = 0; I < Lati; ++I) for (int32 A = 0; A < 2; ++A)
 	{
 		const float Az = FMath::DegreesToRadians(Braccio + 360.f * (I + 0.5f) / Lati);
@@ -222,6 +266,6 @@ int32 ACactusProva::Rimaste(int32 Zona) const
 int32 ACactusProva::RimasteTotali() const
 {
 	int32 N = 0;
-	for (const FSpina& S : Spine) N += (S.Zona >= 0 && !S.bTolta) ? 1 : 0;
+	for (const FSpina& S : Spine) N += (S.Zona >= 0 && S.Zona < Limite() && !S.bTolta) ? 1 : 0;
 	return N;
 }

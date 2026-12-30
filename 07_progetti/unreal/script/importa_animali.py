@@ -13,17 +13,25 @@ def tex(f, dove):
     TC = unreal.TextureCompressionSettings; importa(f, dove); t = EAL.load_asset(f"{dove}/{f.stem}"); s = f.stem.rsplit("_", 1)[1]; t.set_editor_property("srgb", s == "BC"); t.set_editor_property("compression_settings", {"BC": TC.TC_DEFAULT, "N": TC.TC_NORMALMAP, "ORM": TC.TC_MASKS}[s])
     if s == "N": t.set_editor_property("flip_green_channel", False)
     EAL.save_loaded_asset(t, False); return f"{dove}/{f.stem}"
+def pelo(m, N, c, D, b):
+    """Stoffe: dove T_<Nome>_Pelo e' chiara la materia prende la luce di taglio come tela e lana (modello Cloth), dove e' scura resta liscia. Senza quella texture il materiale non cambia."""
+    f = RADICE / f"03_texture/asset/{c}/T_{N}_Pelo.png"; m.set_editor_property("shading_model", unreal.MaterialShadingModel.MSM_CLOTH if f.exists() else unreal.MaterialShadingModel.MSM_DEFAULT_LIT)
+    if not f.exists(): return
+    importa(f, D); t = EAL.load_asset(f"{D}/{f.stem}"); t.set_editor_property("srgb", False); t.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_MASKS); EAL.save_loaded_asset(t, False)
+    d = E(m, "Desaturation", -560, 0); MEL.connect_material_expressions(b, "RGB", d, ""); MEL.connect_material_expressions(E(m, "Constant", -760, 120, r=.55), "", d, "Fraction"); MEL.connect_material_property(d, "", MP.MP_BASE_COLOR)  # il sole caldo del deserto faceva virare il nero al marrone
+    k = E(m, "Multiply", -560, 900, const_b=.6); MEL.connect_material_expressions(camp(m, f"{D}/{f.stem}", -900, 900), "R", k, "A"); MEL.connect_material_property(k, "", MP.MP_CUSTOM_DATA0)
+    MEL.connect_material_property(E(m, "Constant3Vector", -900, 1150, constant=unreal.LinearColor(.050, .045, .040, 1)), "", MP.MP_SUBSURFACE_COLOR); MEL.connect_material_property(E(m, "Constant", -900, 1300, r=.3), "", MP.MP_SPECULAR)
 def animale(N):
     c, D = N.lower(), f"{G}/{N}"; TC = unreal.TextureCompressionSettings
     for s in ("BC", "N", "ORM"):
         importa(RADICE / f"03_texture/asset/{c}/T_{N}_{s}.png", D); t = EAL.load_asset(f"{D}/T_{N}_{s}"); t.set_editor_property("srgb", s == "BC"); t.set_editor_property("compression_settings", {"BC": TC.TC_DEFAULT, "N": TC.TC_NORMALMAP, "ORM": TC.TC_MASKS}[s])
         if s == "N": t.set_editor_property("flip_green_channel", False)
         EAL.save_loaded_asset(t, False)
-    m = nuovo(f"M_{N}", D); m.set_editor_property("used_with_skeletal_mesh", True); m.set_editor_property("two_sided", bool(TUTTI.get(N, {}).get("due_facce"))); b = base(m, *(f"{D}/T_{N}_{s}" for s in ("BC", "N", "ORM"))); MEL.connect_material_property(b, "RGB", MP.MP_BASE_COLOR); chiudi(m)
+    m = nuovo(f"M_{N}", D); m.set_editor_property("used_with_skeletal_mesh", True); m.set_editor_property("two_sided", bool(TUTTI.get(N, {}).get("due_facce"))); b = base(m, *(f"{D}/T_{N}_{s}" for s in ("BC", "N", "ORM"))); MEL.connect_material_property(b, "RGB", MP.MP_BASE_COLOR); pelo(m, N, c, D, b); chiudi(m)
     importa(RADICE / f"02_modelli/personaggi/{c}/SK_{N}.fbx", D, fbx("pelle")); s = EAL.load_asset(f"{D}/SK_{N}"); mm = s.get_editor_property("materials")
     altri = {}
     if (RADICE / f"03_texture/asset/{c}/T_{N}_Pezzi_BC.png").exists():
-        P = {s_: tex(RADICE / f"03_texture/asset/{c}/T_{N}_Pezzi_{s_}.png", D) for s_ in ("BC", "ORM")}; p = nuovo(f"M_{N}_Pezzi", D); p.set_editor_property("used_with_skeletal_mesh", True); MEL.connect_material_property(base(p, P["BC"], None, P["ORM"], .5), "RGB", MP.MP_BASE_COLOR); altri = {"Corpo1": chiudi(p), "Corpo2": vetro(D)}
+        P = {s_: tex(RADICE / f"03_texture/asset/{c}/T_{N}_Pezzi_{s_}.png", D) for s_ in ("BC", "ORM")}; p = nuovo(f"M_{N}_Pezzi", D); p.set_editor_property("used_with_skeletal_mesh", True); MEL.connect_material_property(base(p, P["BC"], None, P["ORM"], .5), "RGB", MP.MP_BASE_COLOR); altri = {"Corpo1": chiudi(p), "Corpo2": vetro(D, opaco=.08)}
     for i, x in enumerate(mm): x.set_editor_property("material_interface", altri.get(str(x.get_editor_property("material_slot_name"))) or EAL.load_asset(f"{D}/M_{N}")); mm[i] = x
     s.set_editor_property("materials", mm); EAL.save_loaded_asset(s, False); EAL.save_loaded_asset(s.skeleton, False); e = esito[N] = dict(misure=misura(f"{D}/SK_{N}"), clip={}); A = unreal.AnimationLibrary
     for f in sorted((RADICE / f"05_animazioni/clip/{c}").glob("A_*.fbx")):

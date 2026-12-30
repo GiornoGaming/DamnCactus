@@ -11,6 +11,42 @@
   "in_gioco": "",
   "fatto": [
     {
+      "nome": "Tutto su uno scaffale",
+      "testo": "Barra, inventario, sete, venditore: tutto lo schermo ora sembra uscito dalla macchinetta, smalto scrostato e targhette avvitate. Con I si apre l'inventario e si sistema la barra.",
+      "asset": "",
+      "immagine": "08_test/screenshot/interfaccia_in_gioco.png"
+    },
+    {
+      "nome": "Sacchetto, setaccio e rastrello",
+      "testo": "Tre modi per raccogliere più spine in un colpo solo: dodici, cinquanta, duecentocinquanta. Sono tutti rotti e rattoppati, come il resto.",
+      "asset": "SM_Rastrello",
+      "immagine": "08_test/screenshot/raccolta_rastrello_in_gioco.png"
+    },
+    {
+      "nome": "Raccogliere le spine",
+      "testo": "Le spine tolte cadono nella sabbia e non contano finché non le raccogli: ti chini, tieni premuto e le prendi a manciate. In tasca ce ne stanno sessanta.",
+      "asset": "SM_Mano",
+      "immagine": "08_test/screenshot/raccolta_in_gioco.png"
+    },
+    {
+      "nome": "La prima roccia",
+      "testo": "Un masso enorme in equilibrio impossibile. Il deserto è quasi vero, tutto ciò che tocchi è da cartone: il contrasto è voluto.",
+      "asset": "AMB_Deserto",
+      "immagine": "08_test/screenshot/vetrina/roccia_in_gioco.png"
+    },
+    {
+      "nome": "Le pinzette",
+      "testo": "Il primo attrezzo che si usa davvero: due spine per volta, anche quelle scure del tronco. Stanno nella barra in basso, tasti da 1 a 5, e a forza di usarle si rompono.",
+      "asset": "SM_Pinzette",
+      "immagine": "08_test/screenshot/pinzette_in_gioco.png"
+    },
+    {
+      "nome": "La macchinetta",
+      "testo": "La vetrina è il menu: versi le spine, scegli, premi COMPRA. La spirale gira, l'oggetto cade ed esce piccolo, poi torna a grandezza naturale davanti a te. Cinque ripiani, con gli oggetti divisi per quello che fanno: bere, raccogliere, spinare, tagliare. Quello che scegli accende la sua targhetta.",
+      "asset": "SM_Macchinetta",
+      "immagine": "08_test/screenshot/macchinetta/03_vetrina.png"
+    },
+    {
       "nome": "Bere dal cactus",
       "testo": "Quando un rametto è pulito si infila la cannuccia: tieni premuto, rilasci al momento giusto e bevi. Un sorso per rametto, poi si asciuga.",
       "asset": "SM_Cannuccia",
@@ -21,12 +57,6 @@
       "testo": "Tredici, dalla cannuccia di carta all'aspiraspine a zaino: prima a mano, poi a motore. Rulli, lame e grilletti si muovono davvero.",
       "asset": "SM_Attrezzi",
       "immagine": "08_test/screenshot/vetrina/bacheca_attrezzi.png"
-    },
-    {
-      "nome": "La macchinetta",
-      "testo": "Paghi in spine e compri il prossimo attrezzo. Sportello, manovella e numeri si muovono.",
-      "asset": "SM_Macchinetta",
-      "immagine": "08_test/screenshot/vetrina/bacheca_macchinetta.png"
     },
     {
       "nome": "La famiglia dei cactus",

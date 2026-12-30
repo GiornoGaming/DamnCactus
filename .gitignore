@@ -43,6 +43,7 @@ DerivedDataCache/
 07_progetti/unreal/DamnCactus/Content/DamnCactus/Venditore/A_Venditore_*.uasset
 07_progetti/blender/venditore/venditore_anim_*.blend
 07_progetti/blender/venditore/venditore_unreal_*.blend
+07_progetti/blender/venditore/prove/
 
 # --- Su GitHub va solo cio' che serve a far girare e modificare il gioco: il resto rimane sul disco ---
 # Le immagini si vedono sulla bacheca nelle versioni leggere di web/. Di un concept approvato si tiene anche
@@ -139,3 +140,14 @@ desktop.ini
 07_progetti/blender/cactus/cactus_tondo_v001.blend
 07_progetti/blender/picchio/picchio_v002.blend
 07_progetti/blender/*/lancia*.txt
+
+# contiene la scansione Megascans originale (Fab Standard, non ridistribuibile)
+07_progetti/blender/rocce/*.blend*
+07_progetti/blender/rocce/derivate/
+# roccia in bilico: forma e texture derivano dalla scansione Megascans
+02_modelli/ambienti/roccia_bilico/
+03_texture/asset/roccia_bilico/
+07_progetti/unreal/DamnCactus/Content/DamnCactus/Rocce/
+
+# --- Interfaccia: pagine generate dagli script dei concept, con le foto dentro ---
+07_progetti/ui/concept/html/

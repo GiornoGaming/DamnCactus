@@ -11,10 +11,19 @@ Stato: fissato dall'utente il 2026-12-22 con la scena chiave C, approvata così 
 - Luce: un solo sole duro, rimbalzo caldo dalla sabbia, riempimento freddo dal cielo, contact shadows nette, foschia leggera.
 - Spine: chiare e sottili quelle che si possono prendere, scure e grosse quelle che no. Il colore dice sempre la verità, su ogni cactus.
 - Materiali: PBR. Buccia cerosa con subsurface scattering, spine traslucide, metallo graffiato, vernice impolverata.
+- Ambiente (scelta dell'utente del 2026-12-30): rocce, terreno e tutto ciò che fa da sfondo sono quasi veri, con il dettaglio nitido delle scansioni e i nostri colori. Cartoon è ciò che si tocca o si muove: cactus, mano, attrezzi, macchinetta, animali, venditore. Il contrasto è voluto.
+- Come si porta una scansione allo stile: il tratto che la fa riconoscere si ingrandisce (il masso in bilico quasi una volta e mezza), crepe più leggere, volumi un po' più pieni, tinta per tre quarti nostra con sopra la grana della foto. Rocce da mattone a terracotta, più rosse della sabbia; mai arancio pieno, che è la pena. Procedimento: `07_progetti/blender/rocce/nostra_roccia.py`.
 - Cosa evitare: contorni neri, ombre piatte a due toni, superfici di plastica, scritte nelle immagini.
 
 ### La mano
 Vale la mano della scena chiave: una sola mano che entra da destra, pelle bruna, meno arancione del disegno (scelta dell'utente del 2026-12-24), con grana leggera, graffi e pieghe, manetta di acciaio con un pezzo di catena arrugginita e un corto moncone arrotondato dietro. Mai un braccio che continua, una manica o un corpo. Con un attrezzo in uso si vede solo l'attrezzo.
+
+### Interfaccia: lo scaffale
+Scelta dell'utente del 2026-12-30: **vale per tutta l'interfaccia, quella di oggi e quella che arriverà** (menu, pausa, opzioni compresi).
+- Pezzi: smalto petrolio consumato, targhette crema con le viti, vani scuri, acciaio, tasti crema. È l'interno della macchinetta portato sullo schermo.
+- Un solo font: Roboto Bold Condensed, mai sotto i 20 px a 1080p. Niente scritte sospese: ogni scritta sta su una targhetta. Fanno eccezione i numeri che volano via e gli aiuti con i tasti.
+- Arancio solo nella cornice del contatore della pena; nero solo dal venditore; strisce mai. Ciò che è scelto ha il bordo crema.
+- Una schermata nuova si compone con i pezzi che ci sono; un pezzo nuovo entra prima in `07_progetti/ui/stile_scaffale.json` e nella tavola.
 
 ### Tre colori con un significato
 | Colore | Vuol dire | Dove si usa |

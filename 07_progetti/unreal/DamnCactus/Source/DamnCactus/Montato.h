@@ -71,8 +71,11 @@ public:
 	/** Solo nell'editor: da quanti metri si vede ogni versione leggera (camera a 90 gradi, 16:9) */
 	UFUNCTION(BlueprintCallable, Category="Lontano") static void Distanze(UStaticMesh* M, const TArray<float>& Metri);
 
-private:
+protected:
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Corpi;
+	virtual void Muovi();
+
+private:
 	UPROPERTY(Transient) TArray<TObjectPtr<UHierarchicalInstancedStaticMeshComponent>> Spine;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Anelli;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Tutto;
@@ -80,6 +83,5 @@ private:
 	bool bLontana = false;
 
 	void Costruisci();
-	void Muovi();
 	FTransform SullaCatena(float S) const;
 };

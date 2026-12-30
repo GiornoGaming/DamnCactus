@@ -1,6 +1,6 @@
 """Crea (o rifa') il livello a blocchi grigi della prova della spina: materiale, suoni, mappa.
 Si lancia nell'editor: UnrealEditor.exe DamnCactus.uproject -ExecutePythonScript=<questo file>
-Usa solo forme del motore e suoni nostri: niente contenuti di terzi."""
+Usa solo forme del motore e suoni nostri: niente contenuti di terzi. Dopo va lanciato porta_macchinetta.py, che mette la macchinetta."""
 import unreal
 from pathlib import Path
 
@@ -82,8 +82,6 @@ def mappa(m):
     sabbia = tinta(m, "Sabbia", 0.62, 0.36, 0.16)
     duna = tinta(m, "Duna", 0.58, 0.33, 0.15)
     verde = tinta(m, "Lontano", 0.16, 0.26, 0.20)
-    scatola = tinta(m, "Scatola", 0.75, 0.22, 0.04)
-    grigio = tinta(m, "Grigio", 0.25, 0.25, 0.26)
 
     sole = metti(unreal.DirectionalLight, "Sole", (0, 0, 800), (0, -42, 35))
     cs = sole.light_component
@@ -107,15 +105,13 @@ def mappa(m):
     forma("Cube", "Sabbia", (0, 0, -50), (4000, 4000, 1), sabbia)
     for i, (x, y, sx, sy, sz) in enumerate(((5200, -2600, 40, 60, 7), (6800, 2200, 50, 80, 9), (-3800, 4200, 45, 45, 6), (2400, -5200, 60, 35, 8), (-5200, -2800, 55, 60, 8))):
         forma("Sphere", f"Duna_{i + 1}", (x, y, -80), (sx, sy, sz), duna)
-    # una sagoma all'orizzonte e una scatola: servono solo a dare la scala
+    # una sagoma all'orizzonte: serve solo a dare la scala
     forma("Cylinder", "Lontano_tronco", (15000, 5200, 1900), (13, 13, 38), verde)
     forma("Sphere", "Lontano_cima", (15000, 5200, 3800), (13, 13, 13), verde)
     for lato, z in ((-1, 1500), (1, 1900)):
         forma("Cylinder", f"Lontano_braccio_{lato}", (15000, 5200 + lato * 1500, z + 700), (7, 7, 14), verde)
         forma("Sphere", f"Lontano_punta_{lato}", (15000, 5200 + lato * 1500, z + 1400), (7, 7, 7), verde)
         forma("Cylinder", f"Lontano_gomito_{lato}", (15000, 5200 + lato * 850, z), (7, 7, 14), verde, (90, 0, 0))
-    forma("Cube", "Scatola", (1150, -620, 95), (0.8, 1.0, 1.9), scatola, (0, 0, 24))
-    forma("Cube", "Scatola_vetro", (1112, -636, 115), (0.06, 0.7, 1.1), grigio, (0, 0, 24))
 
     cactus = unreal.load_class(None, "/Script/DamnCactus.CactusProva")
     for i, (x, y, rami, gr, giro) in enumerate(((340, 0, 3, 1.25, 180), (800, 400, 3, 1.5, 200), (1130, -210, 4, 1.75, 170))):

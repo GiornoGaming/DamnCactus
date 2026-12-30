@@ -2,6 +2,34 @@
 
 Cosa è successo, in ordine di data, la più recente in alto. Qui va la cronaca; lo stato di oggi sta in `STATO.md`, i motivi delle scelte in `00_design/DECISIONI.md`. Non si legge di default. Crediti e soldi spesi vanno solo in `00_design/COSTI.csv`, mai qui: il diario è pubblico (`../_docs/PUBBLICAZIONE.md`).
 
+## 2026-12-30
+- Sesta diretta. L'utente gioca la versione della quinta: per il momento va bene, si va avanti.
+- Sete con i malus, in tre gradini: affanno e colori spenti, poi mano che trema e vista che si chiude col respiro, infine lo svenimento. Si perdono le spine in tasca e ci si risveglia di traverso davanti alla macchinetta. Quattro suoni segnaposto nuovi: respiro, cuore, caduta, risveglio. Prova automatica a schermo: nessun errore, 59 secondi.
+- Due aggiunte dell'utente: a gola secca anche il cerchio diventa irregolare, e ogni puntura toglie acqua. Il primo singhiozzo del cerchio, nei conti, faceva sbagliare metà delle spine piccole e medie: ora c'è solo dove resta il tempo di riprendersi.
+- Raccolta delle spine, richiesta dall'utente: ciò che si toglie resta a terra e conta solo raccogliendolo, addosso ce ne sta un massimo. Tre attrezzi nuovi alla macchinetta, quattro contenitori dal venditore pagati in acqua, borraccia in vendita. Nella prima prova le spine cadute erano al limite della portata e la mano pareva piccola: ora ci si sporge verso di loro. Se si guardano spine lontane il clic non porta più sul cactus.
+- Provando la versione pubblica: senza i suoi movimenti, che non si possono ridistribuire, il venditore non vendeva. Ora resta fermo ma la sua bottega si apre.
+- Rocce del deserto: Megascans ora è tutta gratuita, si prova a partire da lì. La prima versione rifatta da noi perdeva il dettaglio e sembrava a bassa risoluzione; l'utente chiede una via di mezzo e fra quattro versioni sceglie la terza, a metà strada. Ne esce una regola di stile: ambiente quasi vero, cartoon ciò che si tocca o si muove. Roccia in bilico portata in Unreal, nella vetrina. Le altre rocce si preparano alla prossima diretta.
+- Fuori onda: sacchetto, setaccio e rastrello veri al posto dei blocchi. L'utente sceglie da una scheda di basi: il sacco da Fab, gli altri due fatti da noi. Primo giro di setaccio e rastrello troppo pulito: aggiunti il buco nella rete, il dente sostituito da un chiodone, il manico spezzato.
+- Macchinetta a quattro ripiani. La proposta era sei, sei e cinque; l'utente chiede un ripiano in più e gli oggetti divisi per uso e per spesa, perché in fila per prezzo confondevano. Nel gioco i cartelli dei gruppi all'inizio erano quasi neri: una piccola luce per ognuno. Prove a schermo di macchinetta e raccolta: nessun errore.
+- L'utente gioca la macchinetta e l'interno non convince: si legge poco. Aveva ragione la foto in bianco e nero: fondo marrone come metà degli oggetti e spirali lucide davanti a tutto. Fra tre fondi sceglie il petrolio e propone una riga in più. La vetrina si allunga verso il basso, cinque ripiani, tre oggetti per ripiano sotto il primo, spirali scure e indietro, cartelli crema. Nel gioco le luci al primo giro accendevano la polvere del vetro e sbiancavano i prezzi: spostate dentro.
+- Interfaccia: partono i concept nello stile dell'interno della macchinetta. L'utente chiede anche un cartellino che, prima di comprare, dica in due righe a cosa serve l'oggetto.
+- Fra tre direzioni sceglie «lo scaffale»: smalto petrolio e targhette crema, per ogni schermata di oggi e di domani, nella misura compatta. Costruita la sera stessa, con l'inventario sul tasto I. Nelle prime foto «GOLA SECCA» usciva dalla targhetta: ora dice «A SECCO».
+- Le luci della macchinetta bruciavano le scritte: abbassate. Per far capire che cosa si è scelto, il faretto non piace all'utente e nemmeno una cornice attorno al vano. Terza idea, tenuta: si accende la targhetta e gli altri oggetti si scuriscono.
+- Le spine si raccolgono sempre con l'attrezzo migliore che si possiede, qualunque cosa si metta nella barra: scelta dell'utente. Prove a schermo di interfaccia, macchinetta e raccolta: nessun errore. Chiusa la sessione.
+
+## 2026-12-29
+- Quinta diretta. L'utente porta le regole su acqua e attrezzi: la cannuccia è il primo acquisto, una riserva d'acqua che cresce con i recipienti, attrezzi che si rompono e si ricomprano. Conti rifatti simulando tre tipi di giocatore: al primo giro chi è alle prime armi restava a secco e spendeva quasi il 20% a ricomprare; corretti i prezzi, nessuno resta a secco e si spende al massimo il 12%.
+- Macchinetta nel deserto: si versano le spine, si compra la prima cannuccia, si beve una volta e si rompe. Vista nella prova: la mano copriva la vetrina e un avviso finiva sopra i numeri; corretti tutti e due.
+- Schermata degli acquisti: tre idee con Nano Banana 3 (vetrina, modulo del carcere, rastrelliera dell'officina), scritte tutte giuste al primo colpo. L'utente sceglie la vetrina.
+- Venditore: mani più piccole, stoffe diverse una dall'altra, naso rosso dentro il barattolo, ogni tanto si guarda intorno. Portato in Unreal e provato: movimenti, vetrina e acquisto a posto. In gioco il nero virava al marrone per il sole caldo: corretto nel materiale. Ok dell'utente, per il momento.
+- Camera al cactus: campo visivo fisso a 80 gradi e niente zoomate, al posto della camera calma che restava indietro. Da giudicare giocando.
+- Scelta la vetrina come menu degli acquisti. Macchinetta rifatta in Blender (`macchinetta_v003`): quattordici spirali con targhette e lucchetti, scheda con durata e pulsante, sette rulli, imbuto di lato con il tubo all'altezza dei tasti. Fatta la borraccia, senza anello e catenella su richiesta. Il tubo dell'imbuto aveva smussi e triangoli non voluti e la texture stirata, visti dall'utente: rifatto. Ok dell'utente su modello e colori.
+- La vetrina vera è diventata il menu: la camera ci va davanti, si sceglie con il mouse, si preme COMPRA, la spirale gira e l'oggetto cade. Esce piccolo e torna alla grandezza vera davanti agli occhi. Per ora si comprano solo le cannucce. Dopo la prima prova corrette le scritte della scheda, che si leggevano poco. Chiusa la diretta.
+- Dopo la diretta, dagli appunti dell'utente: cerchio luminoso come nel suo disegno (la prima versione aveva troppo bagliore) e spina automatica lungo la costa, a mouse fermo.
+- Barra con cinque posti e pinzette. Le punte raccolgono due spine insieme e con loro si lavora anche il tronco. Visto nella prova: con la zona più larga non si poteva più sbagliare in ritardo, e il polso si girava tardi; corretti tutti e due.
+- L'utente prova le pinzette: vanno bene, ma sul tronco la camera deve scendere dritta come sui rametti e non arrivare a terra. Il gioco confondeva le coste, perché guardava dove puntano le spine e non dove sono piantate: rifatto. Le spine vicino a terra e quelle attaccate ai rametti restano di contorno.
+- Chiusa la sessione. Si riparte dalla sete, con i malus fino allo svenimento.
+
 ## 2026-12-28
 - Quarta diretta. L'utente guarda i video in gioco di cinghiale, serpente, scorpione e formiche: modelli e movimenti approvati.
 - L'utente gioca: mano approvata, piacciono le spine che si scostano quando ci passa vicino. Da correggere le spine di lato e in alto, dove la mano si torceva, e il cerchio che si perdeva sullo sfondo.
@@ -12,6 +40,8 @@ Cosa è successo, in ordine di data, la più recente in alto. Qui va la cronaca;
 - Prova automatica: nessun errore, con i cactus normali e con quelli nani.
 - Ok dell'utente alla presa sulla cannuccia e alla camera mentre si beve.
 - Fine della quarta diretta.
+- Dopo la diretta, su richiesta dell'utente: la posa della mano resta per quando si spina; a spasso ne ha una più naturale, approvata. Dei cinque giochetti da fermo l'utente ne tiene due: la moneta fra le dita e le dita che tamburellano.
+- Qualcuno in chat aveva il mal di mare. Primo tentativo, camera più lenta e pigra: bocciato, restava indietro rispetto alla spina scelta. Secondo, dall'idea dell'utente: inquadratura più larga e sempre uguale, senza zoomate, e camera di nuovo pronta. Da giudicare.
 
 ## 2026-12-27
 - Armadillo, modello e texture approvati dall'utente, con la bocca chiusa. Fatti scheletro e cinque animazioni: attesa, camminata, trotto, raccolta e scarico delle spine. Le fasce della corazza si aprono e si chiudono come una fisarmonica. Il movimento ha fatto scoprire un foro dietro l'orecchio destro, nascosto da fermo: chiuso. Aggiunte due palpebre, prima non poteva chiudere gli occhi.

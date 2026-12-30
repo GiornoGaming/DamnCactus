@@ -27,9 +27,11 @@ struct FSpina
 	float Centro = 0.75f;	// dove cade la zona buona sul cerchio
 	FVector Piega = FVector::ZeroVector;	// si scansa dalle dita
 	int32 Taglia = 0;		// -1 = finta: piccola e sottile, solo di contorno
-	int32 Zona = 0;			// -1 = non si puo' prendere a mani nude
+	int32 Zona = 0;			// -1 = non si prende mai; da Rametti in poi = tronco, solo con un attrezzo
 	float Giro = 0.f;		// attorno a se stessa, in radianti
 	FVector2D Sul = FVector2D::ZeroVector;	// dov'e' sulla sua zona, da -1 a 1: X attorno (1 = tutto a destra), Y in altezza
+	int32 Striscia = INDEX_NONE;	// la costa su cui sta, contando da sinistra: a mouse fermo la mano ne segue una alla volta
+	FVector Costa = FVector::ZeroVector;	// solo sul tronco: da che parte guarda la sua costa, in piano. La camera ci scende sopra dritta
 	bool bTolta = false;
 };
 
@@ -58,8 +60,15 @@ public:
 	/** Pulito e ancora pieno: si puo' infilare la cannuccia */
 	bool DaBere(int32 Zona) const { return Zone.IsValidIndex(Zona) && Zone[Zona].Acqua > 0.f && Rimaste(Zona) == 0; }
 	/** Ci sono ancora spine da togliere o acqua da bere */
-	bool DaFare(int32 Zona) const { return Zone.IsValidIndex(Zona) && (Zone[Zona].Acqua > 0.f || Rimaste(Zona) > 0); }
+	bool DaFare(int32 Zona) const { return Zone.IsValidIndex(Zona) && Zona < Limite() && (Zone[Zona].Acqua > 0.f || Rimaste(Zona) > 0); }
 	bool DaFare() const { for (int32 I = 0; I < Zone.Num(); ++I) if (DaFare(I)) return true; return false; }
+	/** Le prime zone sono i rametti, le altre i lati del tronco: le sue spine scure si prendono solo con le pinzette */
+	int32 Rametti = 0;
+	bool bTronco = false;		// chi gioca ha in mano un attrezzo da tronco
+	int32 Limite() const { return bTronco ? Zone.Num() : Rametti; }
+	bool SulTronco(int32 Zona) const { return Zona >= Rametti; }
+	/** Sotto questa altezza da terra le spine del tronco non si prendono: la camera finirebbe nella sabbia */
+	static constexpr float QuotaMinima = 34.f;
 	/** Da che parte e' "fuori" dove stava piantata la spina: la cannuccia entra dritta li' */
 	FVector Normale(const FSpina& S) const;
 	/** La buccia del rametto si spegne mentre lo bevi: 0 = pieno, 1 = asciutto */

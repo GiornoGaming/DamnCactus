@@ -1,0 +1,330 @@
+{
+ "versione": 1,
+ "pezzo": "SM_RocciaMezza_1",
+ "contesto": [],
+ "esito": "verde",
+ "rosso": [],
+ "avvisi": [
+  "compenetrazioni_proprie",
+  "ventagli",
+  "facce_stirate",
+  "spigoli_lunghi",
+  "bocche_aperte"
+ ],
+ "misure": {
+  "pezzo": "SM_RocciaMezza_1",
+  "facce": 58320,
+  "triangoli": 116640,
+  "quota_quad": 1.0,
+  "facce_oltre_quattro_lati": 0,
+  "spigoli_oltre_due_facce": 0,
+  "spigoli_sciolti": 0,
+  "vertici_sciolti": 0,
+  "facce_doppie": 0,
+  "facce_area_zero": 0,
+  "normali_incoerenti": 0,
+  "pezzi_staccati": 0,
+  "ventagli": 34,
+  "facce_stirate": 41,
+  "spigoli_lunghi": 4,
+  "bocche_aperte": 1,
+  "compenetrazioni_proprie": 28,
+  "compenetrazioni_contesto": 0,
+  "infilati": 0,
+  "compenetrazioni_per_pezzo": {},
+  "ingombro_min_m": [
+   -8.3352,
+   6.1241,
+   -0.3296
+  ],
+  "ingombro_max_m": [
+   -1.0135,
+   10.6784,
+   3.6577
+  ]
+ },
+ "controlli": [
+  {
+   "nome": "facce_oltre_quattro_lati",
+   "valore": 0,
+   "livello": "blocco",
+   "passa": true
+  },
+  {
+   "nome": "spigoli_oltre_due_facce",
+   "valore": 0,
+   "livello": "blocco",
+   "passa": true
+  },
+  {
+   "nome": "vertici_sciolti",
+   "valore": 0,
+   "livello": "blocco",
+   "passa": true
+  },
+  {
+   "nome": "spigoli_sciolti",
+   "valore": 0,
+   "livello": "blocco",
+   "passa": true
+  },
+  {
+   "nome": "facce_doppie",
+   "valore": 0,
+   "livello": "blocco",
+   "passa": true
+  },
+  {
+   "nome": "facce_area_zero",
+   "valore": 0,
+   "livello": "blocco",
+   "passa": true
+  },
+  {
+   "nome": "compenetrazioni_contesto",
+   "valore": 0,
+   "livello": "blocco",
+   "passa": true
+  },
+  {
+   "nome": "compenetrazioni_proprie",
+   "valore": 28,
+   "livello": "avviso",
+   "passa": false
+  },
+  {
+   "nome": "infilati",
+   "valore": 0,
+   "livello": "avviso",
+   "passa": true
+  },
+  {
+   "nome": "pezzi_staccati",
+   "valore": 0,
+   "livello": "avviso",
+   "passa": true
+  },
+  {
+   "nome": "quota_quad",
+   "valore": 1.0,
+   "livello": "avviso",
+   "passa": true
+  },
+  {
+   "nome": "ventagli",
+   "valore": 34,
+   "livello": "avviso",
+   "passa": false
+  },
+  {
+   "nome": "facce_stirate",
+   "valore": 41,
+   "livello": "avviso",
+   "passa": false
+  },
+  {
+   "nome": "spigoli_lunghi",
+   "valore": 4,
+   "livello": "avviso",
+   "passa": false
+  },
+  {
+   "nome": "bocche_aperte",
+   "valore": 1,
+   "livello": "avviso",
+   "passa": false
+  },
+  {
+   "nome": "normali_incoerenti",
+   "valore": 0,
+   "livello": "avviso",
+   "passa": true
+  }
+ ],
+ "da_guardare": [
+  {
+   "cosa": "si attraversa",
+   "dove_m": [
+    -5.921,
+    9.634,
+    0.741
+   ],
+   "quanti": 5
+  },
+  {
+   "cosa": "si attraversa",
+   "dove_m": [
+    -5.019,
+    8.344,
+    2.459
+   ],
+   "quanti": 5
+  },
+  {
+   "cosa": "si attraversa",
+   "dove_m": [
+    -5.957,
+    10.377,
+    0.182
+   ],
+   "quanti": 4
+  },
+  {
+   "cosa": "si attraversa",
+   "dove_m": [
+    -4.906,
+    8.234,
+    2.425
+   ],
+   "quanti": 4
+  },
+  {
+   "cosa": "si attraversa",
+   "dove_m": [
+    -6.33,
+    9.539,
+    1.58
+   ],
+   "quanti": 2
+  },
+  {
+   "cosa": "si attraversa",
+   "dove_m": [
+    -6.653,
+    9.14,
+    1.61
+   ],
+   "quanti": 2
+  },
+  {
+   "cosa": "si attraversa",
+   "dove_m": [
+    -3.89,
+    9.583,
+    0.072
+   ],
+   "quanti": 2
+  },
+  {
+   "cosa": "si attraversa",
+   "dove_m": [
+    -2.573,
+    8.695,
+    1.814
+   ],
+   "quanti": 2
+  },
+  {
+   "cosa": "si attraversa",
+   "dove_m": [
+    -6.026,
+    9.748,
+    0.766
+   ],
+   "quanti": 1
+  },
+  {
+   "cosa": "si attraversa",
+   "dove_m": [
+    -6.352,
+    9.555,
+    1.501
+   ],
+   "quanti": 1
+  },
+  {
+   "cosa": "bocca aperta r=3061 mm",
+   "dove_m": [
+    -4.975,
+    9.034,
+    -0.191
+   ],
+   "quanti": 356
+  },
+  {
+   "cosa": "ventaglio",
+   "dove_m": [
+    -7.034,
+    10.111,
+    0.638
+   ],
+   "quanti": 1
+  },
+  {
+   "cosa": "ventaglio",
+   "dove_m": [
+    -3.455,
+    7.62,
+    1.597
+   ],
+   "quanti": 1
+  },
+  {
+   "cosa": "ventaglio",
+   "dove_m": [
+    -4.038,
+    9.927,
+    0.325
+   ],
+   "quanti": 1
+  },
+  {
+   "cosa": "ventaglio",
+   "dove_m": [
+    -4.34,
+    9.949,
+    0.364
+   ],
+   "quanti": 1
+  },
+  {
+   "cosa": "ventaglio",
+   "dove_m": [
+    -4.163,
+    9.811,
+    0.045
+   ],
+   "quanti": 1
+  },
+  {
+   "cosa": "ventaglio",
+   "dove_m": [
+    -3.997,
+    9.671,
+    0.079
+   ],
+   "quanti": 1
+  },
+  {
+   "cosa": "ventaglio",
+   "dove_m": [
+    -3.786,
+    9.585,
+    0.097
+   ],
+   "quanti": 1
+  },
+  {
+   "cosa": "ventaglio",
+   "dove_m": [
+    -4.724,
+    9.195,
+    2.254
+   ],
+   "quanti": 1
+  },
+  {
+   "cosa": "ventaglio",
+   "dove_m": [
+    -4.654,
+    8.994,
+    2.16
+   ],
+   "quanti": 1
+  }
+ ],
+ "fogli": {
+  "8x3": "08_test/cancelli/roccia_bilico/controllo_pezzo/SM_RocciaMezza_1_8x3.png",
+  "primi_piani": "08_test/cancelli/roccia_bilico/controllo_pezzo/SM_RocciaMezza_1_primi_piani.png"
+ }
+}

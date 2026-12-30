@@ -65,7 +65,8 @@ void AAnimale::BeginPlay()
 		if (!S) { UE_LOG(LogTemp, Error, TEXT("DamnCactus: a %s manca l'animazione %s"), *N, *A.Clip.ToString()); bTutte = false; }
 		Clip.Add(A.Clip, S);
 	}
-	if (!bTutte) { ClipIncontro = NAME_None; SetActorTickEnabled(false); return; }	// senza movimenti resta in posa e non vende
+	bVende = !ClipIncontro.IsNone();
+	if (!bTutte) { ClipIncontro = NAME_None; SetActorTickEnabled(false); return; }	// senza movimenti (nel repository pubblico) resta in posa, ma vende lo stesso
 	if (!ClipIncontro.IsNone())
 	{
 		UAnimSequence* S = LoadObject<UAnimSequence>(nullptr, *FString::Printf(TEXT("/Game/DamnCactus/%s/A_%s_%s.A_%s_%s"), *N, *N, *ClipIncontro.ToString(), *N, *ClipIncontro.ToString()));
@@ -173,7 +174,7 @@ void AAnimale::Vai(FTransform& Q, int32 I, float Da, float A) const
 
 bool AAnimale::PuoIncontrare(const FVector& Da) const
 {
-	return !ClipIncontro.IsNone() && !bIncontro && FVector::Dist2D(Da, GetActorLocation()) < Raggio && FVector::DotProduct((Da - GetActorLocation()).GetSafeNormal2D(), GetActorForwardVector()) > 0.25f;
+	return bVende && !bIncontro && FVector::Dist2D(Da, GetActorLocation()) < Raggio && FVector::DotProduct((Da - GetActorLocation()).GetSafeNormal2D(), GetActorForwardVector()) > 0.25f;
 }
 
 bool AAnimale::Incontra()

@@ -2,6 +2,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Scaffale.h"
 #include "Widgets/SLeafWidget.h"
 
 class ADetenuto;
@@ -19,4 +20,5 @@ public:
 
 private:
 	TWeakObjectPtr<ADetenuto> Detenuto;
+	mutable FMemoriaScaffale Memoria;	// i pennelli; le immagini le tiene ADetenuto
 };

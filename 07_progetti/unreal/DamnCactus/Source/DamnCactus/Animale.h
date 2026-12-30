@@ -57,6 +57,7 @@ public:
 	UPROPERTY(EditAnywhere, Category="Incontro") float Raggio = 320.f;
 	/** Quanta parte dello sguardo verso chi gioca fa ogni osso */
 	UPROPERTY(EditAnywhere, Category="Incontro") TMap<FName, float> Sguardo;
+	bool bVende = false;		// ha una bottega, anche se i movimenti mancano
 	bool PuoIncontrare(const FVector& Da) const;
 	bool Incontra();
 

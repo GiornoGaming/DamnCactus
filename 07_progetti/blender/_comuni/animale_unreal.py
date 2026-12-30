@@ -36,7 +36,7 @@ for n,c in J["clip"].items():
 json.dump(d,open(f"{MOD}/{C}.json","w"),indent=1)
 bpy.ops.wm.save_as_mainfile(filepath=f"{L}/{C}_unreal_v001.blend")
 for s,t in(("BaseColor","BC"),("ORM","ORM")): shutil.copyfile(f"{L}/texture/T_{NOME}_{s}.png",f"{TEX}/T_{NOME}_{t}.png")
-for x in("Pezzi_BC","Pezzi_ORM"):
+for x in("Pezzi_BC","Pezzi_ORM","Pelo"):
     if os.path.exists(f"{L}/texture/T_{NOME}_{x}.png"): shutil.copyfile(f"{L}/texture/T_{NOME}_{x}.png",f"{TEX}/T_{NOME}_{x}.png")      # i pezzetti a colore unico
 i=bpy.data.images.load(f"{L}/texture/T_{NOME}_Normal_GL.png",check_existing=False); i.colorspace_settings.name="Non-Color"; w,h=i.size; p=np.empty(w*h*4,"f4"); i.pixels.foreach_get(p); p=p.reshape(h,w,4); p[...,1]=1-p[...,1]
 o=bpy.data.images.new("_n",w,h,alpha=False); o.colorspace_settings.name="Non-Color"; o.pixels.foreach_set(p.ravel()); o.filepath_raw=f"{TEX}/T_{NOME}_N.png"; o.file_format="PNG"; o.save()

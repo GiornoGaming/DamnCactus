@@ -1,0 +1,198 @@
+{
+ "nome": "Setaccio",
+ "lavoro": "setaccio_v001",
+ "tipo": "prop",
+ "altezza_m": 0.522,
+ "px_cima": 0,
+ "px_terra": 522,
+ "px_asse": 261,
+ "px_immagine": 585,
+ "dettaglio_gioco": 0.9,
+ "risoluzione": 2048,
+ "davanti_mm": 0,
+ "immagini": {},
+ "classi": [
+  {
+   "nome": "Legno",
+   "tipo": "legno",
+   "colore": [
+    170,
+    122,
+    78
+   ],
+   "roughness": 0.7,
+   "sporco": 0.5,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.4,
+     0.19,
+     0.075
+    ],
+    "metallo": 0,
+    "rough": 0.7
+   }
+  },
+  {
+   "nome": "Ferro",
+   "tipo": "metallo",
+   "colore": [
+    128,
+    116,
+    108
+   ],
+   "roughness": 0.45,
+   "sporco": 0.6,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.22,
+     0.18,
+     0.15
+    ],
+    "metallo": 0.7,
+    "rough": 0.45
+   }
+  },
+  {
+   "nome": "Rete",
+   "tipo": "metallo",
+   "colore": [
+    176,
+    168,
+    162
+   ],
+   "roughness": 0.38,
+   "sporco": 0.5,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.43,
+     0.39,
+     0.36
+    ],
+    "metallo": 0.8,
+    "rough": 0.38
+   }
+  },
+  {
+   "nome": "Nastro",
+   "tipo": "gomma",
+   "colore": [
+    158,
+    158,
+    160
+   ],
+   "roughness": 0.34,
+   "sporco": 0.35,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.349,
+     0.349,
+     0.359
+    ],
+    "metallo": 0.3,
+    "rough": 0.3
+   }
+  },
+  {
+   "nome": "Cuoio",
+   "tipo": "legno",
+   "colore": [
+    112,
+    66,
+    40
+   ],
+   "roughness": 0.7,
+   "sporco": 0.5,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.16,
+     0.055,
+     0.022
+    ],
+    "metallo": 0,
+    "rough": 0.7
+   }
+  }
+ ],
+ "cuciture_gradi": {},
+ "graffi": 0,
+ "scheggiature": 0,
+ "bordi_fitti": true,
+ "seme": 41,
+ "primi_piani": [
+  {
+   "nome": "tre_quarti",
+   "occhio": [
+    -0.75,
+    -1.3,
+    0.6
+   ],
+   "mira": [
+    0,
+    0,
+    0.27
+   ],
+   "lente": 75
+  },
+  {
+   "nome": "giunta",
+   "occhio": [
+    0.3,
+    -0.5,
+    0.62
+   ],
+   "mira": [
+    0.1,
+    0,
+    0.42
+   ],
+   "lente": 60
+  },
+  {
+   "nome": "manico",
+   "occhio": [
+    -0.25,
+    -0.5,
+    0.25
+   ],
+   "mira": [
+    0,
+    0,
+    0.12
+   ],
+   "lente": 60
+  },
+  {
+   "nome": "rotto",
+   "occhio": [
+    0.05,
+    -0.5,
+    0.4
+   ],
+   "mira": [
+    0.04,
+    0,
+    0.32
+   ],
+   "lente": 60
+  },
+  {
+   "nome": "dietro",
+   "occhio": [
+    0.6,
+    1.1,
+    0.5
+   ],
+   "mira": [
+    0,
+    0,
+    0.3
+   ],
+   "lente": 75
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "_nota": "Due righe per oggetto, massimo 40 battute l'una: cartellino sopra la barra quando l'oggetto e' scelto alla macchinetta (richiesta dell'utente, 2026-12-30). Fatti presi da GDD.md: se cambia la', cambia qui.",
+ "testi": {
+  "cannuccia": [
+   "Infilala in un rametto pulito e bevi.",
+   "Nel pezzo tagliato ne esce il doppio."
+  ],
+  "borraccia": [
+   "Tieni da parte 2 litri d'acqua.",
+   "Bevi con F, o paga il venditore."
+  ],
+  "sacchetto": [
+   "Raccogli da terra 12 spine alla volta.",
+   "A mani nude sono solo 4."
+  ],
+  "setaccio": [
+   "Raccogli 50 spine alla volta.",
+   "La sabbia passa, le spine restano."
+  ],
+  "rastrello": [
+   "Raccogli 250 spine in un colpo.",
+   "Per quando a terra ce n'è un tappeto."
+  ],
+  "pinzette": [
+   "Afferri anche le spine scure del tronco.",
+   "Il cerchio perdona di più."
+  ],
+  "pettine": [
+   "Togli più spine in fila, una per dente.",
+   "Un rilascio a ritmo per ognuna."
+  ],
+  "nastro": [
+   "Tieni premuto e aderisce alla pala.",
+   "Rilascia: strappa tutto insieme."
+  ],
+  "pinza": [
+   "Per i cactus che si muovono.",
+   "Tieni la presa mentre ti scappano."
+  ],
+  "rullo": [
+   "Rotola e le spine si incollano.",
+   "Fai in fretta: la colla si secca."
+  ],
+  "rasoio": [
+   "Una passata lunga lungo la costa.",
+   "Resta sulla linea fino in fondo."
+  ],
+  "epilatore": [
+   "Fa da solo, tu dosi la pressione.",
+   "Poca non prende, troppa lo inceppa."
+  ],
+  "decespugliatore": [
+   "Oscilla e falcia le spine a file.",
+   "Rilascia alla fine di ogni passata."
+  ],
+  "aspiraspine": [
+   "Aspira tutte le spine intorno.",
+   "Scarica la pressione o si intasa."
+  ],
+  "coltellino": [
+   "Taglia rametti e pale già puliti.",
+   "Un taglio solo, seguendo il segno."
+  ],
+  "sega": [
+   "Taglia i bracci e i fusti più grossi.",
+   "Avanti e indietro, a ritmo."
+  ],
+  "motosega": [
+   "Abbatte i saguari.",
+   "Tieni premuto e reggi la spinta."
+  ]
+ }
+}
