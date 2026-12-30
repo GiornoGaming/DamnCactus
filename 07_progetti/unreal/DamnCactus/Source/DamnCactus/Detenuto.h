@@ -52,6 +52,11 @@ struct FSpinaInVolo
 	FVector Vel = FVector::ZeroVector;
 	FRotator Giro = FRotator::ZeroRotator;
 	bool bFerma = false;
+	// solo le spine tolte: quanto vale e per quante conta (zero = un pezzo rotto, che non si raccoglie)
+	int32 Valore = 0, Conta = 0;
+	bool bPresa = false;			// sta andando nella mano
+	float Eta = 0.f;
+	FVector Da = FVector::ZeroVector;
 };
 
 /** Goccia d'acqua che schizza dal rametto */
@@ -89,6 +94,25 @@ public:
 	int64 Contate = 0;				// spine della pena, gia' depositate
 	int64 Tasca = 0, TascaPena = 0;	// spine non ancora depositate: quanto valgono, e quante sono
 	int64 Monete = 0;				// depositate e ancora da spendere
+	// Raccolta.cpp: le spine cadono a terra e contano solo quando si raccolgono; addosso ce ne sta un tanto
+	int32 Contenitore = 0;			// 0 = tasche, poi gilet, marsupio, zaino, zaino grande
+	int32 Capienza() const;
+	int32 Spazio() const { return FMath::Max<int64>(0, Capienza() - TascaPena); }
+	int64 ATerra(bool bValore) const;
+	bool bRaccoglie = false;		// si sta tenendo premuto
+	float FaseRaccolta = 0.f;		// da 0 a 1, una manciata
+	float PienoEta = 99.f;			// secondi da quando si e' provato a raccogliere col contenitore pieno
+	bool bLontane = false;			// si guardano spine a terra, ma troppo in la'
+	int32 DaRaccogliere() const { return Mirate.Num(); }
+	int32 LivelloRaccolta() const;
+	// Bottega.cpp: la riserva d'acqua, in litri, e la schermata del venditore
+	bool bBorraccia = false;
+	float Riserva = 0.f;
+	float RiservaMassima() const { return bBorraccia ? 2.f : 0.f; }
+	bool bBottega = false;
+	int32 VoceBottega = 1;
+	FString ConsiglioBottega() const;
+	static FString Litri(float L);
 	int32 Cannucce = 0;				// compresa quella in mano
 	bool bComprato = false;			// la prima costa meno e si vende da sola
 	static constexpr int32 MaxCannucce = 10;
@@ -124,6 +148,17 @@ public:
 	int32 Bevute = 0;
 	EPaglia Paglia = EPaglia::Tasca;
 	bool PagliaPronta() const;
+	// Sete.cpp: sotto Assetato l'affanno, a zero si trema e la vista va e viene, poi si sviene
+	static constexpr float Assetato = 0.25f;
+	float Affanno = 0.f;			// da 0 a 1: respiro e colori spenti
+	float Tremore = 0.f;			// da 0 a 1: la mano, e con lei il cerchio
+	float Annebbia = 0.f;			// da 0 a 1: i bordi neri che vanno e vengono
+	float Svenuto = -1.f;			// secondi da quando e' caduto; negativo = sveglio
+	int64 PersoSvenendo = 0;
+	int32 Svenimenti = 0;
+	bool Sveglio() const { return Svenuto < 0.f; }
+	float RestaDaSveglio() const;	// 1 = appena a secco, 0 = sviene
+	float Palpebre() const;
 
 	float Cura = 0.f;				// 1 = la mano e' alzata davanti agli occhi mentre esplori
 
@@ -185,9 +220,26 @@ private:
 	float DaParte = 0.f;			// 1 = davanti alla macchinetta la mano si leva di mezzo
 	float InTasca = 0.f;			// 1 = la mano e' scesa fuori dallo schermo, a prendere o posare la cannuccia
 	int32 Sorsi = 0;
+	float AcquaPrima = 1.f;			// al fotogramma prima: serve a dire una volta sola che hai sete
+	float GiroTempo = 0.f, GiroOnda1 = 0.f, GiroOnda2 = 0.f, GiroSinghiozzo = 0.f, GiroMezzo = 0.1f;	// il cerchio irregolare a gola secca
+	float TempoSecco = 0.f, Fiato = 0.f, Battito = 0.f;
 	UPROPERTY() TObjectPtr<UStaticMeshComponent> Pinz;		// il tallone; i bracci sono figli
 	UPROPERTY() TObjectPtr<UStaticMeshComponent> PinzBraccio[2];
 	UPROPERTY() TObjectPtr<UStaticMeshComponent> FraLeDita2;	// la seconda spina, presa insieme alla prima
+	int32 ValoreDita[2] = {}, ValePresa[2] = {};	// quanto valgono le due fra le dita, e quelle appena tolte
+	// la raccolta da terra: sacchetto, setaccio e rastrello hanno i numeri 1, 2 e 3 (Raccolta.h)
+	UPROPERTY() TArray<TObjectPtr<USceneComponent>> ArneseVisto;
+	TArray<TWeakObjectPtr<UStaticMeshComponent>> Mirate, Accese;
+	int32 Scorta[4] = {};
+	float UsiArnese[4] = {};
+	bool bArneseComprato[4] = {};
+	static constexpr int32 MaxArnesi = 4;		// quello in uso e tre ricambi
+	int32 ArneseOra = 0, Manciate = 0;
+	int64 Raccolte = 0;
+	bool bAfferrato = false;
+	float Chino = 0.f, Sporge = 0.f, ArneseSu = 0.f;
+	FVector Bersaglio0 = FVector::ZeroVector, ArneseDove = FVector::ZeroVector;
+	FVector2D CursorePrima = FVector2D::ZeroVector;
 	int32 Seconda = INDEX_NONE;		// l'altra spina presa dallo stesso gesto
 	float UsiPinz = 0.f;			// gesti che restano a quelle in mano
 	float Morsa = 0.f;			// 0 = bracci aperti, 1 = chiusi sulla spina
@@ -274,6 +326,15 @@ private:
 	void PulisciPerProva();
 	void MuoviPaglia(float Dt);
 	float Bevuto() const;
+	// Sete.cpp
+	class AMacchinetta* MacchinaPiuVicina() const;
+	float Caduta() const;
+	void MuoviSete(float Dt);
+	void Imbroglia(float Dura);	// a inizio gesto: sceglie a caso come andra' storto
+	float Inceppo(float Dt);	// quanto corre il cerchio adesso: 1 = regolare
+	void Sviene();
+	void Rinviene(float Dt);
+	void AutoSete(float Dt);
 	// Pinzette.cpp: la barra e le pinzette
 	void FaiPinzette();
 	void Tasti();
@@ -295,6 +356,30 @@ private:
 	void ConsumaPinz(bool bPerfetta);
 	void CadonoPinz();
 	void AutoPinzette(float Dt);
+	// Raccolta.cpp
+	void FaiArnesi();
+	void PostoRaccolta();
+	void MiraTerra();
+	void AccendiMirate();
+	bool Raccogli(float Dt);
+	void Afferra();
+	void FineRaccolta();
+	void DicePieno();
+	FVector DoveFinisce() const;
+	FVector PuntoGuardato() const;
+	bool VolaInMano(FSpinaInVolo& V, float Dt);
+	void ManoRaccolta(const FTransform& Occhio, FVector& Dove, FQuat& Giro, float& Veloce) const;
+	bool ManoRaccoglie() const { return bRaccoglie && !bPinz && LivelloRaccolta() == 0; }
+	void MuoviArnese(float Dt);
+	void Chinati(FVector& Dove, FQuat& Guarda, float Dt);
+	void Spargi(int32 N, const FVector& Dove, float Raggio);
+	void AutoRaccolta(float Dt);
+	// Bottega.cpp
+	void Ingoia(float Quanto);
+	void BeviRiserva();
+	void ApriBottega();
+	void ChiudiBottega();
+	void Bottega(float Dt);
 	// Commercio.cpp
 	int32 PrezzoDi(const FString& Oggetto) const;
 	bool PienoDi(const FString& Oggetto) const;
@@ -326,6 +411,8 @@ private:
 	// Prova automatica (-ProvaAuto): usa le stesse funzioni del giocatore, fa le foto e scrive l'esito
 	bool bAuto = false, bAutoGiu = false, bAutoGiuPrima = false;
 	bool bAutoPinz = false;			// -ProvaPinzette (Pinzette.cpp)
+	bool bAutoSete = false;			// -ProvaSete (Sete.cpp)
+	bool bAutoRaccolta = false;		// -ProvaRaccolta (Raccolta.cpp)
 	int32 AutoTolte = 0;
 	float AutoUsi = 0.f, AutoMonete = 0.f;
 	bool bAutoMacchina = false, bAutoE = false, bAutoFuori = false;	// -ProvaMacchinetta: deposito, acquisto, rottura (Commercio.cpp)

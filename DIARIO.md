@@ -2,6 +2,14 @@
 
 Cosa è successo, in ordine di data, la più recente in alto. Qui va la cronaca; lo stato di oggi sta in `STATO.md`, i motivi delle scelte in `00_design/DECISIONI.md`. Non si legge di default. Crediti e soldi spesi vanno solo in `00_design/COSTI.csv`, mai qui: il diario è pubblico (`../_docs/PUBBLICAZIONE.md`).
 
+## 2026-12-30
+- Sesta diretta. L'utente gioca la versione della quinta: per il momento va bene, si va avanti.
+- Sete con i malus, in tre gradini: affanno e colori spenti, poi mano che trema e vista che si chiude col respiro, infine lo svenimento. Si perdono le spine in tasca e ci si risveglia di traverso davanti alla macchinetta. Quattro suoni segnaposto nuovi: respiro, cuore, caduta, risveglio. Prova automatica a schermo: nessun errore, 59 secondi.
+- Due aggiunte dell'utente: a gola secca anche il cerchio diventa irregolare, e ogni puntura toglie acqua. Il primo singhiozzo del cerchio, nei conti, faceva sbagliare metà delle spine piccole e medie: ora c'è solo dove resta il tempo di riprendersi.
+- Raccolta delle spine, richiesta dall'utente: ciò che si toglie resta a terra e conta solo raccogliendolo, addosso ce ne sta un massimo. Tre attrezzi nuovi alla macchinetta, quattro contenitori dal venditore pagati in acqua, borraccia in vendita. Nella prima prova le spine cadute erano al limite della portata e la mano pareva piccola: ora ci si sporge verso di loro. Se si guardano spine lontane il clic non porta più sul cactus.
+- Provando la versione pubblica: senza i suoi movimenti, che non si possono ridistribuire, il venditore non vendeva. Ora resta fermo ma la sua bottega si apre.
+- Rocce del deserto: Megascans ora è tutta gratuita, si prova a partire da lì. La prima versione rifatta da noi perdeva il dettaglio e sembrava a bassa risoluzione; l'utente chiede una via di mezzo e fra quattro versioni sceglie la terza, a metà strada. Ne esce una regola di stile: ambiente quasi vero, cartoon ciò che si tocca o si muove. Roccia in bilico portata in Unreal, nella vetrina. Le altre rocce si preparano alla prossima diretta.
+
 ## 2026-12-29
 - Quinta diretta. L'utente porta le regole su acqua e attrezzi: la cannuccia è il primo acquisto, una riserva d'acqua che cresce con i recipienti, attrezzi che si rompono e si ricomprano. Conti rifatti simulando tre tipi di giocatore: al primo giro chi è alle prime armi restava a secco e spendeva quasi il 20% a ricomprare; corretti i prezzi, nessuno resta a secco e si spende al massimo il 12%.
 - Macchinetta nel deserto: si versano le spine, si compra la prima cannuccia, si beve una volta e si rompe. Vista nella prova: la mano copriva la vetrina e un avviso finiva sopra i numeri; corretti tutti e due.

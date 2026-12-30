@@ -28,6 +28,7 @@ struct FUscito
 	GENERATED_BODY()
 	UPROPERTY() TObjectPtr<USceneComponent> Corpo = nullptr;
 	float Eta = 0.f, Scala = 1.f, Ventaglio = 0.f, Lontano = 62.f;
+	FVector Da = FVector::ZeroVector;	// rispetto alla macchinetta
 };
 
 /** Un posto della vetrina */
@@ -118,6 +119,9 @@ private:
 	USceneComponent* Fai(const FMerce& M);
 	void Scritta(TArray<TObjectPtr<UTextRenderComponent>>& Dove, const FString& T, FVector P, float Maiuscole, FColor C, float Allinea, float Largo);
 	void Cambia(TArray<TObjectPtr<UTextRenderComponent>>& Dove, int32 I, const FString& T, float Largo);
+	/** La rastrelliera di fianco, provvisoria: i tre attrezzi per raccogliere non stanno nei quattordici posti del modello */
+	void FaiRastrelliera();
+	bool Appeso(int32 I) const { return Merci.IsValidIndex(I) && Merci[I].Dove.X < -60.f; }
 	void MuoviMerce();
 	void MuoviUsciti(float Dt);
 };

@@ -49,6 +49,13 @@ public:
 	/** Sete: quanti secondi dura una borraccia piena, e quanta ne ridà un sorso (0.3 = quasi un terzo) */
 	UPROPERTY(config, EditAnywhere, Category="Sete") float DurataSete = 400.f;
 	UPROPERTY(config, EditAnywhere, Category="Sete") float Sorso = 0.3f;
+	/** Ogni puntura toglie un po' d'acqua: 0.04 = 16 secondi in meno, con l'acqua che ne dura 400 */
+	UPROPERTY(config, EditAnywhere, Category="Sete") float AcquaPerPuntura = 0.04f;
+	/** A secco: quanti secondi prima di svenire, e quanta acqua resta al risveglio (0.5 = mezza) */
+	UPROPERTY(config, EditAnywhere, Category="Sete") float TempoSvenire = 60.f;
+	UPROPERTY(config, EditAnywhere, Category="Sete") float AcquaRisveglio = 0.5f;
+	/** A secco il cerchio non corre piu' regolare: 0 = come sempre, 1 = un giocatore medio sbaglia una o due volte su dieci in piu', 2 = il doppio */
+	UPROPERTY(config, EditAnywhere, Category="Sete") float CerchioIrregolare = 1.f;
 	/** La cannuccia: secondi per il giro intero e larghezza della zona buona */
 	UPROPERTY(config, EditAnywhere, Category="Sete") float TempoCannuccia = 1.5f;
 	UPROPERTY(config, EditAnywhere, Category="Sete") float ZonaCannuccia = 0.2f;
@@ -65,6 +72,11 @@ public:
 	UPROPERTY(config, EditAnywhere, Category="Attrezzi") float UsiPinzette = 250.f;
 	UPROPERTY(config, EditAnywhere, Category="Attrezzi") float ZonaPinzette = 1.6f;
 	UPROPERTY(config, EditAnywhere, Category="Attrezzi") float SpinePinzette = 2.f;
+
+	/** Raccolta da terra: quante ne stanno nelle tasche, quante per manciata a mani nude, secondi per manciata */
+	UPROPERTY(config, EditAnywhere, Category="Raccolta") float CapienzaTasche = 60.f;
+	UPROPERTY(config, EditAnywhere, Category="Raccolta") float ManciataMani = 4.f;
+	UPROPERTY(config, EditAnywhere, Category="Raccolta") float TempoRaccolta = 0.7f;
 
 	/** Lunghezza delle spine in centimetri */
 	UPROPERTY(config, EditAnywhere, Category="Aspetto") float LunghezzaPiccola = 5.f;

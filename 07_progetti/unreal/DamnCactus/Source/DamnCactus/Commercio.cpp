@@ -3,6 +3,7 @@
 #include "Detenuto.h"
 #include "Macchinetta.h"
 #include "ParametriSpina.h"
+#include "Raccolta.h"
 #include "Camera/CameraComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "EngineUtils.h"
@@ -23,13 +24,24 @@ void ADetenuto::InTascaSpine(int32 Valore)
 	if (!bComprato && Monete + Era < P->Prezzo(false) && Monete + Tasca >= P->Prezzo(false)) Dice(TEXT("Bastano per una cannuccia: portale alla macchinetta"));
 }
 
-/** Pungendosi cadono dalla tasca */
+/** Pungendosi si perdono: prima quelle che si hanno addosso, poi quelle a terra, che spariscono nella sabbia */
 int64 ADetenuto::PerdiSpine(int32 Quanto)
 {
 	const int64 Perse = FMath::Min<int64>(Tasca, Quanto);
 	Tasca -= Perse;
 	TascaPena = FMath::Min(TascaPena, Tasca);
-	return Perse;
+	int64 Resto = Quanto - Perse;
+	for (int32 I = InVolo.Num() - 1; I >= 0 && Resto > 0; --I)
+	{
+		FSpinaInVolo& V = InVolo[I];
+		if (!V.Mesh || V.Conta <= 0 || V.bPresa) continue;
+		const int32 Via = FMath::Min<int64>(V.Valore, Resto);
+		Resto -= Via;
+		if ((V.Valore -= Via) > 0) continue;
+		V.Mesh->DestroyComponent();
+		InVolo.RemoveAt(I);
+	}
+	return Quanto - Resto;
 }
 
 int32 ADetenuto::Prezzo() const { return GetDefault<UParametriSpina>()->Prezzo(bComprato); }
@@ -72,18 +84,25 @@ void ADetenuto::ScegliMerce(int32 I)
 	Macchina->Scegli(I);
 }
 
-/** Per ora nel gioco funzionano le cannucce e le pinzette */
-bool ADetenuto::InVendita(int32 I) const { return Macchina.IsValid() && Macchina->Merci.IsValidIndex(I) && (Macchina->Merci[I].Oggetto == TEXT("cannuccia") || Macchina->Merci[I].Oggetto == TEXT("pinzette")); }
+/** Per ora nel gioco funzionano cannucce, pinzette, borraccia e gli attrezzi per raccogliere */
+bool ADetenuto::InVendita(int32 I) const
+{
+	if (!Macchina.IsValid() || !Macchina->Merci.IsValidIndex(I)) return false;
+	const FString& O = Macchina->Merci[I].Oggetto;
+	return O == TEXT("cannuccia") || O == TEXT("pinzette") || O == TEXT("borraccia") || Raccolta::Quale(O) > 0;
+}
 
 FString ADetenuto::InVetrina() const { return Macchina.IsValid() && Macchina->Merci.IsValidIndex(Merce) ? Macchina->Merci[Merce].Oggetto : FString(); }
 
 int32 ADetenuto::PrezzoDi(const FString& O) const
 {
 	const UParametriSpina* P = GetDefault<UParametriSpina>();
+	if (O == TEXT("borraccia")) return 60;
+	if (const int32 L = Raccolta::Quale(O)) return bArneseComprato[L] ? Raccolta::Arnese(L).Ricambio : Raccolta::Arnese(L).Prezzo;
 	return O == TEXT("pinzette") ? FMath::Max(1, FMath::RoundToInt(bPinzComprate ? P->RicambioPinzette : P->PrezzoPinzette)) : Prezzo();
 }
 
-bool ADetenuto::PienoDi(const FString& O) const { return O == TEXT("pinzette") ? Pinzette >= MaxPinzette : TascaPiena(); }
+bool ADetenuto::PienoDi(const FString& O) const { if (const int32 L = Raccolta::Quale(O)) return Scorta[L] >= MaxArnesi; return O == TEXT("borraccia") ? bBorraccia : O == TEXT("pinzette") ? Pinzette >= MaxPinzette : TascaPiena(); }
 
 FString ADetenuto::ConsiglioMenu() const
 {
@@ -92,8 +111,11 @@ FString ADetenuto::ConsiglioMenu() const
 	if (!InVendita(Merce)) return TEXT("Non è ancora in vendita");
 	const FString O = InVetrina();
 	const bool bPinze = O == TEXT("pinzette");
-	if (PienoDi(O)) return bPinze ? TEXT("Hai già tre ricambi in tasca") : TEXT("Hai già la tasca piena di cannucce");
+	const int32 L = Raccolta::Quale(O);
+	if (PienoDi(O)) return O == TEXT("borraccia") ? TEXT("Ce l'hai già: dura per sempre") : bPinze || L ? TEXT("Hai già tre ricambi in tasca") : TEXT("Hai già la tasca piena di cannucce");
 	if (Monete < PrezzoDi(O)) return FString::Printf(TEXT("Te ne mancano %lld"), PrezzoDi(O) - Monete);
+	if (O == TEXT("borraccia")) return TEXT("Tiene due litri: ci finisce l'acqua che bevi in più, e il venditore si paga con quella");
+	if (L) return bArneseComprato[L] ? FString(TEXT("Un ricambio: lo prendi da solo quando l'altro si rompe")) : FString::Printf(TEXT("Raccoglie da terra %d spine per volta: a mani nude sono %d"), Raccolta::Arnese(L).Presa, FMath::RoundToInt(GetDefault<UParametriSpina>()->ManciataMani));
 	if (bPinze) return bPinzComprate ? TEXT("Un ricambio: lo prendi da solo quando le altre si rompono") : TEXT("Due spine per volta, anche quelle scure del tronco");
 	return bComprato ? FString::Printf(TEXT("%d cannucce di carta"), Confezione()) : FString(TEXT("Una cannuccia di carta: serve per bere dal cactus"));
 }
@@ -106,6 +128,7 @@ void ADetenuto::Menu(float Dt)
 	M->Soldi(Monete);
 	if (const int32 I = M->Merci.IndexOfByPredicate([](const FMerce& X) { return X.Oggetto == TEXT("cannuccia"); }); I >= 0) M->Etichetta(I, bComprato ? TEXT("CANNUCCE") : TEXT("CANNUCCIA"), Prezzo());
 	if (const int32 I = M->Merci.IndexOfByPredicate([](const FMerce& X) { return X.Oggetto == TEXT("pinzette"); }); I >= 0) M->Etichetta(I, TEXT("PINZETTE"), PrezzoDi(TEXT("pinzette")));
+	for (int32 I = 0; I < M->Merci.Num(); ++I) if (const int32 L = Raccolta::Quale(M->Merci[I].Oggetto)) M->Etichetta(I, Raccolta::Arnese(L).Etichetta, PrezzoDi(M->Merci[I].Oggetto));
 	if (AppenaPremuto(EKeys::RightMouseButton) || AppenaPremuto(EKeys::Q) || AppenaPremuto(EKeys::Escape)) { ChiudiMenu(); return; }
 	if (VistaMenu < 0.85f) return;	// la camera sta ancora arrivando
 
@@ -137,6 +160,19 @@ void ADetenuto::Compra()
 	{
 		// il perche' e' gia' scritto sotto la vetrina
 		Suona(TEXT("presto"), 0.6f, 0.8f);
+		return;
+	}
+	if (const int32 L = Raccolta::Quale(O); L || O == TEXT("borraccia"))
+	{
+		Monete -= PrezzoDi(O);
+		M->Soldi(Monete);
+		M->Vendi(Merce, 1);
+		Suona(TEXT("macchina"), 1.f);
+		if (!L) { bBorraccia = true; Dice(TEXT("Borraccia! Quando bevi oltre la sete si riempie. F per berne un sorso")); return; }
+		if (Scorta[L]++ == 0) UsiArnese[L] = Raccolta::Arnese(L).Usi;
+		Dice(bArneseComprato[L] ? FString::Printf(TEXT("Un ricambio in tasca: %d in tutto"), Scorta[L]) : FString::Printf(TEXT("%s! Esce da solo: guarda le spine a terra e tieni premuto"), Raccolta::Arnese(L).Etichetta));
+		bArneseComprato[L] = true;
+		PostoRaccolta();
 		return;
 	}
 	if (O == TEXT("pinzette"))
@@ -253,19 +289,19 @@ void ADetenuto::AutoMacchina(float Dt)
 		if (AutoTempo < 1.f) break;
 		if (!bAutoVisto) { bAutoVisto = true; Verifica(Macchina.IsValid(), TEXT("davanti la macchinetta si puo' usare")); Foto(TEXT("02_davanti")); bAutoE = true; AutoFila = AutoColpo = 0; break; }
 		if (AutoTempo < 2.4f) break;
-		if (AutoFila == 0) { AutoFila = 1; Verifica(bMenu && VistaMenu > 0.99f && M->Merci.Num() == 14, FString::Printf(TEXT("E apre la vetrina: %d oggetti in vendita"), M->Merci.Num())); Foto(TEXT("03_vetrina")); AutoFilaTempo = 0.f; break; }
+		if (AutoFila == 0) { AutoFila = 1; Verifica(bMenu && VistaMenu > 0.99f && M->Merci.Num() == 17, FString::Printf(TEXT("E apre la vetrina: %d oggetti in vendita"), M->Merci.Num())); Foto(TEXT("03_vetrina")); AutoFilaTempo = 0.f; break; }
 		if ((AutoFilaTempo += Dt) < 0.14f) break;
-		if (AutoFila <= 42)
+		if (AutoFila <= 51)
 		{
 			// tre tempi per ogni posto: ci si va sopra, si preme, si controlla
-			const int32 I = 13 - (AutoFila - 1) / 3, F = (AutoFila - 1) % 3;
+			const int32 I = 16 - (AutoFila - 1) / 3, F = (AutoFila - 1) % 3;
 			if (F == 0) Tocca(I); else if (F == 1) bAutoGiu = true; else { bAutoGiu = false; AutoColpo += Merce == I ? 1 : 0; if (I == 5) Foto(TEXT("04_scelta_sega")); if (I == 10) Foto(TEXT("04_scelta_motosega")); }
 			++AutoFila; AutoFilaTempo = F == 2 && (I == 5 || I == 10) ? -0.8f : 0.f;
 			break;
 		}
-		if (AutoFila == 43) { ++AutoFila; Verifica(AutoColpo == 14, FString::Printf(TEXT("col mouse si scelgono tutti: %d su 14"), AutoColpo)); ScegliMerce(5); bAutoE = true; break; }
-		if (AutoFila == 44) { ++AutoFila; Verifica(Cannucce == 0 && Monete == 0 && !M->Occupata(), TEXT("col lucchetto non si compra")); ScegliMerce(0); AutoFilaTempo = 0.f; bAutoE = true; break; }
-		if (AutoFila == 45) { ++AutoFila; Verifica(Monete == 0 && Cannucce == 0 && Contate == 0, TEXT("senza spine non si compra")); Verifica(M->Accanto(0, 1, 0) == 1 && M->Accanto(2, 0, 1) == 7 && M->Accanto(13, 0, -1) == 9 && M->Accanto(0, 0, -1) == 0, TEXT("con i tasti si passa al posto accanto e al ripiano sotto")); bAutoFuori = true; break; }
+		if (AutoFila == 52) { ++AutoFila; Verifica(AutoColpo == 17, FString::Printf(TEXT("col mouse si scelgono tutti: %d su 17"), AutoColpo)); ScegliMerce(5); bAutoE = true; break; }
+		if (AutoFila == 53) { ++AutoFila; Verifica(Cannucce == 0 && Monete == 0 && !M->Occupata(), TEXT("col lucchetto non si compra")); ScegliMerce(0); AutoFilaTempo = 0.f; bAutoE = true; break; }
+		if (AutoFila == 54) { ++AutoFila; Verifica(Monete == 0 && Cannucce == 0 && Contate == 0, TEXT("senza spine non si compra")); Verifica(M->Accanto(0, 1, 0) == 1 && M->Accanto(2, 0, 1) == 7 && M->Accanto(13, 0, -1) == 9 && M->Accanto(0, 0, -1) == 0 && M->Accanto(0, -1, 0) == 14 && M->Accanto(14, 1, 0) == 0 && M->Accanto(14, 0, 1) == 15, TEXT("con i tasti si passa al posto accanto e al ripiano sotto")); bAutoFuori = true; break; }
 		if (AutoTempo < 13.f) break;
 		Verifica(!bMenu && VistaMenu <= 0.f, TEXT("col tasto destro si esce e la camera torna"));
 		Avanti();

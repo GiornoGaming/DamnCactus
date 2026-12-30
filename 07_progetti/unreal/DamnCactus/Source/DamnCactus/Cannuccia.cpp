@@ -1,4 +1,4 @@
-// La sete e la cannuccia: su un rametto pulito la mano la tira fuori, la infila dove prima c'era una spina e beve.
+// La cannuccia: su un rametto pulito la mano la tira fuori, la infila dove prima c'era una spina e beve.
 // La cannuccia sta ferma fra le dita (presa_cannuccia.py): per farla entrare dritta gira la camera, non il polso.
 #include "Detenuto.h"
 #include "ParametriSpina.h"
@@ -130,11 +130,12 @@ void ADetenuto::Infila(float Dt)
 	{
 		if (!bInCoda || !PagliaPronta() || Attesa > 0.f || !Inquadrata()) return;
 		bInCoda = false; bPreme = true; bBucata = false; Riempito = 0.f;
+		Imbroglia(GetDefault<UParametriSpina>()->TempoCannuccia);
 		if (Tensione) { Tensione->SetPitchMultiplier(0.6f); Tensione->Play(); }
 		return;
 	}
 	const FVector N = Cactus->Normale(S);
-	Riempito = FMath::Min(1.f, Riempito + Dt / GetDefault<UParametriSpina>()->TempoCannuccia * (Riempito < Cede ? 0.8f : 1.25f));
+	Riempito = FMath::Min(1.f, Riempito + Dt / GetDefault<UParametriSpina>()->TempoCannuccia * (Riempito < Cede ? 0.8f : 1.25f) * Inceppo(Dt));
 	if (Tensione) Tensione->SetPitchMultiplier(Riempito < Cede ? 0.6f + 0.7f * Riempito : 0.75f + 0.5f * Riempito);
 	if (Riempito < Cede) Cactus->Tendi(S.Base, -N, 0.9f * FMath::Clamp((Riempito - Tocca) / (Cede - Tocca), 0.f, 1.f));
 	else
@@ -201,7 +202,7 @@ void ADetenuto::Bevi(float Dt)
 		if (Sorsi < 3 && TempoPaglia >= InBocca + Fra * Sorsi)
 		{
 			++Sorsi;
-			AcquaMeta = FMath::Min(1.f, AcquaMeta + Bevuta / 3.f);
+			Ingoia(Bevuta / 3.f);	// quello che avanza va nella borraccia
 			Suona(TEXT("sorso"), 1.f, 0.94f + 0.05f * Sorsi);
 			if (Sorsi == 3) { ++Bevute; Schizza(S.Base, Cactus->Normale(S), 2); }
 		}
@@ -254,15 +255,9 @@ void ADetenuto::Pulito()
 	Dice(Cannucce == 0 ? TEXT("Rametto pulito! Per bere serve una cannuccia: comprala alla macchinetta") : Bevute == 0 ? TEXT("Rametto pulito! Tieni premuto per infilare la cannuccia, rilascia sulla zona accesa e bevi") : TEXT("Rametto pulito! Adesso si beve"));
 }
 
-/** Tira fuori la cannuccia quando c'e' da bere, la rimette via quando si torna alle spine. E la sete, che scende piano */
+/** Tira fuori la cannuccia quando c'e' da bere, la rimette via quando si torna alle spine */
 void ADetenuto::MuoviPaglia(float Dt)
 {
-	const float Era = AcquaMeta;
-	AcquaMeta = FMath::Max(0.f, AcquaMeta - Dt / FMath::Max(10.f, GetDefault<UParametriSpina>()->DurataSete));
-	Acqua = FMath::FInterpTo(Acqua, AcquaMeta, Dt, 7.f);
-	if (Era > 0.25f && AcquaMeta <= 0.25f && Paglia == EPaglia::Tasca) Dice(TEXT("Hai sete: pulisci un rametto e bevi"));
-	if (Era > 0.f && AcquaMeta <= 0.f) Dice(TEXT("Gola secca: la mano trema"));
-
 	if (Paglia == EPaglia::Beve || Paglia == EPaglia::Sfila) return;
 	const bool bServe = Cannucce > 0 && !bRotta && bLavora && !bMano && Cactus.IsValid() && Cactus->DaBere(Zona) && Miscela > 0.5f;
 	const float Passo = Dt / 0.26f;

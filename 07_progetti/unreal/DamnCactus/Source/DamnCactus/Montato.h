@@ -28,6 +28,8 @@ struct FPezzoMontato
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Pezzo") float Gradi = 0.f;
 	/** Centimetri a fondo corsa */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Pezzo") FVector Corsa = FVector::ZeroVector;
+	/** Solo per le forme provvisorie fatte di blocchi: il colore. Trasparente = il materiale del modello */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Pezzo") FLinearColor Tinta = FLinearColor(0.f, 0.f, 0.f, 0.f);
 	/** Parti del periodo: comincia ad aprirsi, e' aperto, comincia a chiudersi, e' chiuso */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Pezzo") FVector4 Tempi = FVector4(0.15, 0.40, 0.60, 0.85);
 };

@@ -114,4 +114,52 @@ z = 0.0
 for i in range(len(d)):
     t = i / SR; z += (random.uniform(-1, 1) - z) * 0.5; d[i] += 0.3 * z * math.exp(-abs(t - 0.12) * 16)
 scrivi("rotta", d, 0.8)
+# respiro: affannato, a bocca aperta. Dentro stretto e chiaro, fuori piu' largo e scuro
+def fiato(pezzi, s, picco, nome):      # pezzi = (inizio, durata, volume, chiarezza)
+    d = [0.0] * int(SR * s)
+    for da, quanto, g, chiaro in pezzi:
+        a = b = c = 0.0
+        for i in durata(quanto):
+            u = i / (SR * quanto); e = math.sin(math.pi * u ** 0.7) ** 1.5
+            k = chiaro * (0.7 + 0.5 * e)
+            a += (random.uniform(-1, 1) - a) * k; b += (a - b) * k; c += (b - c) * 0.03
+            j = i + int(SR * da)
+            if j < len(d): d[j] += g * e * (b - c) * (1 + 0.12 * seno(31, i / SR))
+    scrivi(nome, d, picco)
+fiato(((0.0, 0.75, 0.8, 0.34), (0.95, 1.0, 1.0, 0.20)), 2.05, 0.45, "respiro")
+# cuore: due colpi sordi
+d = [0.0] * int(SR * 0.5)
+for a, g, f in ((0.0, 1.0, 58), (0.19, 0.65, 48)):
+    for i in durata(0.28):
+        j = i + int(SR * a); t = i / SR
+        if j < len(d): d[j] += g * math.sin(2 * math.pi * f * t * (1 + 0.5 * math.exp(-t * 40))) * math.exp(-t * 17) * min(1, t / 0.006)
+scrivi("cuore", d, 0.8)
+# svieni: un fischio nelle orecchie che cala, il corpo che cade nella sabbia
+d, f, z = [], 0.0, 0.0
+for i in durata(2.6):
+    t = i / SR; f += 2 * math.pi * (2400 * math.exp(-t * 0.9) + 90) / SR; z += (random.uniform(-1, 1) - z) * 0.10
+    x = 0.16 * math.sin(f) * min(1, t / 0.3) * max(0.0, 1 - t / 2.4) + 0.22 * seno(55, t) * min(1, t / 0.5) * max(0.0, 1 - t / 2.6)
+    if t > 1.45: u = t - 1.45; x += 1.0 * seno(64, u) * math.exp(-u * 13) + 2.2 * z * math.exp(-u * 9)
+    d.append(x)
+scrivi("svieni", d, 0.8)
+# risveglio: una boccata d'aria di colpo, poi si butta fuori
+fiato(((0.0, 0.55, 1.0, 0.45), (0.7, 1.1, 0.7, 0.18)), 1.9, 0.6, "risveglio")
+# raccogli: la mano che gratta la sabbia, poi le spine che si toccano fra loro
+d = [0.0] * int(SR * 0.42); z = y = 0.0
+for i in range(len(d)):
+    t = i / SR; x = random.uniform(-1, 1); z += (x - z) * 0.35; y += (z - y) * 0.06
+    d[i] += 0.9 * (z - y) * math.sin(math.pi * min(1, t / 0.30)) ** 1.6 * (0.75 + 0.25 * seno(27, t))
+for a in (0.13, 0.17, 0.20, 0.24, 0.29):
+    n = random.uniform(2300, 3600)
+    for i in durata(0.05):
+        j = i + int(SR * a); t = i / SR
+        if j < len(d): d[j] += 0.30 * seno(n, t) * math.exp(-t * 130)
+scrivi("raccogli", d, 0.6)
+# pieno: due colpetti sordi di stoffa, in giu'
+d = [0.0] * int(SR * 0.34)
+for a, n in ((0.0, 230), (0.12, 170)):
+    for i in durata(0.16):
+        j = i + int(SR * a); t = i / SR
+        if j < len(d): d[j] += seno(n, t) * math.exp(-t * 34) + 0.35 * random.uniform(-1, 1) * math.exp(-t * 120)
+scrivi("pieno", d, 0.6)
 print("suoni in", FUORI)

@@ -72,6 +72,32 @@ Sei condannato a togliere un milione di spine nel deserto, una alla volta, a man
 | Sega | 3 e 4, bracci e fusti | Avanti e indietro a ritmo |
 | Motosega | 5, saguari | Si tiene premuto e si regge la spinta finché il fusto cade |
 
+### Raccolta e capienza
+**Deciso dall'utente (2026-12-30).** Nel prototipo c'è; i numeri sono di Claude, da provare.
+1. Le spine tolte cadono a terra e non contano finché non si raccolgono. Lo farà anche l'aiutante armadillo.
+2. Si raccolgono guardandole e tenendo premuto il tasto sinistro. Prima a mani nude, poi con tre attrezzi venduti dalla macchinetta: sacchetto, setaccio, rastrello.
+3. Addosso ce ne sta un massimo, come l'acqua. Per portarne di più si comprano dal venditore, con l'acqua, gilet, marsupio, zaino e zaino grande. Si vedono solo nell'interfaccia: non si modellano.
+
+| Per raccogliere | Spine per manciata | Prezzo in spine | Ricambio | Dura |
+|---|---|---|---|---|
+| Mani nude | 4 | — | — | sempre |
+| Sacchetto | 12 | 50 | 10 | 200 manciate |
+| Setaccio | 50 | 600 | 60 | 200 manciate |
+| Rastrello | 250 | 3.000 | 250 | 200 manciate |
+
+| Contenitore | Spine addosso | Prezzo in acqua |
+|---|---|---|
+| Tasche | 60 | — |
+| Gilet | 250 | 1 l |
+| Marsupio | 1.200 | 4 l |
+| Zaino | 6.000 | 12 l |
+| Zaino grande | 50.000 | 25 l |
+
+- I contenitori si comprano in ordine. La borraccia tiene 2 litri, quindi da sola arriva al gilet: per gli altri serve un recipiente più grande.
+- Gli attrezzi per raccogliere occupano un posto solo nella barra ed escono da soli: si usa sempre il migliore.
+- Il premio delle perfette resta attaccato alla spina: a terra vale già quanto varrà in tasca. La capienza conta le spine, non il valore.
+- Pungendosi si perdono prima le spine addosso, poi quelle a terra. Svenendo si perdono solo quelle addosso.
+
 ### Acqua e riserva
 **Deciso dall'utente (2026-12-29)**
 1. Il corpo ha un minimo e un massimo. Ciò che si beve oltre il massimo va nella riserva.
@@ -93,6 +119,21 @@ Sei condannato a togliere un milione di spine nel deserto, una alla volta, a man
 | 3 | 0,25 | 1,5 l | 4 l | Tanica | 40 l | 1.200 |
 | 4 | 0,3 | 5 l | 15 l | Cisterna | 200 l | 9.000 |
 | 5 | 0,4 | 8 l | 30 l | Cisterna | 200 l | — |
+
+### Sete e svenimento
+Decisi dall'utente i malus fino allo svenimento (2026-12-29) e i tre gradini (2026-12-30). Nel prototipo ci sono; i numeri si cambiano con Tab.
+
+| Acqua | Cosa succede |
+|---|---|
+| Sotto un quarto | Respiro pesante e colori che si spengono: è solo un avviso, la mano è ferma |
+| A zero | La mano trema, il cerchio corre irregolare e ogni tanto fa sbagliare, la zona buona si stringe al 70%, i bordi dello schermo si chiudono e si riaprono con il respiro. Attorno alla goccia un anello rosso si accorcia |
+| A zero da un minuto | Si sviene: buio, si perdono le spine in tasca, ci si risveglia alla macchinetta più vicina con mezza acqua |
+
+- Il clic risponde sempre, fino allo svenimento. La camera non ondeggia, per chi ha il mal di mare.
+- **Cerchio irregolare** (richiesta dell'utente, 2026-12-30): rallenta e accelera, trema con la mano e sulle spine medie e grandi ha un singhiozzo all'inizio. In media dura come sempre. L'effetto cresce avvicinandosi allo svenimento. Quando si beve è dimezzato; sulla propria mano non c'è.
+- **Ogni puntura toglie acqua** (richiesta dell'utente, 2026-12-30): 4%, circa 16 secondi. A secco non accorcia il tempo che resta.
+- Non si sviene mai a metà di un gesto, mentre si beve o davanti alla vetrina: lì il tempo si ferma o aspetta.
+- Restano le spine già versate, le monete, gli attrezzi, le cannucce e le spine piantate nella mano.
 
 ### Attrezzi che si consumano
 **Deciso dall'utente (2026-12-29)**
@@ -141,8 +182,8 @@ Sei condannato a togliere un milione di spine nel deserto, una alla volta, a man
 ### Appunti della quinta diretta
 **Deciso dall'utente (2026-12-29).** Dove il resto del documento dice altro, vale questo elenco.
 1. Gli attrezzi si comprano solo alla macchinetta.
-2. Il venditore vende due cose: ciò che chiama un aiutante per qualche minuto (un fischietto per il picchio, un cibo per il cinghiale) e ciò che tiene lontani i pericoli (trappola per serpenti, DDT per le formiche). Questi oggetti non si modellano e non si prendono in mano: si scelgono nella sua schermata e si usano da soli.
-3. La sete ha i suoi malus, fino allo svenimento.
+2. Il venditore vende due cose: ciò che chiama un aiutante per qualche minuto (un fischietto per il picchio, un cibo per il cinghiale) e ciò che tiene lontani i pericoli (trappola per serpenti, DDT per le formiche). Questi oggetti non si modellano e non si prendono in mano: si scelgono nella sua schermata e si usano da soli. *Dal 2026-12-30 vende anche i contenitori per le spine, e la schermata c'è:* vedi "Raccolta e capienza".
+3. La sete ha i suoi malus, fino allo svenimento. *Nel prototipo c'è:* vedi "Sete e svenimento".
 4. Al cactus, se il mouse resta fermo, si passa da soli alla spina sotto, lungo la costa; finita una costa si va a quella accanto. Se si muove il mouse la spina si sceglie a mano. Vale anche sul tronco, dove le spine più basse, vicino a terra, non si prendono.
 5. In basso c'è una barra con cinque posti, tasti da 1 a 5, con la durata sopra ogni oggetto. Poi un inventario intero. *Nel prototipo la barra c'è:* gli oggetti prendono i posti nell'ordine in cui si comprano, lo stesso numero premuto di nuovo torna a mani nude, la cannuccia esce da sola.
 6. Bonus e malus vanno resi più chiari.
@@ -173,7 +214,7 @@ Ogni zona ha sempre le stesse cose: un cactus, due attrezzi per spinare, uno da 
 
 ### Potenziamenti
 Tre famiglie; il prossimo passo di ognuna è sempre in vendita. Gli aiutanti partono dalla zona 2: nella 1 il loro posto cambia ogni giorno come gli altri.
-- **Tu:** sacca (tiene sempre circa 5 minuti di lavoro), calli (allargano la zona utile di ogni attrezzo), cannucce (carta, pieghevole, metallo, tubo da giardino, pompa) e recipienti (borraccia, secchio, tanica, cisterna).
+- **Tu:** contenitore per le spine (gilet, marsupio, zaino, zaino grande: vedi "Raccolta e capienza"), calli (allargano la zona utile di ogni attrezzo), cannucce (carta, pieghevole, metallo, tubo da giardino, pompa) e recipienti (borraccia, secchio, tanica, cisterna).
 - **Attrezzi:** una fila sola, da spinare e da taglio insieme: pinzette, coltellino, pettine, nastro, pinza, sega, rullo, rasoio, epilatore, decespugliatore, motosega, aspiraspine. Ogni attrezzo per spinare rende il doppio del precedente.
 - **Aiutanti:** picchio (becca le spine), armadillo (le porta alla macchinetta al posto tuo), cinghiale (strappa le foglie, le spacca e le mette nei recipienti). Ogni specie raddoppia a 10 e a 25.
 

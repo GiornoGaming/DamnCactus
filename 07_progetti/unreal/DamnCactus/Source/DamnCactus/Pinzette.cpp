@@ -3,6 +3,7 @@
 #include "Detenuto.h"
 #include "Macchinetta.h"
 #include "ParametriSpina.h"
+#include "Raccolta.h"
 #include "Camera/CameraComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -33,19 +34,20 @@ void ADetenuto::FaiPinzette()
 	PinzBraccio[0] = Pezzo(TEXT("SM_Pinzette_BraccioDx"), Pinz, FTransform(Cerniera));
 	PinzBraccio[1] = Pezzo(TEXT("SM_Pinzette_BraccioSx"), Pinz, FTransform(FVector(-Cerniera.X, 0, Cerniera.Z)));
 	Pinz->SetVisibility(false, true);
-	for (const FString& N : { NomePinz, NomePaglia })
+	for (const FString& N : { NomePinz, NomePaglia, FString(TEXT("sacchetto")), FString(TEXT("setaccio")), FString(TEXT("rastrello")), FString(TEXT("borraccia")), FString(TEXT("tasche")), FString(TEXT("gilet")), FString(TEXT("marsupio")), FString(TEXT("zaino")), FString(TEXT("zaino_grande")) })
 		if (UTexture2D* T = LoadObject<UTexture2D>(nullptr, *FString::Printf(TEXT("/Game/DamnCactus/Interfaccia/T_Icona_%s.T_Icona_%s"), *N, *N), nullptr, LOAD_NoWarn | LOAD_Quiet)) Figurine.Add(N, T);
 		else UE_LOG(LogTemp, Error, TEXT("DamnCactus: manca la figurina %s"), *N);
 }
 
 // ---------------------------------------------------------------- la barra
 
-int32 ADetenuto::Quanti(const FString& O) const { return O == NomePaglia ? Cannucce : O == NomePinz ? Pinzette : 0; }
+int32 ADetenuto::Quanti(const FString& O) const { return O == NomePaglia ? Cannucce : O == NomePinz ? Pinzette : Raccolta::Quale(O) ? Scorta[Raccolta::Quale(O)] : 0; }
 
 float ADetenuto::DurataDi(const FString& O) const
 {
 	if (Quanti(O) <= 0) return 0.f;
 	if (O == NomePaglia) return Durata();
+	if (const int32 L = Raccolta::Quale(O)) return FMath::Clamp(UsiArnese[L] / Raccolta::Arnese(L).Usi, 0.f, 1.f);
 	return bPinzRotte ? 0.f : FMath::Clamp(UsiPinz / FMath::Max(1.f, GetDefault<UParametriSpina>()->UsiPinzette), 0.f, 1.f);
 }
 
@@ -69,10 +71,11 @@ void ADetenuto::Tasti()
 /** Lo stesso numero un'altra volta: si torna a mani nude */
 void ADetenuto::ScegliPosto(int32 N)
 {
-	if (bPreme || bMenu || Paglia == EPaglia::Beve || Paglia == EPaglia::Sfila) return;
+	if (bPreme || bMenu || bBottega || bRaccoglie || Paglia == EPaglia::Beve || Paglia == EPaglia::Sfila) return;
 	if (!Barra.IsValidIndex(N - 1)) { Suona(TEXT("presto"), 0.4f, 1.2f); return; }
 	const FString& O = Barra[N - 1];
 	if (O == NomePaglia) { Dice(Cannucce > 0 ? TEXT("La cannuccia esce da sola, quando un rametto è pulito") : TEXT("Cannucce finite: si comprano alla macchinetta")); return; }
+	if (Raccolta::Quale(O)) { Dice(Quanti(O) > 0 ? TEXT("Esce da solo: guarda le spine a terra e tieni premuto") : TEXT("Finito: il ricambio si compra alla macchinetta")); return; }
 	if (Quanti(O) == 0) { Dice(FString::Printf(TEXT("Pinzette finite: alla macchinetta il ricambio costa %d spine"), PrezzoDi(O))); Suona(TEXT("presto"), 0.6f, 0.8f); return; }
 	InUso = InUso == N ? 0 : N;
 	VistaPer = INDEX_NONE;
@@ -97,7 +100,7 @@ bool ADetenuto::MuoviPinzette(float Dt, bool bPaglia)
 	const float Passo = Dt / 0.26f;
 	const bool bOccupata = bPreme || FraLeDita;
 	if (bPinz && bPinzRotte && !bOccupata && Pinz->IsVisible()) CadonoPinz();
-	const bool bVuole = VuolePinz() && !bPaglia && !bMano && Paglia == EPaglia::Tasca && !bPinzRotte;
+	const bool bVuole = VuolePinz() && !bRaccoglie && !bPaglia && !bMano && Paglia == EPaglia::Tasca && !bPinzRotte;
 	if (!bPinz)
 	{
 		if (!bVuole) return false;
@@ -244,6 +247,7 @@ void ADetenuto::StaccaSeconda()
 {
 	if (!bPinz || !Cactus.IsValid() || !Cactus->Spine.IsValidIndex(Seconda)) { Seconda = INDEX_NONE; return; }
 	Getta();
+	ValoreDita[1] = ValePresa[1];
 	FSpina& S = Cactus->Spine[Seconda];
 	Colora(S, false);
 	const FTransform W = S.Mesh->GetComponentTransform();

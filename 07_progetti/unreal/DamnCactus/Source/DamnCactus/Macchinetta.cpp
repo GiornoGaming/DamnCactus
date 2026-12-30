@@ -1,11 +1,13 @@
 #include "Macchinetta.h"
 #include "CactusProva.h"
+#include "Raccolta.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Components/PointLightComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Components/TextRenderComponent.h"
 #include "Engine/StaticMesh.h"
 #include "Kismet/GameplayStatics.h"
+#include "Materials/MaterialInstanceDynamic.h"
 
 namespace
 {
@@ -49,9 +51,58 @@ USceneComponent* AMacchinetta::Fai(const FMerce& M)
 		C->SetRelativeTransform(P.Posto);
 		C->SetCollisionProfileName(TEXT("NoCollision"));
 		C->RegisterComponent();
+		if (P.Tinta.A > 0.f)
+		{
+			C->SetMaterial(0, LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/DamnCactus/Materiali/M_Blocco.M_Blocco")));
+			if (UMaterialInstanceDynamic* D = C->CreateAndSetMaterialInstanceDynamic(0)) D->SetVectorParameterValue(TEXT("Color"), P.Tinta);
+		}
 		Fatti.Add(C);
 	}
 	return R;
+}
+
+void AMacchinetta::FaiRastrelliera()
+{
+	if (Merci.Num() == 0 || Merci.ContainsByPredicate([](const FMerce& M) { return Raccolta::Quale(M.Oggetto) > 0; })) return;
+	const float X = -77.f, Largo = 26.f, Alti[] = { 149.f, 126.f, 103.f };
+	FMerce Asse;
+	auto Uno = [&Asse](const TCHAR* Forma, FVector Dove, FVector Cm, FLinearColor C)
+	{
+		FPezzoMontato P;
+		P.Mesh = LoadObject<UStaticMesh>(nullptr, *FString::Printf(TEXT("/Engine/BasicShapes/%s.%s"), Forma, Forma));
+		P.Posto = FTransform(FQuat::Identity, Dove, Cm / 100.0);
+		P.Tinta = C;
+		Asse.Pezzi.Add(P);
+	};
+	const FLinearColor Legno(0.16f, 0.08f, 0.035f), Ferro(0.10f, 0.10f, 0.11f), Latta(0.62f, 0.55f, 0.40f);
+	Uno(TEXT("Cube"), FVector(X, 30.f, 131.f), FVector(Largo + 2.f, 2.f, 72.f), Legno);
+	Uno(TEXT("Cube"), FVector(-63.f, 28.f, 150.f), FVector(8.f, 1.f, 3.f), Ferro);	// le due staffe che la tengono al fianco
+	Uno(TEXT("Cube"), FVector(-63.f, 28.f, 108.f), FVector(8.f, 1.f, 3.f), Ferro);
+	// grandezza in vetrina e verso: si vedono di faccia
+	const float Grandi[] = { 0.50f, 0.37f, 0.112f };
+	const FRotator Giri[] = { FRotator::ZeroRotator, FRotator(0.f, 0.f, 90.f), FRotator(-24.f, 0.f, 0.f) };
+	const FVector Centri[] = { FVector(0, 0, 2), FVector(9, 0, 0), FVector(0, 0, 68) };
+	for (int32 L = 1; L < Raccolta::Arnesi; ++L)
+	{
+		const FArnese& A = Raccolta::Arnese(L);
+		const float Z = Alti[L - 1];
+		Uno(TEXT("Cube"), FVector(X, 37.6f, Z - 2.75f), FVector(Largo - 3.f, 0.8f, 5.6f), Latta);
+		Uno(TEXT("Cube"), FVector(X, 34.f, Z - 2.75f), FVector(3.f, 7.f, 2.f), Ferro);
+		Uno(TEXT("Cube"), FVector(X, 33.f, Z + 15.6f), FVector(1.2f, 7.f, 1.2f), Ferro);
+		FMerce M;
+		M.Oggetto = A.Nome;
+		M.Nome = A.Etichetta;
+		M.Prezzo = A.Prezzo;
+		M.bLibera = true;
+		M.Tacche = 10;
+		M.Dove = FVector(X, Z, Largo);
+		M.Pezzi = Raccolta::Blocchi(L);
+		const float S = Grandi[L - 1];
+		const FQuat R = L == 3 ? Giri[2].Quaternion() * FRotator(0.f, 90.f, 0.f).Quaternion() : Giri[L - 1].Quaternion();
+		M.Posto = FTransform(R, FVector(X, 37.5f, Z + 8.2f) - R.RotateVector(Centri[L - 1] * S), FVector(S));
+		Merci.Add(M);
+	}
+	Fai(Asse);
 }
 
 /** Allinea: 0.5 = al centro, 1 = finisce li'. Maiuscole = altezza delle lettere in centimetri */
@@ -109,14 +160,16 @@ void AMacchinetta::BeginPlay()
 		C->RegisterComponent();
 		return C;
 	};
+	FaiRastrelliera();
 	for (const FMerce& M : Merci)
 	{
 		const float X = M.Dove.X, Z = M.Dove.Y, L = M.Dove.Z, K = L > 15.f ? 1.18f : 1.f;
-		Spirali.Add(Copia(Spira, FVector(X, 35.f, Z + 5.5f * K), K));
+		const bool bAppeso = X < -60.f;
+		Spirali.Add(bAppeso ? nullptr : Copia(Spira, FVector(X, 35.f, Z + 5.5f * K), K));
 		if (!M.bLibera) Copia(Chiuso, FVector(X + L * 0.5f - 1.1f, 39.4f, Z - 3.05f), 0.82f);
 		Esposti.Add(Fai(M));
 		Rialzo.Add(0.f);
-		Scritta(Nomi, M.Nome, FVector(X, 38.52f, Z - 1.9f), 1.35f, Inchiostro, 0.5f, L - 4.f);
+		Scritta(Nomi, M.Nome, FVector(X, bAppeso ? 38.15f : 38.52f, Z - 1.9f), 1.35f, Inchiostro, 0.5f, L - 4.f);
 		Scritta(Prezzi, Migliaia(M.Prezzo), FVector(X + (L > 15.f ? 2.f : 1.3f), 38.52f, Z - 3.85f), 1.4f, Rossa, 1.f, 0.f);
 	}
 	for (int32 I = 0; I < 11; ++I) Tacche.Add(Copia(Tacca, FVector(30.2f + 2.2f * I, 44.7f, 136.f), 1.f));
@@ -183,14 +236,19 @@ FVector AMacchinetta::DaToccare(int32 I) const
 int32 AMacchinetta::Accanto(int32 I, int32 Lato, int32 Giu) const
 {
 	if (!Merci.IsValidIndex(I)) return 0;
-	if (Lato) return (I + Lato + Merci.Num()) % Merci.Num();
-	// il ripiano piu' vicino in quella direzione, poi il posto piu' vicino di lato
 	int32 Meglio = I;
 	float D = BIG_NUMBER;
+	if (Lato)
+	{
+		// sullo stesso ripiano, poi si va a capo
+		for (int32 K = 0; K < Merci.Num(); ++K) if (const float X = (Merci[K].Dove.X - Merci[I].Dove.X) * Lato; X > 1.f && X < D && FMath::Abs(Merci[K].Dove.Y - Merci[I].Dove.Y) < 12.3f) { D = X; Meglio = K; }
+		return Meglio != I ? Meglio : (I + Lato + Merci.Num()) % Merci.Num();
+	}
+	// il ripiano piu' vicino in quella direzione, poi il posto piu' vicino di lato
 	for (int32 K = 0; K < Merci.Num(); ++K)
 	{
-		const float Z = (Merci[I].Dove.Y - Merci[K].Dove.Y) * Giu, Q = Z * 10.f + FMath::Abs(Merci[K].Dove.X - Merci[I].Dove.X);
-		if (Z > 1.f && Q < D) { D = Q; Meglio = K; }
+		const float Z = (Merci[I].Dove.Y - Merci[K].Dove.Y) * Giu, Q = Z * 10.f + 4.f * FMath::Abs(Merci[K].Dove.X - Merci[I].Dove.X);
+		if (Z > 12.3f && Q < D) { D = Q; Meglio = K; }
 	}
 	return Meglio;
 }
@@ -283,7 +341,7 @@ void AMacchinetta::Muovi()
 	if (!HasActorBegunPlay() && Esposti.Num() == 0) return;
 	for (int32 I = 0; I < Cifre; ++I) Gira(Rullo[I], RulloOra[I]);
 	Gira(Manovella, 360.f * Morbido(Girata / 0.9f));
-	Gira(Cassetto, 55.f * (Morbido((Vendita - Apre) / 0.14f) - Morbido((Vendita - 2.05f) / 0.35f)));
+	Gira(Cassetto, Appeso(Venduto) ? 0.f : 55.f * (Morbido((Vendita - Apre) / 0.14f) - Morbido((Vendita - 2.05f) / 0.35f)));
 	if (Corpi.IsValidIndex(Pulsante)) Corpi[Pulsante]->SetRelativeLocation(Pezzi[Pulsante].Posto.GetLocation() - FVector(0.f, 0.9f * (Morbido(Premuto / 0.07f) - Morbido((Premuto - 0.13f) / 0.16f)), 0.f));
 	MuoviMerce();
 }
@@ -299,7 +357,8 @@ void AMacchinetta::MuoviMerce()
 		if (I == Venduto && Vendita < Pronto)
 		{
 			const float Passo = Bordo - T.GetLocation().Y;
-			if (Vendita < Fuori)
+			if (Appeso(I) && Vendita < Fuori) T.AddToTranslation(FVector(0.f, 7.f, 3.f) * Morbido((Vendita - Apre) / (Fuori - Apre)));	// si stacca dal gancio
+			else if (Vendita < Fuori)
 			{
 				const float K = Morbido((Vendita - Parte) / (Cade - Parte)), G = FMath::Max(0.f, Vendita - Cade), Giu = 490.f * G * G;
 				Giri = K;
@@ -328,7 +387,7 @@ void AMacchinetta::MuoviMerce()
 		}
 		Esposti[I]->SetRelativeTransform(T);
 		Esposti[I]->SetVisibility(bVisto, true);
-		Spirali[I]->SetRelativeRotation(FQuat(FVector::YAxisVector, -UE_TWO_PI * Giri));
+		if (Spirali[I]) Spirali[I]->SetRelativeRotation(FQuat(FVector::YAxisVector, -UE_TWO_PI * Giri));
 	}
 }
 
@@ -369,6 +428,7 @@ void AMacchinetta::Tick(float Dt)
 			U.Ventaglio = I - (DaUscire - 1) * 0.5f;
 			U.Lontano = FMath::Max(62.f, 2.1f * B.GetSize().GetMax());
 			U.Eta = -0.04f * I;
+			U.Da = Appeso(Venduto) ? FVector(M.Dove.X, 44.f, M.Dove.Y + 9.f) : Uscita;
 			Usciti.Add(U);
 		}
 	}
@@ -405,7 +465,7 @@ void AMacchinetta::MuoviUsciti(float Dt)
 	{
 		U.Eta += Dt;
 		const float E = FMath::Max(0.f, U.Eta), K = Morbido(E / Viene), Q = Morbido((E - Viene - Mostra) / Via);
-		const FVector Da = GetActorTransform().TransformPosition(Uscita), Mezzo = GetActorTransform().TransformPosition(Uscita + FVector(0.f, 45.f, 4.f));
+		const FVector Da = GetActorTransform().TransformPosition(U.Da), Mezzo = GetActorTransform().TransformPosition(U.Da + FVector(0.f, 45.f, 4.f));
 		const FVector Mostrato = Occhio + Guarda.RotateVector(FVector(U.Lontano, 3.2f * U.Ventaglio, -1.f - 0.35f * U.Ventaglio * U.Ventaglio));
 		const FVector P = FMath::Lerp(FMath::Lerp(Da, Mezzo, K), FMath::Lerp(Mezzo, Mostrato, K), K);
 		// cresce mentre esce, un filo oltre il vero, e si assesta

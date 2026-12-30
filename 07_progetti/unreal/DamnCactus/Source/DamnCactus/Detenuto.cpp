@@ -66,7 +66,8 @@ void ADetenuto::BeginPlay()
 	FaiMano();
 	FaiCannuccia();
 	FaiPinzette();
-	for (const TCHAR* N : { TEXT("tensione"), TEXT("giusta"), TEXT("perfetta"), TEXT("presto"), TEXT("strappo"), TEXT("pulito"), TEXT("serie"), TEXT("buca"), TEXT("sorso"), TEXT("vuoto"), TEXT("piega"), TEXT("versa"), TEXT("macchina"), TEXT("rotta"), TEXT("scegli") })
+	FaiArnesi();
+	for (const TCHAR* N : { TEXT("tensione"), TEXT("giusta"), TEXT("perfetta"), TEXT("presto"), TEXT("strappo"), TEXT("pulito"), TEXT("serie"), TEXT("buca"), TEXT("sorso"), TEXT("vuoto"), TEXT("piega"), TEXT("versa"), TEXT("macchina"), TEXT("rotta"), TEXT("scegli"), TEXT("respiro"), TEXT("cuore"), TEXT("svieni"), TEXT("risveglio"), TEXT("raccogli"), TEXT("pieno") })
 	{
 		const FString Percorso = FString::Printf(TEXT("/Game/DamnCactus/Audio/S_%s.S_%s"), N, N);
 		if (USoundBase* S = LoadObject<USoundBase>(nullptr, *Percorso, nullptr, LOAD_NoWarn | LOAD_Quiet)) Suoni.Add(N, S);
@@ -88,10 +89,12 @@ void ADetenuto::BeginPlay()
 	bAutoOzio = FParse::Param(FCommandLine::Get(), TEXT("ProvaOzio"));
 	bAutoMacchina = FParse::Param(FCommandLine::Get(), TEXT("ProvaMacchinetta"));
 	bAutoPinz = FParse::Param(FCommandLine::Get(), TEXT("ProvaPinzette"));
-	bAuto = bAutoOzio || bAutoMacchina || bAutoPinz || FParse::Param(FCommandLine::Get(), TEXT("ProvaAuto"));
+	bAutoSete = FParse::Param(FCommandLine::Get(), TEXT("ProvaSete"));
+	bAutoRaccolta = FParse::Param(FCommandLine::Get(), TEXT("ProvaRaccolta"));
+	bAuto = bAutoOzio || bAutoMacchina || bAutoPinz || bAutoSete || bAutoRaccolta || FParse::Param(FCommandLine::Get(), TEXT("ProvaAuto"));
 	// -ProvaBassa: cactus nani, con le spine vicino a terra, per vedere se la mano si alza dalla sabbia
 	if (bAuto && FParse::Param(FCommandLine::Get(), TEXT("ProvaBassa"))) for (TActorIterator<ACactusProva> It(GetWorld()); It; ++It) { It->Grandezza = 0.55f; It->Costruisci(); }
-	Dice(TEXT("Togli cinque spine: alla macchinetta valgono una cannuccia"));
+	Dice(TEXT("Togli cinque spine e raccoglile da terra: alla macchinetta valgono una cannuccia"));
 }
 
 // ---------------------------------------------------------------- input
@@ -125,19 +128,27 @@ void ADetenuto::Tick(float Dt)
 	Scritte.RemoveAll([](const FScritta& S) { return S.Eta > 1.1f; });
 
 	if (bAuto) Auto(Dt);
-	Pannello();
-	Tasti();
-	if (AppenaPremuto(EKeys::R) && !bPreme && !bMenu)
+	if (!Sveglio()) Rinviene(Dt);
+	else
 	{
-		if (Gesti()) Esci();
-		for (TActorIterator<ACactusProva> It(GetWorld()); It; ++It) It->Costruisci();
-		Dice(TEXT("Le spine sono ricresciute"));
+		Pannello();
+		Tasti();
+		if (AppenaPremuto(EKeys::R) && !bPreme && !bMenu && !bBottega)
+		{
+			if (Gesti()) Esci();
+			for (TActorIterator<ACactusProva> It(GetWorld()); It; ++It) It->Costruisci();
+			Dice(TEXT("Le spine sono ricresciute"));
+		}
+		if (AppenaPremuto(EKeys::F) && !bPreme && !bMenu && !bBottega) BeviRiserva();
+		if ((bMenu || bBottega || Gesti()) && (bRaccoglie || Accese.Num() > 0)) FineRaccolta();
+		if (bMenu) Menu(Dt); else if (bBottega) Bottega(Dt); else if (Gesti()) Lavora(Dt); else Cammina(Dt);
 	}
-	if (bMenu) Menu(Dt); else if (Gesti()) Lavora(Dt); else Cammina(Dt);
 	bAutoGiuPrima = bAutoGiu;
+	MuoviSete(Dt);
 	MuoviPaglia(Dt);
 	MuoviCamera(Dt);
 	MuoviMano(Dt);
+	MuoviArnese(Dt);
 	MuoviGocce(Dt);
 	ScansaSpine(Dt);
 	Guarisci(Dt);
@@ -177,10 +188,13 @@ void ADetenuto::Cammina(float Dt)
 		if (It->PuoIncontrare(GetActorLocation()) && FVector::DotProduct((It->GetActorLocation() - GetActorLocation()).GetSafeNormal2D(), Verso.Vector()) > 0.6f) Mercante = *It;
 	Macchina = nullptr;
 	for (TActorIterator<AMacchinetta> It(GetWorld()); It; ++It) if (It->PuoUsare(GetActorLocation(), Verso.Vector())) Macchina = *It;
-	if (Macchina.IsValid()) { if (AppenaPremuto(EKeys::E)) ApriMenu(); }
-	else if (Mercante.IsValid() && AppenaPremuto(EKeys::E)) { Mercante->Incontra(); Mercante = nullptr; }
+	// se si guardano le spine a terra il clic le raccoglie; altrimenti sceglie il cactus
+	const bool bTerra = Raccogli(Dt);
+	if (bRaccoglie) return;
+	if (Macchina.IsValid()) { if (AppenaPremuto(EKeys::E)) { ApriMenu(); return; } }
+	else if (Mercante.IsValid() && AppenaPremuto(EKeys::E)) { ApriBottega(); return; }
 	if (AppenaPremuto(EKeys::Q)) CambiaMano(true);
-	else if (Vicino.IsValid() && AppenaPremuto(EKeys::LeftMouseButton)) Entra(Vicino.Get());
+	else if (!bTerra && Vicino.IsValid() && AppenaPremuto(EKeys::LeftMouseButton)) Entra(Vicino.Get());
 }
 
 void ADetenuto::Passi()
@@ -265,6 +279,7 @@ void ADetenuto::Esci()
 	for (const FSpina& S : NellaMano) Colora(S, false);
 	Indice = INDEX_NONE;
 	Puntatore(false);
+	if (const int64 N = ATerra(false); N > 0 && Sveglio()) Dice(FString::Printf(TEXT("%lld %s a terra: guardale e tieni premuto per raccoglierle"), N, N == 1 ? TEXT("spina") : TEXT("spine")));
 }
 
 void ADetenuto::VaiAZona(int32 Z)
@@ -508,6 +523,7 @@ void ADetenuto::Lavora(float Dt)
 		bPreme = true;
 		Riempito = 0.f;
 		IndiceMolla = INDEX_NONE;
+		Imbroglia(GetDefault<UParametriSpina>()->Tempo(S.Taglia) / Ritmo());
 		Abbina();
 		if (Tensione) { Tensione->SetPitchMultiplier(0.8f); Tensione->Play(); }
 		return;
@@ -515,7 +531,7 @@ void ADetenuto::Lavora(float Dt)
 	if (!bPreme) return;
 
 	const UParametriSpina* P = GetDefault<UParametriSpina>();
-	Riempito = FMath::Min(1.f, Riempito + Dt * Ritmo() / P->Tempo(S.Taglia));
+	Riempito = FMath::Min(1.f, Riempito + Dt * Ritmo() * Inceppo(Dt) / P->Tempo(S.Taglia));
 	if (Tensione) Tensione->SetPitchMultiplier((0.8f + Riempito * 0.9f) * (1.f + 0.06f * (Premio() - 1)));
 	// la spina esce un poco e trema sempre di piu'
 	const float Forza = FMath::Square(Riempito);
@@ -565,6 +581,7 @@ void ADetenuto::Rilascia()
 		Dolore = 1.f;
 		Botta = -1.f;
 		const int64 Perse = PerdiSpine(FMath::RoundToInt(P->PersePerPuntura));
+		AcquaMeta = FMath::Max(0.f, AcquaMeta - P->AcquaPerPuntura);
 		Suona(TEXT("strappo"), 1.4f, FMath::FRandRange(0.94f, 1.06f));
 		Scritte.Add({ Perse > 0 ? FString::Printf(TEXT("AHI!  -%lld"), Perse) : FString(TEXT("AHI!")), Punto, Rosso, 0.f, 44.f });
 		Scoppi.Add({ Punto, Rosso, 1.6f });
@@ -577,10 +594,11 @@ void ADetenuto::Rilascia()
 		// la giusta tiene la serie, la perfetta la fa salire
 		if (bP) { ++NumPerfette; Perfetti = FMath::Min(Perfetti + 1, P->Salto() * (P->Tetto() - 1)); } else ++NumGiuste;
 		int32 V = bMano ? 1 : P->Valore(S.Taglia) * Premio();
-		InTascaSpine(V);
-		if (Cactus.IsValid() && Cactus->Spine.IsValidIndex(Seconda)) { const int32 V2 = P->Valore(Cactus->Spine[Seconda].Taglia) * Premio(); InTascaSpine(V2); V += V2; }
+		// non contano ancora: cadono a terra, e il valore resta alla spina finche' non la si raccoglie
+		ValePresa[0] = V; ValePresa[1] = 0;
+		if (Cactus.IsValid() && Cactus->Spine.IsValidIndex(Seconda)) { ValePresa[1] = P->Valore(Cactus->Spine[Seconda].Taglia) * Premio(); V += ValePresa[1]; }
 		Suona(bP ? TEXT("perfetta") : TEXT("giusta"), bP ? 1.2f : 0.75f, bP ? 1.f + 0.05f * FMath::Min(Perfetti, 12) : FMath::FRandRange(0.95f, 1.05f));
-		Scritte.Add({ FString::Printf(TEXT("+%d%s"), V, bP ? TEXT("  Perfetta!") : TEXT("")), Punto, bP ? Oro : Verde, 0.f, bP ? 30.f + 5.f * Premio() : 24.f });
+		Scritte.Add({ FString::Printf(TEXT("%s%s"), bP ? TEXT("Perfetta!") : TEXT("Presa"), V > 1 ? *FString::Printf(TEXT("  vale %d"), V) : TEXT("")), Punto, bP ? Oro : Verde, 0.f, bP ? 30.f + 5.f * Premio() : 24.f });
 		Scoppi.Add({ Punto, bP ? Oro : Verde, bP ? 0.9f + 0.15f * Premio() : 0.45f });
 		if (bP) Botta = 0.6f + 0.1f * Premio();
 		if (Premio() > PremioPrima)
@@ -606,6 +624,7 @@ void ADetenuto::Riuscita(FSpina& S, bool bPerfetta)
 		V.Mesh->DetachFromComponent(FDetachmentTransformRules::KeepWorldTransform);
 		V.Vel = Camera->GetRightVector() * FMath::FRandRange(20.f, 90.f) - Camera->GetForwardVector() * 60.f + FVector(0, 0, 160.f);
 		V.Giro = FRotator(FMath::FRandRange(-500.f, 500.f), FMath::FRandRange(-300.f, 300.f), 0.f);
+		V.Valore = V.Conta = 1;
 		InVolo.Add(V);
 		NellaMano.RemoveAt(Indice);
 		Indice = INDEX_NONE;
@@ -623,6 +642,7 @@ void ADetenuto::Riuscita(FSpina& S, bool bPerfetta)
 	S.Mesh->AttachToComponent(Pelle, FAttachmentTransformRules::KeepWorldTransform, Polso);
 	S.Mesh->SetWorldTransform(W);
 	FraLeDita = S.Mesh;
+	ValoreDita[0] = ValePresa[0];
 	if (!bPinz) Inizia(EGesto::Strappa, 0.05f);
 	S.bTolta = true;
 	S.Mesh = nullptr;
@@ -672,8 +692,9 @@ void ADetenuto::Strappata(FSpina& S)
 void ADetenuto::MuoviCamera(float Dt)
 {
 	const UParametriSpina* P = GetDefault<UParametriSpina>();
-	const FVector Testa = GetActorLocation() + FVector(0, 0, Occhi);
-	const FQuat Sguardo = GetControlRotation().Quaternion();
+	FVector Testa = GetActorLocation() + FVector(0, 0, Occhi);
+	FQuat Sguardo = GetControlRotation().Quaternion();
+	Chinati(Testa, Sguardo, Dt);
 	const float Calmo = P->Calmo();	// 0 = la camera insegue ogni spina, 1 = si muove il meno possibile
 	Miscela = FMath::FInterpConstantTo(Miscela, bLavora ? 1.f : 0.f, Dt, 1.8f);
 	Cura = FMath::FInterpConstantTo(Cura, bMano && !bLavora ? 1.f : 0.f, Dt, 3.5f);
@@ -715,6 +736,8 @@ void ADetenuto::MuoviCamera(float Dt)
 	VistaMenu = FMath::FInterpConstantTo(VistaMenu, bMenu ? 1.f : 0.f, Dt, 1.7f);
 	const float V = Macchina.IsValid() ? Morbido(VistaMenu) : 0.f;
 	if (V > 0.f) { const FTransform T = Macchina->Veduta(); Dove = FMath::Lerp(Dove, T.GetLocation(), V); R = FQuat::Slerp(R, T.GetRotation(), V); }
+	// svenendo ci si accascia di lato
+	if (const float Giu = Caduta(); Giu > 0.f) { Dove.Z -= 82.f * Giu; R = R * FRotator(Affanno > 0.f ? -14.f * Giu : 12.f * Giu, 0.f, 26.f * Giu).Quaternion(); }
 	Camera->SetWorldLocationAndRotation(Dove, R);
 	// l'inquadratura resta larga uguale: stringersi e allargarsi a ogni spina dava fastidio. Con Zoomate nel pannello si riprova
 	const float Stretta = FMath::Max(M, Morbido(Cura)) * P->Zoomate;
@@ -791,6 +814,8 @@ void ADetenuto::Getta()
 	{
 		if (!*M) continue;
 		FSpinaInVolo V;
+		V.Valore = ValoreDita[M == &FraLeDita ? 0 : 1];
+		V.Conta = 1;
 		V.Mesh = *M;
 		*M = nullptr;
 		V.Mesh->DetachFromComponent(FDetachmentTransformRules::KeepWorldTransform);
@@ -833,7 +858,7 @@ void ADetenuto::Zonzo(float Dt)
 		return;
 	}
 	if (Gesto != Base) Inizia(Base, Gesto == EGesto::Riposo || Gesto == EGesto::Passo ? 0.3f : 0.4f);
-	TempoGesto = bVa ? FMath::Fmod(Strada / GetCharacterMovement()->MaxWalkSpeed, 4.8f) : FMath::Fmod(TempoGesto + Dt, 16.f);
+	TempoGesto = bVa ? FMath::Fmod(Strada / 320.f, 4.8f) : FMath::Fmod(TempoGesto + Dt, 16.f);
 	if (Fermo < Aspetta || Cambio != EGesto::Quanti) return;
 	// uno alla volta: prima la moneta fra le dita, poi le dita che tamburellano. Con le spine nella mano niente moneta
 	Gioca(UltimoGioco == EGesto::Moneta || NellaMano.Num() > 0 ? EGesto::Tamburella : EGesto::Moneta);
@@ -859,7 +884,7 @@ void ADetenuto::Recita(float Dt)
 	if (!Anima || Clip.Num() < (int32)EGesto::Quanti) return;
 	auto Vai = [this](EGesto G, float T, float Sfuma) { if (Gesto != G) Inizia(G, Sfuma); TempoGesto = T; };
 	const float Passo = Dt * Ritmo() * 1.15f;
-	const bool bSpasso = !bLavora && !bMano && Paglia == EPaglia::Tasca && !bPinz;
+	const bool bSpasso = !bLavora && !bMano && Paglia == EPaglia::Tasca && !bPinz && !ManoRaccoglie();
 	// la moneta si prende e si posa con la mano sotto lo schermo
 	if (!bSpasso) Cambio = HaMoneta() ? EGesto::Attesa : EGesto::Quanti;
 	if (Cambio == EGesto::Quanti) Scesa = FMath::Max(0.f, Scesa - Dt / 0.34f);
@@ -871,6 +896,7 @@ void ADetenuto::Recita(float Dt)
 		else { if (Gesto != EGesto::Regge) Inizia(EGesto::Regge, 0.16f); TempoGesto = FMath::Fmod(TempoGesto + Dt, 2.f); }
 	}
 	else if (bPinz) RecitaPinz(Dt);
+	else if (ManoRaccoglie()) Vai(EGesto::Prendi, 0.4f * (FaseRaccolta < 0.44f ? Morbido(FaseRaccolta / 0.44f) : 1.f - Morbido((FaseRaccolta - 0.86f) / 0.14f)), 0.12f);	// le dita si chiudono sulla sabbia
 	else if (bPreme && !bMano)
 	{
 		Getta();
@@ -907,6 +933,7 @@ void ADetenuto::MuoviMano(float Dt)
 	const FTransform Occhio = Camera->GetComponentTransform();
 	const bool bPaglia = ManoPaglia(Occhio, Dove, Giro, Veloce);
 	if (bPaglia) {}
+	else if (ManoRaccoglie()) ManoRaccolta(Occhio, Dove, Giro, Veloce);
 	else if (bPinz) ManoPinz(Occhio, Dove, Giro, Veloce);	// qui Dove e' il posto delle punte, non delle dita
 	else if (bMano)
 	{
@@ -953,8 +980,9 @@ void ADetenuto::MuoviMano(float Dt)
 	if (!bPaglia) Giro = FRotator(0.f, Scansata.X, Scansata.Y).Quaternion() * Giro;
 	if (!bPaglia) Dove -= Giro.RotateVector(Perno());
 	// scende a prendere la cannuccia in tasca, e risale
-	DaParte = FMath::FInterpConstantTo(DaParte, Macchina.IsValid() && !bLavora ? 1.f : 0.f, Dt, 3.f);
-	if (const float Sotto = FMath::Max3(InTasca, Scesa, DaParte); Sotto > 0.f) { Dove += FVector(-6.f, 10.f, -42.f) * Morbido(Sotto); Veloce = FMath::Max(Veloce, 30.f); }
+	DaParte = FMath::FInterpConstantTo(DaParte, (Macchina.IsValid() && !bLavora) || (bRaccoglie && LivelloRaccolta() > 0) ? 1.f : 0.f, Dt, bRaccoglie ? 5.f : 3.f);
+	if (Tremore > 0.f) Dove += FVector(0.f, FMath::Sin(Tempo * 29.f), FMath::Sin(Tempo * 35.f + 1.f)) * (bPaglia ? 0.12f : 0.32f) * Tremore;
+	if (const float Sotto = FMath::Max(FMath::Max3(InTasca, Scesa, DaParte), Caduta()); Sotto > 0.f) { Dove += FVector(-6.f, 10.f, -42.f) * Morbido(Sotto); Veloce = FMath::Max(Veloce, 30.f); }
 	const float K = 1.f - FMath::Exp(-Veloce * Dt);
 	Mano->SetRelativeLocation(FMath::Lerp(Mano->GetRelativeLocation(), Dove, K));
 	Mano->SetRelativeRotation(FQuat::Slerp(Mano->GetRelativeRotation().Quaternion(), Giro, K));
@@ -1248,6 +1276,7 @@ void ADetenuto::MuoviVolanti(float Dt)
 {
 	for (FSpinaInVolo& V : InVolo)
 	{
+		if (V.Mesh && V.bPresa) { if (VolaInMano(V, Dt)) { V.Mesh->DestroyComponent(); V.Mesh = nullptr; } continue; }
 		if (V.bFerma || !V.Mesh) continue;
 		V.Vel.Z -= 700.f * Dt;
 		const FVector P = V.Mesh->GetComponentLocation() + V.Vel * Dt;
@@ -1259,6 +1288,7 @@ void ADetenuto::MuoviVolanti(float Dt)
 			V.Mesh->SetWorldLocationAndRotation(FVector(P.X, P.Y, 0.5f), FRotator(88.f, FMath::FRandRange(0.f, 360.f), 0.f));
 		}
 	}
+	InVolo.RemoveAll([](const FSpinaInVolo& V) { return !V.Mesh; });
 }
 
 void ADetenuto::Pannello()
@@ -1290,7 +1320,7 @@ void ADetenuto::Suona(FName Nome, float Volume, float Tono)
 
 FString ADetenuto::CartellaProve() const
 {
-	return FPaths::ConvertRelativePathToFull(FPaths::ProjectDir() / TEXT("../../../08_test/screenshot") / (bAutoPinz ? TEXT("pinzette") : bAutoMacchina ? TEXT("macchinetta") : TEXT("prototipo_spina")));
+	return FPaths::ConvertRelativePathToFull(FPaths::ProjectDir() / TEXT("../../../08_test/screenshot") / (bAutoRaccolta ? TEXT("raccolta") : bAutoSete ? TEXT("sete") : bAutoPinz ? TEXT("pinzette") : bAutoMacchina ? TEXT("macchinetta") : TEXT("prototipo_spina")));
 }
 
 void ADetenuto::Foto(const FString& Nome) const
@@ -1340,6 +1370,8 @@ void ADetenuto::Auto(float Dt)
 	AutoTempo += Dt;
 	if (bAutoMacchina) { AutoMacchina(Dt); return; }
 	if (bAutoPinz) { AutoPinzette(Dt); return; }
+	if (bAutoSete) { AutoSete(Dt); return; }
+	if (bAutoRaccolta) { AutoRaccolta(Dt); return; }
 	if (bLavora && !bMano && Miscela > 0.99f && InTasca <= 0.f)	// mentre va in tasca e' fuori dallo schermo
 	{
 		// quanto scendono, rispetto alla sabbia, il moncone, la manetta e l'ultima maglia
@@ -1463,14 +1495,14 @@ void ADetenuto::Auto(float Dt)
 			const float Passo = Dt * Ritmo() / P->Tempo(S->Taglia);
 			if (Riempito + Passo * 1.5f >= Voluto)
 			{
-				const int64 Prima = Tasca;
+				const int64 Prima = Tasca + ATerra(true);	// tolte ma non ancora raccolte
 				const int32 Pun = Punture(), Val = P->Valore(S->Taglia);
 				Riempito = Voluto;
 				bAutoGiu = false;
 				Rilascia();
 				const bool bPreso = C.Atteso == EEsito::Giusto || C.Atteso == EEsito::Perfetto;
-				Verifica(UltimoEsito == C.Atteso && Tasca - Prima == (bPreso ? Val * Premio() : C.Atteso == EEsito::Tardi ? -FMath::Min<int64>(Prima, FMath::RoundToInt(P->PersePerPuntura)) : 0) && Punture() - Pun == (C.Atteso == EEsito::Tardi ? 1 : 0),
-					FString::Printf(TEXT("colpo %d: esito %d (atteso %d), spine %lld, punture %d"), AutoColpo + 1, (int32)UltimoEsito, (int32)C.Atteso, Tasca, Punture()));
+				Verifica(UltimoEsito == C.Atteso && Tasca == 0 && ATerra(true) - Prima == (bPreso ? Val * Premio() : C.Atteso == EEsito::Tardi ? -FMath::Min<int64>(Prima, FMath::RoundToInt(P->PersePerPuntura)) : 0) && Punture() - Pun == (C.Atteso == EEsito::Tardi ? 1 : 0),
+					FString::Printf(TEXT("colpo %d: esito %d (atteso %d), spine a terra %lld, punture %d"), AutoColpo + 1, (int32)UltimoEsito, (int32)C.Atteso, ATerra(true), Punture()));
 				if (C.Atteso == EEsito::Tardi) Foto(TEXT("04_puntura"));
 				if (AutoColpo == 2) { AutoVedute(); AutoCannuccia(); }
 				if (AutoColpo == 6) { Foto(TEXT("05_perfetta")); Verifica(Premio() == 2, TEXT("tre perfette di fila: premio x2")); }
@@ -1591,7 +1623,7 @@ void ADetenuto::Auto(float Dt)
 		break;
 	case 90:
 	{
-		Verifica(AutoErrori == 0, FString::Printf(TEXT("fine prova: %d errori, %lld spine in tasca"), AutoErrori, Tasca));
+		Verifica(AutoErrori == 0, FString::Printf(TEXT("fine prova: %d errori, %lld spine a terra"), AutoErrori, ATerra(false)));
 		FFileHelper::SaveStringArrayToFile(AutoRighe, *(CartellaProve() / (bAutoOzio ? TEXT("esito_ozio.txt") : TEXT("esito.txt"))), FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM);
 		Avanti();
 		break;

@@ -11,6 +11,8 @@ Stato: fissato dall'utente il 2026-12-22 con la scena chiave C, approvata così 
 - Luce: un solo sole duro, rimbalzo caldo dalla sabbia, riempimento freddo dal cielo, contact shadows nette, foschia leggera.
 - Spine: chiare e sottili quelle che si possono prendere, scure e grosse quelle che no. Il colore dice sempre la verità, su ogni cactus.
 - Materiali: PBR. Buccia cerosa con subsurface scattering, spine traslucide, metallo graffiato, vernice impolverata.
+- Ambiente (scelta dell'utente del 2026-12-30): rocce, terreno e tutto ciò che fa da sfondo sono quasi veri, con il dettaglio nitido delle scansioni e i nostri colori. Cartoon è ciò che si tocca o si muove: cactus, mano, attrezzi, macchinetta, animali, venditore. Il contrasto è voluto.
+- Come si porta una scansione allo stile: il tratto che la fa riconoscere si ingrandisce (il masso in bilico quasi una volta e mezza), crepe più leggere, volumi un po' più pieni, tinta per tre quarti nostra con sopra la grana della foto. Rocce da mattone a terracotta, più rosse della sabbia; mai arancio pieno, che è la pena. Procedimento: `07_progetti/blender/rocce/nostra_roccia.py`.
 - Cosa evitare: contorni neri, ombre piatte a due toni, superfici di plastica, scritte nelle immagini.
 
 ### La mano

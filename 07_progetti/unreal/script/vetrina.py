@@ -47,6 +47,11 @@ def fogli(carta, piano):
     for i, n in enumerate((3, 7, 11, 14, 16, 20)): carta("Documento", f"Documento_{n:02d}", c, 48, -80 + i * 32, 78, 8.6); carta("Documento", f"Documento_{n:02d}_Strappato", c, 4, -80 + i * 32, 78, 8.6)
     c = (520, 1780, 100); piano("Giornali", c, 112, 170, 42)
     for i, n in enumerate((1, 8, 13, 17, 22)): carta("Giornale", f"Giornale_{n:02d}", c, 27 if i < 3 else -26, -54 + (i % 3) * 54 + (0 if i < 3 else 27), 42)
+# La roccia nasce da una scansione di Fab e non e' nel repository: senza, la vetrina si fa lo stesso
+def rocce():
+    if not EAL.does_asset_exist(f"{G}/Rocce/SM_RocciaBilico"): return
+    a = metti(unreal.StaticMeshActor, "RocciaBilico", (2000, 2300, -12), 90); a.static_mesh_component.set_static_mesh(EAL.load_asset(f"{G}/Rocce/SM_RocciaBilico"))
+    c = metti(CL("CactusProva"), "Uovo_roccia", (1500, 2120, 0), 180); c.set_editor_property("rami", 3); c.set_editor_property("grandezza", 1.25); c.set_editor_property("seme", 23); scritta("Roccia in bilico", (1640, 2420, 26), 24)
 def vivi():
     for N, posti, yaw in (("Armadillo", [(600, -1500)], 90), ("Cinghiale", [(700, -2500)], 90), ("Serpente", [(-300, -1500)], 90), ("Scorpione", [(200, -1010)], 90), ("Formica", [(140, -1180)] * 9, 90), ("Venditore", [(1000, 1150)], 195)):
         d = TUTTI[N]; J = json.loads((RADICE / f"02_modelli/personaggi/{N.lower()}/{N.lower()}.json").read_text())["clip"]
@@ -61,10 +66,10 @@ def giro_camera():
         ("Fico", (1060, -620, 150), (1060, 540, 165), (1500, -560, 65), (1500, 540, 65), 8, 52), ("Cholla", (1700, -620, 170), (1700, 560, 185), (2150, -560, 85), (2150, 540, 85), 8, 54), ("Saguaro", (2330, -900, 190), (2330, 820, 215), (3000, -800, 165), (3000, 790, 165), 9, 50),
         ("Picchio", (-190, -150, 45), (-170, -190, 30), (0, 0, 0), (0, 0, 0), 14, 42, "Picchio"), ("Armadillo", (-230, -120, 75), (-240, 20, 80), (0, 0, 18), (0, 0, 18), 24, 40, "Armadillo_0"), ("Cinghiale", (-290, -150, 100), (-300, 30, 105), (0, 0, 33), (0, 0, 33), 30, 42, "Cinghiale_0"),
         ("Serpente", (-150, -95, 62), (-160, 0, 66), (0, 0, 7), (0, 0, 7), 24, 46, "Serpente_0"), ("Scorpione", (-40, -20, 18), (-42, 4, 17), (0, 0, 4), (0, 0, 4), 18, 40, "Scorpione_0"), ("Formiche", (-22, -10, 11), (-24, 2, 10), (0, 0, 1), (0, 0, 1), 10, 44, "Formica_4"), ("Venditore", (-340, -180, 150), (-370, 50, 140), (0, 0, 90), (0, 0, 90), 20, 56, "Venditore_0"),
-        ("Lontano", (2300, 700, 260), (-1500, 1200, 420), (3000, 100, 200), (2600, 0, 120), 9, 55)):
-        if not FOGLI and n in ("Foglietti", "Documenti", "Giornali"): continue
+        ("Lontano", (2300, 700, 260), (-1500, 1200, 420), (3000, 100, 200), (2600, 0, 120), 9, 55), ("Roccia", (900, 1900, 170), (1150, 2650, 170), (2000, 2280, 190), (2000, 2300, 200), 8, 60)):
+        if not FOGLI and n in ("Foglietti", "Documenti", "Giornali") or n == "Roccia" and not EAL.does_asset_exist(f"{G}/Rocce/SM_RocciaBilico"): continue
         t = unreal.Tappa(); [t.set_editor_property(k, v) for k, v in (("nome", n), ("da", V(*da)), ("a", V(*a)), ("guarda_da", V(*gd)), ("guarda_a", V(*ga)), ("secondi", float(s)), ("campo", float(c)))]; segui and t.set_editor_property("segui", CHI_E["V_" + segui[0]]); L.append(t)
     g.set_editor_property("tappe", L); metti(unreal.PlayerStart, "Partenza", (-250, 0, 100), 0); vista((-600, -300, 260), -10, 10)
 def salva(): esito["dentro"] = dentro; esito["attori"] = len(att.get_all_level_actors()); esito["salvato"] = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).save_current_level()
-PASSI = [("Apro la vetrina", apri), ("Gli attrezzi e la macchinetta", attrezzi), ("I cactus e il picchio", cactus), ("I ritrovamenti di Konver", ritrovamenti), ("Animali e venditore", vivi), ("Il giro di camera", giro_camera), ("Salvo la vetrina", salva)]
+PASSI = [("Apro la vetrina", apri), ("Gli attrezzi e la macchinetta", attrezzi), ("I cactus e il picchio", cactus), ("I ritrovamenti di Konver", ritrovamenti), ("Animali e venditore", vivi), ("Le rocce", rocce), ("Il giro di camera", giro_camera), ("Salvo la vetrina", salva)]
 exec((_p / "passi_editor.py").read_text(encoding="utf-8"))

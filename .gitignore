@@ -140,3 +140,11 @@ desktop.ini
 07_progetti/blender/cactus/cactus_tondo_v001.blend
 07_progetti/blender/picchio/picchio_v002.blend
 07_progetti/blender/*/lancia*.txt
+
+# contiene la scansione Megascans originale (Fab Standard, non ridistribuibile)
+07_progetti/blender/rocce/*.blend*
+07_progetti/blender/rocce/derivate/
+# roccia in bilico: forma e texture derivano dalla scansione Megascans
+02_modelli/ambienti/roccia_bilico/
+03_texture/asset/roccia_bilico/
+07_progetti/unreal/DamnCactus/Content/DamnCactus/Rocce/

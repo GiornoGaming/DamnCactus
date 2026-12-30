@@ -7,6 +7,8 @@ Ogni cartella della colonna "Cartella" ha la sua riga nel `.gitignore` del gioco
 | Asset | Fonte (link) | Licenza | Versione o data | Cartella in `Content/` | Usato da |
 |---|---|---|---|---|---|
 | Golden Desert Sand (Quixel Megascans) | https://www.fab.com/listings/481b19dc-a183-41fb-894e-045356d53a50 | Fab Standard | 2K, scaricato il 2026-12-23 | non ancora importato | da definire |
+| Desert Western Formation Layered XL 02 (Quixel Megascans) | https://www.fab.com/listings/bcf7656d-216c-4a79-8624-5a8e91669da4 | Fab Standard | FBX livello alto, scaricato il 2026-12-30 | `07_progetti/unreal/DamnCactus/Content/DamnCactus/Rocce/` (forma e texture modificate da noi, stessa licenza: fuori dal repository) | roccia in bilico, `L_Vetrina` |
+| Desert Sand (Quixel Megascans) | https://www.fab.com/listings/64196161-f490-42af-b8fe-795a55df04ca | Fab Standard | 2K, scaricato il 2026-12-30 | non importato | solo nella scena di prova in Blender |
 | Realistic Tweezers (Kollapse3D) | https://www.fab.com/listings/d074c9ec-960e-4c88-8343-579fbeeacbd9 | Fab Standard; "Allows usage with AI: No" | OBJ, scaricato il 2026-12-23 | non importato | scartato il 2026-12-26, pinzette fatte da noi |
 | Duct Tape (Kami Rapacz) | https://www.fab.com/listings/4d83a578-ba0c-43d8-a1f9-8da65b62f535 | CC-BY | FBX, scaricato il 2026-12-23 | non importato | scartato il 2026-12-26, nastro fatto da noi |
 | Roller Paint Red (Quixel Megascans) | https://www.fab.com/listings/1995f0b9-f44e-42a1-a6aa-db6a655f1f59 | Fab Standard | FBX livello basso, scaricato il 2026-12-23 | non importato | scartato il 2026-12-26, rullo fatto da noi |
