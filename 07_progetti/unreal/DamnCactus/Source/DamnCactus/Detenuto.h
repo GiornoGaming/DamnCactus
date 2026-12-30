@@ -34,6 +34,9 @@ struct FScritta
 	float Corpo = 25.f;
 };
 
+/** L'oggetto scelto alla macchinetta: si compra, e' chiuso, mancano spine, non serve */
+enum class EStatoMerce : uint8 { Compra, Chiuso, Manca, Pieno };
+
 /** Lampo a raggi attorno al cerchio: oro = perfetta, verde = giusta, rosso = puntura */
 struct FScoppio
 {
@@ -78,6 +81,7 @@ public:
 	ADetenuto();
 	virtual void BeginPlay() override;
 	virtual void Tick(float Dt) override;
+	virtual void CalcCamera(float Dt, struct FMinimalViewInfo& Vista) override;
 
 	// Letto dall'interfaccia
 	bool bLavora = false;			// la camera e' (o sta andando) su una zona del cactus
@@ -105,6 +109,7 @@ public:
 	bool bLontane = false;			// si guardano spine a terra, ma troppo in la'
 	int32 DaRaccogliere() const { return Mirate.Num(); }
 	int32 LivelloRaccolta() const;
+	int32 MiglioreRaccolta() const;	// quello che sta nella barra: il migliore, anche finito se non ce n'e' altri; 0 = mai comprato niente
 	// Bottega.cpp: la riserva d'acqua, in litri, e la schermata del venditore
 	bool bBorraccia = false;
 	float Riserva = 0.f;
@@ -112,6 +117,7 @@ public:
 	bool bBottega = false;
 	int32 VoceBottega = 1;
 	FString ConsiglioBottega() const;
+	bool SiCompra() const;
 	static FString Litri(float L);
 	int32 Cannucce = 0;				// compresa quella in mano
 	bool bComprato = false;			// la prima costa meno e si vende da sola
@@ -134,7 +140,15 @@ public:
 	bool VuolePinzette() const { return VuolePinz(); }
 	bool bMenu = false;				// si sta scegliendo in vetrina
 	float VistaMenu = 0.f;			// 1 = la camera e' davanti alla vetrina
-	FString ConsiglioMenu() const;	// una riga sull'oggetto scelto
+	EStatoMerce StatoVetrina(FString& Riga) const;	// e una riga che lo dice
+	FString InVetrina() const;
+	// Inventario.cpp
+	bool bInventario = false;
+	FString Indicato, Portato;		// l'oggetto sotto il puntatore, e quello che si sta trascinando
+	int32 PostoSopra = INDEX_NONE;	// il posto della barra sotto il puntatore
+	FString NelPosto(int32 I) const { return Barra.IsValidIndex(I) ? Barra[I] : FString(); }	// la barra puo' avere buchi
+	int32 PostoDi(const FString& O) const { return O.IsEmpty() ? INDEX_NONE : Barra.Find(O); }
+	bool Possiede(const FString& O) const;
 	float Durata() const;			// quanto resta all'oggetto in mano, da 0 a 1
 	bool PuntoOggetto(FVector2D& Fuori) const;	// dov'e' sullo schermo l'oggetto in mano
 	int32 NumPresto = 0, NumGiuste = 0, NumPerfette = 0, NumTardi = 0;
@@ -380,10 +394,19 @@ private:
 	void ApriBottega();
 	void ChiudiBottega();
 	void Bottega(float Dt);
+	// Inventario.cpp
+	void ApriInventario();
+	void ChiudiInventario();
+	void MuoviInventario();
+	void MettiNelPosto(const FString& O, int32 N);
+	void TogliDallaBarra(const FString& O);
+	void RiordinaBarra(bool bInMano);
+	void AutoInterfaccia(float Dt);
+	TSet<FString> FuoriBarra;		// tolti dalla barra da chi gioca: ricomprandoli non ci tornano da soli
+	bool bDallaBarra = false;
 	// Commercio.cpp
 	int32 PrezzoDi(const FString& Oggetto) const;
 	bool PienoDi(const FString& Oggetto) const;
-	FString InVetrina() const;
 	void InTascaSpine(int32 Valore);
 	int64 PerdiSpine(int32 Quanto);
 	void ApriMenu();
@@ -412,6 +435,8 @@ private:
 	bool bAuto = false, bAutoGiu = false, bAutoGiuPrima = false;
 	bool bAutoPinz = false;			// -ProvaPinzette (Pinzette.cpp)
 	bool bAutoSete = false;			// -ProvaSete (Sete.cpp)
+	bool bAutoInterfaccia = false;	// -ProvaInterfaccia (Inventario.cpp)
+	FKey AutoTasto;
 	bool bAutoRaccolta = false;		// -ProvaRaccolta (Raccolta.cpp)
 	int32 AutoTolte = 0;
 	float AutoUsi = 0.f, AutoMonete = 0.f;

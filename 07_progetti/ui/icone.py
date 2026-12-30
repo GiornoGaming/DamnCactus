@@ -5,7 +5,7 @@ from mathutils import Vector
 from pathlib import Path
 QUI = Path(__file__).resolve().parent; BL = QUI.parent / "blender"; FUORI = QUI / "icone"; FUORI.mkdir(exist_ok=True)
 # oggetto: da che parte lo si guarda (gradi attorno, in alto) e quanto si gira sullo schermo
-CHI = {"cannuccia": (25, 12, 30), "pinzette": (20, 15, 35), "coltellino": (15, 12, 35), "pettine": (0, 12, 25), "nastro": (35, 20, 0), "pinza": (20, 15, 35), "sega": (0, 8, 25), "rullo": (30, 15, 25), "rasoio": (25, 15, 30), "epilatore": (25, 12, 15), "decespugliatore": (35, 15, 0), "motosega": (30, 15, 0), "aspiraspine": (30, 15, 0)}
+CHI = {"cannuccia": (25, 12, 30), "pinzette": (20, 15, 35), "coltellino": (15, 12, 35), "pettine": (0, 12, 25), "nastro": (35, 20, 0), "pinza": (20, 15, 35), "sega": (0, 8, 25), "rullo": (30, 15, 25), "rasoio": (25, 15, 30), "epilatore": (25, 12, 15), "decespugliatore": (35, 15, 0), "motosega": (30, 15, 0), "aspiraspine": (30, 15, 0), "borraccia": (15, 12, 0), "sacchetto": (15, 12, 0), "setaccio": (10, 12, 35), "rastrello": (20, 15, 35)}
 def foto(n, giro, alto, storto):
     f = sorted((BL / n).glob("*_gioco.blend")) or sorted((BL / n).glob("*.blend")); bpy.ops.wm.open_mainfile(filepath=str(f[-1])); s = bpy.context.scene
     pezzi = [o for o in s.objects if o.type == "MESH" and o.name.startswith("SM_")] or [o for o in s.objects if o.type == "MESH" and not o.hide_render]

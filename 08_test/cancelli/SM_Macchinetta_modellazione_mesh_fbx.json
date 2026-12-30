@@ -2,17 +2,18 @@
   "strumento": "mesh.py",
   "versione": 1,
   "file": "02_modelli/props/macchinetta/SM_Macchinetta.fbx",
-  "data": "2026-12-26T13:36:23",
+  "data": "2026-12-30T22:06:46",
   "blender": "5.3.1",
   "esito": "verde",
   "bloccanti": [],
   "avvisi": [
+    "spigoli_di_bordo",
     "scala_oggetto"
   ],
   "controlli": [
     {
       "nome": "quota_quad",
-      "valore": 0.8691,
+      "valore": 0.765,
       "soglia": ">= 0.0",
       "livello": "avviso",
       "passa": true,
@@ -36,11 +37,13 @@
     },
     {
       "nome": "spigoli_di_bordo",
-      "valore": 0,
+      "valore": 40,
       "soglia": "0",
       "livello": "avviso",
-      "passa": true,
-      "oggetti": []
+      "passa": false,
+      "oggetti": [
+        "SM_Macchinetta"
+      ]
     },
     {
       "nome": "spigoli_sciolti",
@@ -84,8 +87,8 @@
     },
     {
       "nome": "budget_triangoli",
-      "valore": 18050,
-      "soglia": "<= 42754",
+      "valore": 29562,
+      "soglia": "<= 52520",
       "livello": "avviso",
       "passa": true,
       "oggetti": []
@@ -120,14 +123,14 @@
   "oggetti": [
     {
       "nome": "SM_Macchinetta",
-      "facce": 9657,
-      "quad": 8393,
-      "triangoli_facce": 1264,
+      "facce": 16749,
+      "quad": 12813,
+      "triangoli_facce": 3936,
       "facce_oltre_quattro_lati": 0,
-      "quota_quad": 0.8691,
-      "triangoli": 18050,
+      "quota_quad": 0.765,
+      "triangoli": 29562,
       "spigoli_oltre_due_facce": 0,
-      "spigoli_di_bordo": 0,
+      "spigoli_di_bordo": 40,
       "spigoli_sciolti": 0,
       "vertici_sciolti": 0,
       "facce_doppie": 0,
@@ -145,17 +148,17 @@
       ],
       "minimo_m": [
         -0.639,
-        -0.4246,
+        -0.3892,
         -0.002
       ],
       "massimo_m": [
-        0.6234,
+        1.0263,
         0.4544,
         2.1557
       ],
       "dimensioni_m": [
-        1.2624,
-        0.879,
+        1.6653,
+        0.8436,
         2.1577
       ]
     }

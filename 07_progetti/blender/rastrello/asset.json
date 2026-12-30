@@ -1,0 +1,156 @@
+{
+ "nome": "Rastrello",
+ "lavoro": "rastrello_v001",
+ "tipo": "prop",
+ "altezza_m": 1.36,
+ "px_cima": 0,
+ "px_terra": 1360,
+ "px_asse": 680,
+ "px_immagine": 1523,
+ "dettaglio_gioco": 0.9,
+ "risoluzione": 2048,
+ "davanti_mm": 0,
+ "immagini": {},
+ "classi": [
+  {
+   "nome": "Legno",
+   "tipo": "legno",
+   "colore": [
+    170,
+    122,
+    78
+   ],
+   "roughness": 0.7,
+   "sporco": 0.5,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.4,
+     0.19,
+     0.075
+    ],
+    "metallo": 0,
+    "rough": 0.7
+   }
+  },
+  {
+   "nome": "Ferro",
+   "tipo": "metallo",
+   "colore": [
+    128,
+    116,
+    108
+   ],
+   "roughness": 0.45,
+   "sporco": 0.6,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.22,
+     0.18,
+     0.15
+    ],
+    "metallo": 0.7,
+    "rough": 0.45
+   }
+  },
+  {
+   "nome": "Nastro",
+   "tipo": "gomma",
+   "colore": [
+    158,
+    158,
+    160
+   ],
+   "roughness": 0.34,
+   "sporco": 0.35,
+   "bordi": "tutti",
+   "vista": {
+    "colore": [
+     0.349,
+     0.349,
+     0.359
+    ],
+    "metallo": 0.3,
+    "rough": 0.3
+   }
+  }
+ ],
+ "cuciture_gradi": {},
+ "graffi": 0,
+ "scheggiature": 0,
+ "bordi_fitti": true,
+ "seme": 42,
+ "primi_piani": [
+  {
+   "nome": "testa",
+   "occhio": [
+    -0.5,
+    -0.75,
+    1.5
+   ],
+   "mira": [
+    0,
+    0,
+    1.24
+   ],
+   "lente": 55
+  },
+  {
+   "nome": "testa_b",
+   "occhio": [
+    0.55,
+    0.7,
+    1.45
+   ],
+   "mira": [
+    0,
+    0,
+    1.22
+   ],
+   "lente": 55
+  },
+  {
+   "nome": "ghiera",
+   "occhio": [
+    0.2,
+    -0.45,
+    1.15
+   ],
+   "mira": [
+    0,
+    0,
+    1.06
+   ],
+   "lente": 60
+  },
+  {
+   "nome": "nastro",
+   "occhio": [
+    -0.25,
+    -0.5,
+    0.75
+   ],
+   "mira": [
+    0,
+    0,
+    0.64
+   ],
+   "lente": 60
+  },
+  {
+   "nome": "fondo",
+   "occhio": [
+    0.2,
+    -0.45,
+    0.2
+   ],
+   "mira": [
+    0,
+    0,
+    0.08
+   ],
+   "lente": 60
+  }
+ ]
+}

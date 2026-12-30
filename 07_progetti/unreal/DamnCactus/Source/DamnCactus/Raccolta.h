@@ -35,8 +35,6 @@ namespace Raccolta
 	const FContenitore& Contenitore(int32 I);
 	/** 1, 2 o 3 se quel nome e' un attrezzo per raccogliere, altrimenti 0 */
 	int32 Quale(const FString& Nome);
-	/** Forme provvisorie fatte di blocchi, a grandezza vera: servono finche' non ci sono i modelli */
-	TArray<FPezzoMontato> Blocchi(int32 L);
-	/** Una riga della schermata del venditore, in punti su 900 di altezza */
-	FBox2D Riga(int32 I, double Largo);
+	/** Il modello e come sta quando lo si usa, a grandezza vera: l'origine e' il punto che lavora sulla sabbia */
+	FPezzoMontato InMano(int32 L);
 }

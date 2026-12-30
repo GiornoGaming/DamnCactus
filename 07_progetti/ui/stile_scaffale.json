@@ -1,0 +1,21 @@
+{
+  "_nota": "Interfaccia di DamnCactus, direzione A 'lo scaffale', scelta dall'utente il 2026-12-30. Fonte unica di colori e misure: la leggono concept/pezzi.py, concept/costruisci.py e concept/tavola.py, e la leggerà il gioco. Misure in px a 1080p. stile_ui.json è il modello generico di partenza, non usato qui.",
+  "_regola": "Decisione dell'utente, 2026-12-30: questi materiali, colori e font valgono per TUTTA l'interfaccia, presente e futura (contatore, premio, avvisi, inviti, aiuti, svenimento, menu, pausa, opzioni). Uno schermo nuovo si compone con questi pezzi; un pezzo nuovo entra prima qui e nella tavola.",
+  "colori": {
+    "crema": "#f2e6cf", "inchiostro": "#33241d", "acqua": "#72cbff", "acqua_su_crema": "#1b5f93", "non_basta": "#a8321f", "allarme": "#ff6a52",
+    "durata_alta": "#7ddb5a", "durata_media": "#f2c53d", "premio": "#ffd257", "spento": "#8fb0aa", "pena": "#ff9a2e"
+  },
+  "materiali": {
+    "petrolio": [40, 80, 77], "petrolio_scuro": [27, 58, 57], "vano": [20, 44, 44], "crema": [226, 214, 190], "acciaio": [126, 124, 120], "arancio": [204, 96, 40], "nero": [20, 20, 22], "nero_vano": [9, 9, 10]
+  },
+  "soglie_durata": {"media": 0.5, "bassa": 0.2, "lampeggia_sotto": 0.2, "lampi_al_secondo": 2.5},
+  "font": "Roboto-BoldCondensed.ttf",
+  "testi_px": {"titolo": 42, "numero": 28, "nome": 22, "quantita": 25, "minimo": 20},
+  "misure_px": {
+    "margine_sicurezza": [96, 54], "barra": [680, 168], "posto_barra": [126, 106], "targhetta_barra": [122, 38], "targa_acqua": [372, 174],
+    "posto_inventario_alto": 152, "targhetta_inventario_alta": 54, "posto_venditore": [362, 176], "pulsante_compra": [206, 62], "bordo_scelto": 4
+  },
+  "_scala": "scelta dall'utente il 2026-12-30 (\"Sì, compatta\"): 0.85 copre il 6,7% dello schermo, 1.0 il 9,3%. A 0.85 le scritte piccole partono da 24 px, così restano a 20",
+  "scala_in_gioco": 0.85,
+  "_scelto_in_vetrina": "Scelta dell'utente, 2026-12-30: alla macchinetta l'oggetto scelto si riconosce dalla sua targhetta accesa di giallo, viene avanti e gli altri oggetti si scuriscono. Bocciati il faretto e la cornice attorno al vano. In barra e inventario resta il bordo crema (bordo_scelto)."
+}

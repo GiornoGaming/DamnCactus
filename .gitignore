@@ -148,3 +148,6 @@ desktop.ini
 02_modelli/ambienti/roccia_bilico/
 03_texture/asset/roccia_bilico/
 07_progetti/unreal/DamnCactus/Content/DamnCactus/Rocce/
+
+# --- Interfaccia: pagine generate dagli script dei concept, con le foto dentro ---
+07_progetti/ui/concept/html/

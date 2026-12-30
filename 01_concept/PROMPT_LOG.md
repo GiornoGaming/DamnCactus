@@ -257,3 +257,14 @@ Una voce per generazione tenuta, la più recente in alto. Serve a rifare o varia
 - Prompt: First-person game view in an open desert. The only part of the player that is visible is one floating cartoon hand: it enters from the lower right corner, large in the frame and strongly foreshortened, and it ends cleanly at a heavy steel handcuff with three links of broken chain. No arm, no sleeve, no body. Thumb and forefinger pinch one single spine and pull it out of a round, waist-high cactus in the center of the frame. Half of the cactus is already bare and smooth, with tiny dots where the spines were; the other half is still covered in spines. A plain yellow paper straw is stuck into a small cut arm of the cactus, one drop of clear water at its tip. A small pile of plucked spines lies on the sand. In the middle distance stands one lonely orange vending machine. Far on the horizon rises one gigantic saguaro cactus as big as a mountain. The upper left and upper right corners are clean open sky. Mid-morning sun from the left. Funny and lonely mood. Shape language: extremely simplified, almost primitive volumes, balloon-like fingers, a perfectly round cactus with about forty fat cone-shaped spines.
 - Esito: scartato. Forme e materiali giusti. Da correggere: avambraccio oltre la manetta; mano arancione (colore riservato alla pena); cannuccia nel corpo e non in un braccio tagliato; spina gia' staccata; nuvole negli angoli alti
 
+
+### 2026-12-30 — ui/interfaccia/foglio_interfaccia_it01.jpg (e le dodici schermate `interfaccia_<A|B|C>_<hud|stati|inv|ven>_it01.png`)
+- Modello: nessun generatore. HTML e Pillow sopra foto vere del gioco (`07_progetti/ui/concept/`), costo zero
+- Riferimenti: interno petrolio della macchinetta scelto dall'utente; catalogo OpenGame guardato per l'idea (valigetta a scomparti, negozio con il venditore accanto), niente copiato
+- Tipo: esplorazione, tre direzioni: A lo scaffale, B le targhette, C la cassetta degli attrezzi
+- Esito: scelta A dall'utente (2026-12-30), per tutti e cinque gli elementi; B e C scartate. Poi tavola dei pezzi `interfaccia_A_tavola_it01.png` e versione in gioco all'85% `interfaccia_A_piccola_it01.png`, da confermare
+
+### 2026-12-30 — ui/interfaccia: macchinetta aperta e resto dell'interfaccia, `interfaccia_A_{macchinetta_compra,macchinetta_lucchetto,testi,gioco,avvisi,svenuto}_it01.png`
+- Modello: nessun generatore. HTML e Pillow (`07_progetti/ui/concept/macchinetta.py`, `resto.py`), costo zero
+- Richieste dell'utente: cartellino con due righe sull'oggetto scelto alla macchinetta; stessi elementi e stesso font per tutto il resto
+- Esito: approvata il 2026-12-30, direzione A in versione compatta ("Sì, compatta")

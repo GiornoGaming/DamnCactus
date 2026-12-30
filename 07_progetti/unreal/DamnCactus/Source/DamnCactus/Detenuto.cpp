@@ -4,6 +4,7 @@
 #include "Interfaccia.h"
 #include "Macchinetta.h"
 #include "ParametriSpina.h"
+#include "Scaffale.h"
 #include "Camera/CameraComponent.h"
 #include "Components/AudioComponent.h"
 #include "Components/CapsuleComponent.h"
@@ -91,7 +92,8 @@ void ADetenuto::BeginPlay()
 	bAutoPinz = FParse::Param(FCommandLine::Get(), TEXT("ProvaPinzette"));
 	bAutoSete = FParse::Param(FCommandLine::Get(), TEXT("ProvaSete"));
 	bAutoRaccolta = FParse::Param(FCommandLine::Get(), TEXT("ProvaRaccolta"));
-	bAuto = bAutoOzio || bAutoMacchina || bAutoPinz || bAutoSete || bAutoRaccolta || FParse::Param(FCommandLine::Get(), TEXT("ProvaAuto"));
+	bAutoInterfaccia = FParse::Param(FCommandLine::Get(), TEXT("ProvaInterfaccia"));
+	bAuto = bAutoOzio || bAutoMacchina || bAutoPinz || bAutoSete || bAutoRaccolta || bAutoInterfaccia || FParse::Param(FCommandLine::Get(), TEXT("ProvaAuto"));
 	// -ProvaBassa: cactus nani, con le spine vicino a terra, per vedere se la mano si alza dalla sabbia
 	if (bAuto && FParse::Param(FCommandLine::Get(), TEXT("ProvaBassa"))) for (TActorIterator<ACactusProva> It(GetWorld()); It; ++It) { It->Grandezza = 0.55f; It->Costruisci(); }
 	Dice(TEXT("Togli cinque spine e raccoglile da terra: alla macchinetta valgono una cannuccia"));
@@ -108,7 +110,7 @@ bool ADetenuto::Premuto(const FKey& K) const
 
 bool ADetenuto::AppenaPremuto(const FKey& K) const
 {
-	if (bAuto) return (K == EKeys::LeftMouseButton && bAutoGiu && !bAutoGiuPrima) || (K == EKeys::E && bAutoE) || (K == EKeys::RightMouseButton && bAutoFuori);
+	if (bAuto) return (K == EKeys::LeftMouseButton && bAutoGiu && !bAutoGiuPrima) || (K == EKeys::E && bAutoE) || (K == EKeys::RightMouseButton && bAutoFuori) || (AutoTasto.IsValid() && K == AutoTasto);
 	const APlayerController* PC = Cast<APlayerController>(GetController());
 	return PC && PC->WasInputKeyJustPressed(K);
 }
@@ -131,17 +133,18 @@ void ADetenuto::Tick(float Dt)
 	if (!Sveglio()) Rinviene(Dt);
 	else
 	{
-		Pannello();
-		Tasti();
-		if (AppenaPremuto(EKeys::R) && !bPreme && !bMenu && !bBottega)
+		if (!bInventario) { Pannello(); Tasti(); }
+		if (AppenaPremuto(EKeys::R) && !bPreme && !bMenu && !bBottega && !bInventario)
 		{
 			if (Gesti()) Esci();
 			for (TActorIterator<ACactusProva> It(GetWorld()); It; ++It) It->Costruisci();
 			Dice(TEXT("Le spine sono ricresciute"));
 		}
-		if (AppenaPremuto(EKeys::F) && !bPreme && !bMenu && !bBottega) BeviRiserva();
-		if ((bMenu || bBottega || Gesti()) && (bRaccoglie || Accese.Num() > 0)) FineRaccolta();
-		if (bMenu) Menu(Dt); else if (bBottega) Bottega(Dt); else if (Gesti()) Lavora(Dt); else Cammina(Dt);
+		if (AppenaPremuto(EKeys::F) && !bPreme && !bMenu && !bBottega && !bInventario) BeviRiserva();
+		if (bInventario) MuoviInventario();
+		else if (AppenaPremuto(EKeys::I) && !bPreme && !bMenu && !bBottega && !bPannello && !bRaccoglie && VistaMenu <= 0.f && Paglia != EPaglia::Beve && Paglia != EPaglia::Sfila) ApriInventario();
+		if ((bMenu || bBottega || bInventario || Gesti()) && (bRaccoglie || Accese.Num() > 0)) FineRaccolta();
+		if (bInventario) {} else if (bMenu) Menu(Dt); else if (bBottega) Bottega(Dt); else if (Gesti()) Lavora(Dt); else Cammina(Dt);
 	}
 	bAutoGiuPrima = bAutoGiu;
 	MuoviSete(Dt);
@@ -744,6 +747,17 @@ void ADetenuto::MuoviCamera(float Dt)
 	Camera->SetFieldOfView(FMath::FInterpTo(Camera->FieldOfView, FMath::Lerp(P->CampoVisivo, AMacchinetta::CampoVeduta, V) - Stretta * (12.f + (bPreme ? 5.f * Riempito : 0.f) + Botta * 7.f), Dt, 14.f));
 }
 
+/** Davanti alla vetrina l'immagine scorre a destra senza girare la camera, come lo spostamento dell'ottica: a sinistra resta il posto per il cartellino */
+void ADetenuto::CalcCamera(float Dt, FMinimalViewInfo& Quadro)
+{
+	Super::CalcCamera(Dt, Quadro);
+	const APlayerController* PC = Cast<APlayerController>(GetController());
+	if (!PC || VistaMenu <= 0.f) return;
+	int32 L = 0, A = 0;
+	PC->GetViewportSize(L, A);
+	if (A > 0) Quadro.OffCenterProjectionOffset.X = -Scaffale::Scosta(float(L) / A) * Morbido(VistaMenu);
+}
+
 void ADetenuto::FaiMano()
 {
 	// Spazio della mano: X in avanti, Y a destra, Z in alto; nell'origine si toccano pollice e indice.
@@ -1320,7 +1334,7 @@ void ADetenuto::Suona(FName Nome, float Volume, float Tono)
 
 FString ADetenuto::CartellaProve() const
 {
-	return FPaths::ConvertRelativePathToFull(FPaths::ProjectDir() / TEXT("../../../08_test/screenshot") / (bAutoRaccolta ? TEXT("raccolta") : bAutoSete ? TEXT("sete") : bAutoPinz ? TEXT("pinzette") : bAutoMacchina ? TEXT("macchinetta") : TEXT("prototipo_spina")));
+	return FPaths::ConvertRelativePathToFull(FPaths::ProjectDir() / TEXT("../../../08_test/screenshot") / (bAutoInterfaccia ? TEXT("interfaccia") : bAutoRaccolta ? TEXT("raccolta") : bAutoSete ? TEXT("sete") : bAutoPinz ? TEXT("pinzette") : bAutoMacchina ? TEXT("macchinetta") : TEXT("prototipo_spina")));
 }
 
 void ADetenuto::Foto(const FString& Nome) const
@@ -1372,6 +1386,7 @@ void ADetenuto::Auto(float Dt)
 	if (bAutoPinz) { AutoPinzette(Dt); return; }
 	if (bAutoSete) { AutoSete(Dt); return; }
 	if (bAutoRaccolta) { AutoRaccolta(Dt); return; }
+	if (bAutoInterfaccia) { AutoInterfaccia(Dt); return; }
 	if (bLavora && !bMano && Miscela > 0.99f && InTasca <= 0.f)	// mentre va in tasca e' fuori dallo schermo
 	{
 		// quanto scendono, rispetto alla sabbia, il moncone, la manetta e l'ultima maglia

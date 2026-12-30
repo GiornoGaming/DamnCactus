@@ -20,4 +20,5 @@ def posa_venditore():
     J = json.loads((RADICE / "02_modelli/personaggi/venditore/venditore.json").read_text())["clip"]; metti_animale(att, "Venditore", TUTTI["Venditore"], J, 0, *DOVE, GIRO); vista((0, 0, 126), -5, -95)
     esito["attori"] = sorted(x.get_actor_label() for x in att.get_all_level_actors()); esito["salvato"] = liv.save_current_level()
 PASSI = [("Arrivano i suoni della raccolta", suoni), ("Arrivano le figurine", figurine), ("Il venditore va al suo posto", posa_venditore)]
+if os.environ.get("SOLO") == "figurine": PASSI = PASSI[1:2]      # -Solo figurine: senza toccare il livello
 exec((_p / "passi_editor.py").read_text(encoding="utf-8"))

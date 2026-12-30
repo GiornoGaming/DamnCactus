@@ -1,5 +1,6 @@
 // Le spine cadono a terra e non contano finche' non le si raccoglie: si guardano, si tiene premuto, si prendono a manciate. In tasca ce ne sta un tanto.
 #include "Raccolta.h"
+#include "Scaffale.h"
 #include "Animale.h"
 #include "Detenuto.h"
 #include "Macchinetta.h"
@@ -11,7 +12,6 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/PlayerController.h"
 #include "HAL/FileManager.h"
-#include "Materials/MaterialInstanceDynamic.h"
 #include "Misc/FileHelper.h"
 
 namespace
@@ -54,48 +54,18 @@ const FContenitore& Raccolta::Contenitore(int32 I)
 
 int32 Raccolta::Quale(const FString& Nome) { for (int32 L = 1; L < Arnesi; ++L) if (Nome == Arnese(L).Nome) return L; return 0; }
 
-FBox2D Raccolta::Riga(int32 I, double Largo) { const FVector2D O(Largo - 690.0, 262.0 + 112.0 * I); return FBox2D(O, O + FVector2D(630.0, 102.0)); }
-
-TArray<FPezzoMontato> Raccolta::Blocchi(int32 L)
+FPezzoMontato Raccolta::InMano(int32 L)
 {
-	TArray<FPezzoMontato> V;
-	auto Uno = [&V](const TCHAR* Forma, FVector Dove, FVector Cm, FLinearColor C, FRotator R = FRotator::ZeroRotator)
-	{
-		FPezzoMontato P;
-		P.Mesh = LoadObject<UStaticMesh>(nullptr, *FString::Printf(TEXT("/Engine/BasicShapes/%s.%s"), Forma, Forma));
-		P.Posto = FTransform(R, Dove, Cm / 100.0);
-		P.Tinta = C;
-		V.Add(P);
-	};
-	const FLinearColor Juta(0.42f, 0.27f, 0.12f), Corda(0.13f, 0.07f, 0.03f), Legno(0.33f, 0.16f, 0.06f), Rete(0.34f, 0.34f, 0.32f), Buio(0.05f, 0.045f, 0.04f), Ferro(0.20f, 0.21f, 0.22f);
-	if (L == 1)
-	{
-		// il centro nell'origine, la bocca in alto
-		Uno(TEXT("Sphere"), FVector(0, 0, -3), FVector(23, 19, 24), Juta);
-		Uno(TEXT("Cylinder"), FVector(0, 0, 9), FVector(11, 10, 8), Juta);
-		Uno(TEXT("Cylinder"), FVector(0, 0, 9.5), FVector(12.4, 11.4, 1.8), Corda);
-		Uno(TEXT("Cone"), FVector(0, 0, 14.5), FVector(17, 15, 8), Juta, FRotator(0, 0, 180));
-	}
-	else if (L == 2)
-	{
-		Uno(TEXT("Cylinder"), FVector::ZeroVector, FVector(38, 38, 7), Legno);
-		Uno(TEXT("Cylinder"), FVector(0, 0, 0.3), FVector(34, 34, 7.2), Buio);
-		for (int32 I = -3; I <= 3; ++I)
-		{
-			const double Q = 4.6 * I, Lunga = 2.0 * FMath::Sqrt(16.6 * 16.6 - Q * Q);
-			Uno(TEXT("Cube"), FVector(Q, 0, 4.1), FVector(0.7, Lunga, 0.5), Rete);
-			Uno(TEXT("Cube"), FVector(0, Q, 4.2), FVector(Lunga, 0.7, 0.5), Rete);
-		}
-		Uno(TEXT("Cube"), FVector(26, 0, 0), FVector(16, 3.4, 2.6), Legno);
-	}
-	else if (L == 3)
-	{
-		// l'origine sta fra i denti, il manico sale
-		Uno(TEXT("Cylinder"), FVector(0, 0, 72), FVector(3, 3, 130), Legno);
-		Uno(TEXT("Cube"), FVector(0, 0, 7), FVector(3, 44, 3), Ferro);
-		for (int32 I = -4; I <= 4; ++I) Uno(TEXT("Cube"), FVector(-1.5, 5.0 * I, 2), FVector(1.2, 1.2, 9), Ferro, FRotator(-14, 0, 0));
-	}
-	return V;
+	// nome del modello, dove va a finire l'origine e com'e' girato
+	FPezzoMontato P;
+	const TCHAR* Dove[] = { TEXT(""), TEXT("/Game/DamnCactus/Oggetti/sacchetto/SM_Sacchetto.SM_Sacchetto"), TEXT("/Game/DamnCactus/Oggetti/setaccio/SM_Setaccio.SM_Setaccio"), TEXT("/Game/DamnCactus/Oggetti/rastrello/SM_Rastrello.SM_Rastrello") };
+	if (L < 1 || L >= Arnesi) return P;
+	P.Mesh = LoadObject<UStaticMesh>(nullptr, Dove[L]);
+	// sacchetto: il collo pende da una parte, qui la bocca guarda in alto. Setaccio: coricato, il manico verso X. Rastrello: capovolto, il manico sale e i denti guardano verso -X
+	const FQuat R = L == 1 ? FQuat::FindBetweenNormals(FVector(11.85, 0, 16.3).GetSafeNormal(), FVector::UpVector) : L == 2 ? FRotationMatrix::MakeFromYZ(FVector::UpVector, -FVector::ForwardVector).ToQuat() : FRotationMatrix::MakeFromYZ(-FVector::ForwardVector, -FVector::UpVector).ToQuat();
+	const FVector Centro = L == 1 ? FVector(0, 0, 13) : L == 2 ? FVector(0.5, 0, 33.3) : FVector(0, 8, 132);	// il punto del modello che sta nella mano
+	P.Posto = FTransform(R, -R.RotateVector(Centro));
+	return P;
 }
 
 // ---------------------------------------------------------------- quanto ci sta
@@ -111,14 +81,20 @@ int64 ADetenuto::ATerra(bool bValore) const
 	return N;
 }
 
-/** Il migliore che c'e' in tasca; 0 = mani nude */
+/** Sempre il migliore che si possiede, qualunque cosa ci sia nella barra (scelta dell'utente, 2026-12-30); 0 = mani nude */
 int32 ADetenuto::LivelloRaccolta() const { for (int32 L = Raccolta::Arnesi - 1; L > 0; --L) if (Scorta[L] > 0) return L; return 0; }
+
+int32 ADetenuto::MiglioreRaccolta() const
+{
+	int32 L = LivelloRaccolta();
+	for (int32 I = Raccolta::Arnesi - 1; I > 0 && L == 0; --I) if (bArneseComprato[I]) L = I;
+	return L;
+}
 
 /** Nella barra gli attrezzi per raccogliere hanno un posto solo: ci sta il migliore */
 void ADetenuto::PostoRaccolta()
 {
-	int32 L = LivelloRaccolta();
-	for (int32 I = Raccolta::Arnesi - 1; I > 0 && L == 0; --I) if (bArneseComprato[I]) L = I;
+	const int32 L = MiglioreRaccolta();
 	if (L == 0) return;
 	if (FString* P = Barra.FindByPredicate([](const FString& N) { return Raccolta::Quale(N) > 0; })) *P = Raccolta::Arnese(L).Nome;
 	else NellaBarra(Raccolta::Arnese(L).Nome);
@@ -128,7 +104,6 @@ void ADetenuto::PostoRaccolta()
 
 void ADetenuto::FaiArnesi()
 {
-	UMaterialInterface* M = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/DamnCactus/Materiali/M_Blocco.M_Blocco"));
 	ArneseVisto.Reset();
 	ArneseVisto.Add(nullptr);
 	for (int32 L = 1; L < Raccolta::Arnesi; ++L)
@@ -137,12 +112,7 @@ void ADetenuto::FaiArnesi()
 		R->SetupAttachment(Camera);
 		R->SetUsingAbsoluteLocation(true); R->SetUsingAbsoluteRotation(true); R->SetUsingAbsoluteScale(true);
 		R->RegisterComponent();
-		for (const FPezzoMontato& P : Raccolta::Blocchi(L))
-		{
-			UStaticMeshComponent* C = ACactusProva::Pezzo(this, R, *P.Mesh->GetPathName(), P.Posto, false);
-			C->SetMaterial(0, M);
-			if (UMaterialInstanceDynamic* D = C->CreateAndSetMaterialInstanceDynamic(0)) D->SetVectorParameterValue(TEXT("Color"), P.Tinta);
-		}
+		if (const FPezzoMontato P = Raccolta::InMano(L); P.Mesh) ACactusProva::Pezzo(this, R, *P.Mesh->GetPathName(), P.Posto, false);
 		R->SetVisibility(false, true);
 		ArneseVisto.Add(R);
 	}
@@ -537,12 +507,12 @@ void ADetenuto::AutoRaccolta(float Dt)
 			Verifica(Contenitore == 0 && Riserva == 2.f, TEXT("uno zaino prima del gilet non si compra"));
 			// col mouse, sulla riga del gilet
 			int32 L = 1, H = 1; Cast<APlayerController>(GetController())->GetViewportSize(L, H);
-			const double Largo = 900.0 * L / H; const FVector2D Q = Raccolta::Riga(0, Largo).GetCenter();
-			AutoCursore = FVector2D(Q.X / Largo, Q.Y / 900.0);
+			const double Largo = Scaffale::Alto * L / H; const FVector2D Q = Scaffale::Merce(0, Largo).GetCenter();
+			AutoCursore = FVector2D(Q.X / Largo, Q.Y / Scaffale::Alto);
 			break;
 		}
 		if (AutoFila == 4) { AutoFila = 5; bAutoGiu = true; break; }
-		if (AutoFila == 5) { bAutoGiu = false; AutoFila = 6; AutoTempo = 3.f; break; }
+		if (AutoFila == 5) { bAutoGiu = false; bAutoE = true; AutoFila = 6; AutoTempo = 3.f; break; }	// il clic sceglie, E compra
 		if (AutoTempo < 4.2f) break;
 		if (AutoFila == 6) { AutoFila = 7; Verifica(Contenitore == 1 && FMath::IsNearlyEqual(Riserva, 1.f, 0.001f) && Capienza() == 250, FString::Printf(TEXT("comprato il gilet con un litro: ora ci stanno %d spine"), Capienza())); Foto(TEXT("06_gilet_comprato")); break; }
 		if (AutoFila == 7) { AutoFila = 8; bAutoFuori = true; break; }
@@ -574,6 +544,7 @@ void ADetenuto::AutoRaccolta(float Dt)
 			break;
 		}
 		if (AutoTempo > 15.7f && AutoFila == 3) { AutoFila = 4; Foto(TEXT("08_sacchetto")); }
+		if (AutoTempo > 19.f && AutoTempo < 21.6f && (AutoFilaTempo += Dt) > 0.15f) { AutoFilaTempo = 0.f; Foto(FString::Printf(TEXT("vendita_rastrello_%02d"), int32((AutoTempo - 19.f) * 10.f))); }
 		if (AutoTempo > 21.7f && AutoFila == 4) { AutoFila = 5; Foto(TEXT("09_rastrello")); }
 		if (AutoTempo < 25.f) break;
 		Verifica(bBorraccia && Scorta[1] == 2 && Scorta[2] == 1 && Scorta[3] == 1, FString::Printf(TEXT("comprati borraccia, sacchetto con un ricambio, setaccio e rastrello (%d, %d, %d)"), Scorta[1], Scorta[2], Scorta[3]));

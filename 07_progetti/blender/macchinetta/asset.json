@@ -1,6 +1,6 @@
 {
  "nome": "Macchinetta",
- "lavoro": "macchinetta_v003",
+ "lavoro": "macchinetta_v005",
  "tipo": "prop",
  "altezza_m": 1.75,
  "px_cima": 350,
@@ -441,6 +441,25 @@
     "rough": 0.3,
     "alfa": 0.25
    }
+  },
+  {
+   "nome": "Petrolio",
+   "tipo": "vetro",
+   "colore": [
+    64,
+    110,
+    108
+   ],
+   "roughness": 0.62,
+   "sporco": 0.3,
+   "vista": {
+    "colore": [
+     0.05,
+     0.15,
+     0.15
+    ],
+    "rough": 0.62
+   }
   }
  ],
  "cuciture_gradi": {
@@ -676,9 +695,9 @@
     "spirale"
    ],
    "perno": [
-    -440.0,
-    -84,
-    1459
+    -410.8,
+    -139,
+    1522
    ],
    "asse": "Y",
    "prova": [
@@ -693,9 +712,9 @@
     "arco"
    ],
    "perno": [
-    -359.5,
+    183.7,
     -38,
-    888
+    877
    ]
   },
   {
@@ -804,6 +823,8 @@
   "spirale": 1.6,
   "tacca": 2,
   "barra_cornice": 1.5,
-  "tubo": 1.6
+  "tubo": 1.6,
+  "cartelli": 2.8,
+  "interno": 0.8
  }
 }

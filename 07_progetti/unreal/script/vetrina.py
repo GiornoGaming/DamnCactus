@@ -1,10 +1,10 @@
 """L_Vetrina: tutti i modelli insieme, da girare a piedi (copia di L_ProvaSpina, che non cambia). lancia_editor.ps1 -Script vetrina.py
 Si guarda verso +X. Fila davanti: attrezzi, macchinetta, ritrovamenti di Konver. Dietro: i cactus. A sinistra (Y negative): gli animali. In fondo a destra: il venditore."""
-import unreal
+import unreal, os
 from pathlib import Path
 _p = Path(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir())).parent / "script"
 exec((_p / "importa_animali.py").read_text(encoding="utf-8").split("\nPASSI = [")[0]); exec((_p / "oggetti_dati.py").read_text(encoding="utf-8")); ESITO = ESITO.with_name("vetrina.json"); VT = f"{G}/Maps/L_Vetrina"; RT = f"{G}/Ritrovamenti"; K = unreal.MathLibrary; CL = lambda n: unreal.load_class(None, f"/Script/DamnCactus.{n}")
-NOMI = {"cannuccia": "Cannuccia", "borraccia": "Borraccia", "pinzette": "Pinzette", "coltellino": "Coltellino", "sega": "Sega", "pettine": "Pettine", "nastro": "Nastro", "pinza": "Pinza", "rullo": "Rullo", "rasoio": "Rasoio", "epilatore": "Epilatore", "aspiraspine": "Aspiraspine", "aspiraspine_bocca": "Bocca aspiraspine", "decespugliatore": "Decespugliatore", "motosega": "Motosega"}
+NOMI = {"cannuccia": "Cannuccia", "borraccia": "Borraccia", "pinzette": "Pinzette", "coltellino": "Coltellino", "sega": "Sega", "pettine": "Pettine", "nastro": "Nastro", "pinza": "Pinza", "rullo": "Rullo", "rasoio": "Rasoio", "epilatore": "Epilatore", "aspiraspine": "Aspiraspine", "aspiraspine_bocca": "Bocca aspiraspine", "decespugliatore": "Decespugliatore", "motosega": "Motosega", "sacchetto": "Sacchetto", "setaccio": "Setaccio", "rastrello": "Rastrello"}; RACCOLTA = ("sacchetto", "setaccio", "rastrello")
 att = unreal.get_editor_subsystem(unreal.EditorActorSubsystem); V = lambda *p: unreal.Vector(*map(float, p)); dentro = {}
 def apri():
     liv = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
@@ -21,9 +21,10 @@ def montato(n, pezzi, gruppi=(), p=(0, 0, 0), yaw=0, urta=True, lontano=None, pe
     if lontano: a.set_editor_property("lontano", lontano)
     if cat: catena(a)
     a.set_actor_location(V(*p), False, False); return a      # lo spostamento lo fa rimontare con i pezzi
-def attrezzi():
+def attrezzi(solo=()):      # quelli per raccogliere stanno a sinistra della fila: a destra c'e' la macchinetta
     for i, c in enumerate(ATTREZZI):
-        y = -780 + i * 120; a = montato(c, oggetto(c), p=(500, y, 0), yaw=0 if c == "sega" else 90, cat=c == "motosega"); o, b = a.get_actor_bounds(False); alto = b.z * 2; base = 92 if alto < 45 else 70 if alto < 90 else 30; cubo("Base_" + c, (500, y, base / 2), (62, 78, base)); a.set_actor_location(V(500 - (o.x - 500), y - (o.y - y), base - (o.z - b.z) + .1), False, False); dentro[c] = [round(v * 2, 1) for v in (b.x, b.y, b.z)]; scritta(NOMI[c], (468, y, base - 9), 6.5)
+        if solo and c not in solo: continue
+        y = -780 + i * 120 if c not in RACCOLTA else -900 - 120 * RACCOLTA.index(c); a = montato(c, oggetto(c), p=(500, y, 0), yaw=0 if c == "sega" else 90, cat=c == "motosega"); o, b = a.get_actor_bounds(False); alto = b.z * 2; base = 92 if alto < 45 else 70 if alto < 90 else 30; cubo("Base_" + c, (500, y, base / 2), (62, 78, base)); a.set_actor_location(V(500 - (o.x - 500), y - (o.y - y), base - (o.z - b.z) + .1), False, False); dentro[c] = [round(v * 2, 1) for v in (b.x, b.y, b.z)]; scritta(NOMI[c], (468, y, base - 9), 6.5)
     a = metti(CL("Macchinetta"), "macchinetta", (520, 1010, 0), 90); a.set_editor_property("pezzi", oggetto("macchinetta")); a.set_editor_property("merci", merci()); a.set_actor_location(V(520, 1010, 0), False, False)
 def cactus():
     for f, x, nomi in (("fico", 1500, "Fico d'India"), ("cholla", 2150, "Cholla"), ("saguaro", 3000, "Saguaro")):
@@ -70,6 +71,14 @@ def giro_camera():
         if not FOGLI and n in ("Foglietti", "Documenti", "Giornali") or n == "Roccia" and not EAL.does_asset_exist(f"{G}/Rocce/SM_RocciaBilico"): continue
         t = unreal.Tappa(); [t.set_editor_property(k, v) for k, v in (("nome", n), ("da", V(*da)), ("a", V(*a)), ("guarda_da", V(*gd)), ("guarda_a", V(*ga)), ("secondi", float(s)), ("campo", float(c)))]; segui and t.set_editor_property("segui", CHI_E["V_" + segui[0]]); L.append(t)
     g.set_editor_property("tappe", L); metti(unreal.PlayerStart, "Partenza", (-250, 0, 100), 0); vista((-600, -300, 260), -10, 10)
+def macchinetta():
+    """Solo la macchinetta e gli attrezzi per raccogliere, il resto del livello non si tocca."""
+    liv = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem); liv.load_level(VT); nome = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world().get_name(); assert nome == "L_Vetrina", nome
+    via = {"V_macchinetta"} | {f"V_{p}{n}" for c in RACCOLTA for p, n in (("", c), ("Base_", c), ("Nome_", NOMI[c]))}
+    for a in att.get_all_level_actors():
+        if a.get_actor_label() in via: att.destroy_actor(a)
+    attrezzi(RACCOLTA)
 def salva(): esito["dentro"] = dentro; esito["attori"] = len(att.get_all_level_actors()); esito["salvato"] = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).save_current_level()
 PASSI = [("Apro la vetrina", apri), ("Gli attrezzi e la macchinetta", attrezzi), ("I cactus e il picchio", cactus), ("I ritrovamenti di Konver", ritrovamenti), ("Animali e venditore", vivi), ("Le rocce", rocce), ("Il giro di camera", giro_camera), ("Salvo la vetrina", salva)]
+if os.environ.get("SOLO") == "macchinetta": PASSI = [("La macchinetta e gli attrezzi per raccogliere", macchinetta), ("Salvo la vetrina", salva)]      # -Solo macchinetta
 exec((_p / "passi_editor.py").read_text(encoding="utf-8"))

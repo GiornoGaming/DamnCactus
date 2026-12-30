@@ -2,7 +2,7 @@
 Dal Blender all'Unreal la Y cambia segno: una rotazione attorno a X o Z cambia verso, attorno a Y no."""
 import math
 PROPS = RADICE / "02_modelli/props"; OG = f"{G}/Oggetti"
-ATTREZZI = ["cannuccia", "borraccia", "pinzette", "coltellino", "sega", "pettine", "nastro", "pinza", "rullo", "rasoio", "epilatore", "aspiraspine", "aspiraspine_bocca", "decespugliatore", "motosega"]
+ATTREZZI = ["cannuccia", "borraccia", "pinzette", "coltellino", "sega", "pettine", "nastro", "pinza", "rullo", "rasoio", "epilatore", "aspiraspine", "aspiraspine_bocca", "decespugliatore", "motosega", "sacchetto", "setaccio", "rastrello"]
 ALTRI = ["macchinetta", "mangianastri"]
 _M = {n.replace("_", ""): getattr(unreal.MotoPezzo, n) for n in dir(unreal.MotoPezzo) if n.isupper()}; VV, GI = _M["VAEVIENE"], _M["GIRA"]
 # pezzo: (moto, asse in Unreal, gradi in Unreal o gradi al secondo, corsa in cm, tempi)
@@ -33,9 +33,9 @@ def oggetto(c):
 def catena(a):
     a.set_editor_property("maglie", [EAL.load_asset(f"{OG}/motosega/SM_Motosega_Maglia{i}") for i in (1, 2, 3, 4)]); a.set_editor_property("giro_catena", unreal.Vector4(4.02, 38.6, 65.4, -1.15)); a.set_editor_property("quante_maglie", 56); a.set_editor_property("velocita_catena", 160.0)
 # quanti gesti dura ogni cosa (00_design/economia.py); la borraccia non si rompe
-USI = {"cannuccia": 1, "coltellino": 25, "borraccia": 250, "pinzette": 250, "pettine": 170, "sega": 15, "nastro": 170, "pinza": 125, "rullo": 100, "rasoio": 100, "motosega": 20, "epilatore": 100, "decespugliatore": 85, "aspiraspine": 65}
+USI = {"cannuccia": 1, "coltellino": 25, "borraccia": 250, "pinzette": 250, "pettine": 170, "sega": 15, "nastro": 170, "pinza": 125, "rullo": 100, "rasoio": 100, "motosega": 20, "epilatore": 100, "decespugliatore": 85, "aspiraspine": 65, "sacchetto": 200, "setaccio": 200, "rastrello": 200}
 def merci():
-    """I quattordici posti della vetrina, da posti.json (lo scrive vetrina_piena.py in Blender)."""
+    """I diciassette posti della vetrina, da posti.json (lo scrive vetrina_piena.py in Blender)."""
     out = []
     for d in json.loads((PROPS / "macchinetta/posti.json").read_text(encoding="utf-8")):
         x, z, p = d["posto_mm"]; m = unreal.Merce(); n = max(1, min(11, round(1 + 10 * math.log(USI[d["oggetto"]]) / math.log(250))))

@@ -1,14 +1,14 @@
 """Le figurine per la barra dei cinque posti: il modello del gioco, messo in diagonale, su fondo trasparente. 256 px in 03_texture/interfaccia/T_Icona_<nome>.png
-blender -b <oggetto>_gioco.blend --python icone.py -- <nome> <gradi di lato>"""
+blender -b <oggetto>_gioco.blend --python icone.py -- <nome> <gradi di lato> [quanto si inclina, 38]"""
 import bpy, sys, os
 from mathutils import Vector as V, Matrix
 from math import radians
-nome, lato = sys.argv[-2], float(sys.argv[-1]); QUI = os.path.dirname(os.path.abspath(__file__)); FUORI = os.path.abspath(f'{QUI}/../../../03_texture/interfaccia'); os.makedirs(FUORI, exist_ok=True)
+_a = sys.argv[sys.argv.index('--') + 1:]; nome, lato, giu = _a[0], float(_a[1]), float(_a[2]) if len(_a) > 2 else 38; QUI = os.path.dirname(os.path.abspath(__file__)); FUORI = os.path.abspath(f'{QUI}/../../../03_texture/interfaccia'); os.makedirs(FUORI, exist_ok=True)
 sc = bpy.context.scene; M = [o for o in bpy.data.objects if o.type == 'MESH' and not o.hide_render]; print('OGGETTI', [o.name for o in M])
 for o in bpy.data.objects:
     if o.type in ('LIGHT', 'CAMERA'): o.hide_render = True
 bpy.context.view_layer.update(); P = [o.matrix_world @ V(c) for o in M for c in o.bound_box]; cen = sum(P, V()) / len(P)
-R = Matrix.Rotation(radians(38), 4, 'Y') @ Matrix.Rotation(radians(lato), 4, 'Z'); W = {o: o.matrix_world.copy() for o in M}
+R = Matrix.Rotation(radians(giu), 4, 'Y') @ Matrix.Rotation(radians(lato), 4, 'Z'); W = {o: o.matrix_world.copy() for o in M}
 for o in M:
     if o.parent not in M: o.matrix_world = R @ Matrix.Translation(-cen) @ W[o]
 bpy.context.view_layer.update(); P = [o.matrix_world @ V(c) for o in M for c in o.bound_box]; g = max(max(p[i] for p in P) - min(p[i] for p in P) for i in (0, 2)); c0 = V([(max(p[i] for p in P) + min(p[i] for p in P)) / 2 for i in range(3)])

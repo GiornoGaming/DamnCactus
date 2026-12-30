@@ -66,11 +66,20 @@ def spina_(m, cx, cz, h, ppm=6.):      # una spina vera: base tonda, punta sotti
 SCURO = (62, 42, 32)
 testo_(O("insegna"), "DAMN CACTUS", -222, 1698, 44, (122, 34, 18)); testo_(O("targa_soldi"), "DA SPENDERE", 412, 1616, 19, SCURO); testo_(O("scheda"), "DURATA", 412 - 125 + 34, 1392, 13, (44, 38, 34)); testo_(O("targa_liberta"), "ALLA LIBERTÀ", 412, 1048, 15, (44, 38, 34)); testo_(O("pulsante"), "COMPRA", 412, 1262, 36, (250, 226, 196))
 spina_(O("targa_soldi"), 412 + 62, 1576, 36); spina_(O("scheda"), 412 + 62, 1434, 36)
-for z_, n_, passo_ in ((1404, 5, 145), (1156, 5, 145), (908, 4, 181)):
-    for i_ in range(n_): spina_(O("targhette"), -150 + passo_ * (i_ - (n_ - 1) / 2) + (25 if n_ == 5 else 32), z_ - 38.5, 19)
+PV = {}; exec(compile(open(QUI + "posti_vetrina.py", encoding="utf-8").read(), "posti_vetrina.py", "exec"), PV)
+for x_, z_, p_ in PV["POSTI"]: spina_(O("targhette"), x_ + PV["SPINA_X"](p_), z_ - 38.5, 21 if PV["grande"](p_) else 19)
+ct_ = O("cartelli"); C = np.where(ct_[:, None], lin(np.array([[232, 218, 186.]])) * (.88 + .24 * medio)[:, None], C)      # smalto crema, scritta petrolio, in verticale: stacca dal fondo e non si confonde con i prezzi
+def verticale_(m, t, cx, cz, h, col, forza=.94, ppm=5.):      # come testo_, ma si legge dal basso in alto
+    f = F2(400); b = f.getbbox(t); q = f.getbbox("H"); k = (q[3] - q[1]) / h; W_, H_ = b[2] - b[0] + 80, q[3] - q[1] + 240; im = Image.new("L", (W_, H_), 0); ImageDraw.Draw(im).text((40 - b[0], 120 - q[1]), t, 255, f)
+    im = im.resize((max(2, int(W_ / k * ppm)), max(2, int(H_ / k * ppm))), Image.LANCZOS); tinta(m, col, posa(m & (nor[:, 1] < -.6), np.asarray(im, np.float32) / 255, (MZ - cz) / (W_ / k) + .5, -(MX - cx) / (H_ / k) + .5) * forza * (.86 + .2 * medio))
+PT_ = (12, 44, 44)
+for x_, z_, h_, g_t, p_t in PV["CARTELLI"]:
+    if p_t and h_ > 200: verticale_(ct_, f"{g_t} {p_t}", x_, z_, 20, PT_, .97)
+    elif p_t: verticale_(ct_, g_t, x_ - 7, z_, 14.5, PT_, .97); verticale_(ct_, p_t, x_ + 9.5, z_, 12.5, PT_, .97)
+    else: verticale_(ct_, g_t, x_, z_, 18 if len(g_t) < 9 else 17, PT_, .97)
 sml = K("Smalto"); tinta(sml, (150, 104, 70), sm(.60, .80, fbm(pos, 30, 151, 4)) * .45)
-lu_ = O("lucchetto") & (nor[:, 1] < -.6); tinta(lu_, (30, 22, 18), np.maximum(sm(4.6, 3.8, np.hypot(MX + 359.5, MZ - 854)), ((np.abs(MX + 359.5) < 1.8) & (MZ < 854) & (MZ > 843)) * 1.))
-for x0, z0, n_ in ((-520, 690, 5), (-430, 696, 5), (-340, 688, 5), (-512, 616, 5), (-424, 610, 3), (110, 560, 5), (196, 554, 4)):      # i giorni contati sulla vernice
+lu_ = O("lucchetto") & (nor[:, 1] < -.6); tinta(lu_, (30, 22, 18), np.maximum(sm(4.6, 3.8, np.hypot(MX - PV['LUC'][0], MZ - PV['LUC'][1] - 2)), ((np.abs(MX - PV['LUC'][0]) < 1.8) & (MZ < PV['LUC'][1] + 2) & (MZ > PV['LUC'][1] - 9)) * 1.))
+for x0, z0, n_ in ((-520, 522, 5), (-430, 527, 5), (-340, 520, 5), (-545, 450, 5), (-250, 526, 3), (110, 525, 5), (196, 519, 4)):      # i giorni contati sulla vernice
     for k_ in range(min(n_, 4)): riga_(FR, (x0 + 15 * k_ + k_ % 2 * 2, z0 + 48 + k_ % 3 * 3), (x0 + 15 * k_ - 3, z0 + k_ % 2 * 4), 2.6, (92, 52, 40), .9)
     if n_ == 5: riga_(FR, (x0 - 14, z0 + 8), (x0 + 62, z0 + 42), 2.6, (92, 52, 40), .9)
 le = K("Legno"); vena = .5 + .5 * np.sin(MX * .55 + 9 * fbm(pos * [3, 3, .35], 22, 109)); tinta(le, (74, 38, 24), vena * .55); tinta(le, (164, 108, 72), sm(.58, .7, fbm(pos * [1, 1, .3], 60, 111)) * .5)
@@ -79,13 +88,15 @@ sp = K("Spine"); tinta(sp, (196, 158, 92), sm(.4, .7, fbm(pos * [1, 1, .4], 18, 
 E[:] = 0; E[K("Luce")] = lin(np.array([255, 206, 122.]))
 
 sporco = np.where(fe, sporco * .45, sporco)
-tinta(ac & O("spirale"), (112, 98, 86), np.ones(N) * .45)      # le spirali restano indietro rispetto alla merce
+sp_ = O("spirale"); tinta(sp_, (58, 48, 44), np.ones(N) * .82); sporco = np.where(sp_, .75, sporco)      # le spirali restano indietro rispetto alla merce
+pe = K("Petrolio"); C[pe] = lin(BASE)[cl][pe] * (1 + .16 * (largo[pe] - .5) + .10 * (medio[pe] - .5))[:, None]; tinta(pe, (38, 70, 70), sm(.50, .78, fbm(pos, 6, 161, 4)) * .55); tinta(pe & O("ripiani", "divisori"), (54, 86, 84), np.ones(N) * .45)      # smalto petrolio (scelta dell'utente, 2026-12-30): il fondo un filo piu' chiaro dei ripiani
+tinta(pe, (120, 92, 74), sm(.70, .78, fbm(pos, 20, 163, 5) + .10 * np.exp(-np.clip(MA + 73, 0, 99) / 6) * O("ripiani")) * .8); sporco = np.where(pe, sporco * .35, sporco)
 # ---------- vetro: polvere negli angoli e in basso, centro pulito, crepe sui punti misurati nel disegno
-ve = K("Vetro"); ix_ = np.flatnonzero(ve); vx, vz = MX[ix_], MZ[ix_]; U_, V_ = (vx + 150) / 731, (vz - 1215) / 785      # -0,5..0,5
+ve = K("Vetro"); ix_ = np.flatnonzero(ve); vx, vz = MX[ix_], MZ[ix_]; U_, V_ = (vx + 150) / 731, (vz - 1120) / 975      # -0,5..0,5
 b_ = np.minimum(.5 - np.abs(U_), (.5 - np.abs(V_)) * 1.35); n1, n2 = fbm(pos[ix_], 5, 131, 6), fbm(pos[ix_], 60, 137, 4)
 p_ = n1 + .30 * np.exp(-np.clip(b_, 0, 1) / .10) + .20 * sm(.0, -.42, V_) - .13 * np.exp(-(U_ ** 2 / .07 + (V_ - .06) ** 2 / .05)); velo = sm(.70, 1.2, p_ + .16 * (n2 - .5))      # e' anche il menu: la polvere resta negli angoli
 c_v = np.array([196, 154, 106.]) + (n2[:, None] - .5) * 46; op = .03 + .34 * velo
-CREPE = [[[36,1607],[70,1560],[92,1528],[84,1508],[96,1486]],[[150,1607],[118,1556],[92,1528]],[[215,1466],[160,1500],[92,1528]],[[92,1528],[40,1470],[22,1404]],[[215,970],[150,922],[112,888],[60,870]],[[112,888],[88,896]],[[150,922],[168,900],[215,892]],[[-515,1540],[-470,1572],[-440,1607]]]
+CREPE = [[[36,1607],[62,1592],[84,1590]],[[215,1572],[176,1590],[150,1607]],[[215,780],[150,732],[112,698],[60,680]],[[112,698],[88,706]],[[150,732],[168,710],[215,702]],[[-515,1540],[-470,1572],[-440,1607]]]
 dc = np.full(len(ix_), 99., np.float32); rc = np.random.default_rng(1)
 for c0 in CREPE:
     pt = []

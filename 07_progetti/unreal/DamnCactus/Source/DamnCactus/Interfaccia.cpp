@@ -1,7 +1,7 @@
 #include "Interfaccia.h"
 #include "Detenuto.h"
 #include "ParametriSpina.h"
-#include "Raccolta.h"
+#include "Scaffale.h"
 #include "Engine/Texture2D.h"
 #include "Fonts/FontMeasure.h"
 #include "Framework/Application/SlateApplication.h"
@@ -112,30 +112,14 @@ namespace
 		/** Allineamento: 0 sinistra, 0.5 centro, 1 destra */
 		void Testo(const FString& T, FVector2D P, float Corpo, FLinearColor C, float Allinea = 0.f, bool bForte = true)
 		{
-			const FSlateFontInfo F = FCoreStyle::GetDefaultFontStyle(bForte ? "Bold" : "Regular", FMath::Max(6, FMath::RoundToInt(Corpo * U)));
+			const FSlateFontInfo F = FCoreStyle::GetDefaultFontStyle("BoldCondensed", FMath::Max(6, FMath::RoundToInt(Corpo * 1.1f * U)));
 			const FVector2D D(FSlateApplication::Get().GetRenderer()->GetFontMeasureService()->Measure(T, F));
 			P.X -= D.X * Allinea;
 			const FVector2f S(1.5f * U, 1.5f * U);
 			FSlateDrawElement::MakeText(E, L, G.ToPaintGeometry(FVector2f(D), FSlateLayoutTransform(FVector2f(P) + S)), T, F, ESlateDrawEffect::None, FLinearColor(0, 0, 0, 0.6f * C.A));
 			FSlateDrawElement::MakeText(E, L + 1, G.ToPaintGeometry(FVector2f(D), FSlateLayoutTransform(FVector2f(P))), T, F, ESlateDrawEffect::None, C);
 		}
-		/** Scritta al centro con un cartellino scuro dietro: si legge anche sopra la vetrina */
-		void Cartellino(const FString& T, FVector2D P, float Corpo, FLinearColor C)
-		{
-			if (T.IsEmpty()) return;
-			const FVector2D D(FSlateApplication::Get().GetRenderer()->GetFontMeasureService()->Measure(T, FCoreStyle::GetDefaultFontStyle("Bold", FMath::Max(6, FMath::RoundToInt(Corpo * U)))));
-			Riquadro(FVector2D(P.X - D.X * 0.5 - 14 * U, P.Y - 3 * U), D + FVector2D(28, 6) * U, Scuro.CopyWithNewOpacity(0.80f * C.A));
-			++L;
-			Testo(T, P, Corpo, C, 0.5f);
-		}
 	};
-
-	FString Migliaia(int64 N)
-	{
-		FString S = FString::Printf(TEXT("%lld"), N);
-		for (int32 I = S.Len() - 3; I > 0; I -= 3) S.InsertAt(I, TEXT("."));
-		return S;
-	}
 }
 
 void SInterfaccia::Construct(const FArguments& Args)
@@ -168,148 +152,18 @@ int32 SInterfaccia::OnPaint(const FPaintArgs&, const FGeometry& G, const FSlateR
 	else if (D->bLavora && D->Premio() > 1) N.Bordo(Dim, 90 * U, Oro.CopyWithNewOpacity(0.1f * D->Premio()));
 	++Livello;
 
-	// la pena
-	N.Testo(Migliaia(FMath::Max<int64>(0, 1000000 - D->Contate)), FVector2D(Dim.X - 36 * U, 24 * U), 34, Arancio, 1.f);
-	Livello += 2;
-	N.Testo(TEXT("spine alla libertà"), FVector2D(Dim.X - 36 * U, 76 * U), 13, Panna, 1.f, false);
-	Livello += 2;
-	if (!D->bMenu) N.Testo(FString::Printf(TEXT("Da spendere: %s"), *Migliaia(D->Monete)), FVector2D(Dim.X - 36 * U, 100 * U), 16, Panna, 1.f);
-	Livello += 2;
-	if (D->Perfetti > 0 && !D->bBottega)
-	{
-		N.Testo(FString::Printf(TEXT("PREMIO x%d"), D->Premio()), FVector2D(Dim.X - 36 * U, 180 * U), 26 + 3 * D->Premio(), Oro, 1.f);
-		Livello += 2;
-		// quante ne mancano al prossimo gradino
-		const int32 Salto = P->Salto();
-		const int32 Piene = D->Premio() >= P->Tetto() ? Salto : D->Perfetti % Salto;
-		for (int32 I = 0; I < Salto; ++I)
-		{
-			N.Riquadro(FVector2D(Dim.X - (36 + 26 * (Salto - I)) * U, 168 * U), FVector2D(22, 7) * U, I < Piene ? Oro : Scuro.CopyWithNewOpacity(0.5f));
-		}
-		++Livello;
-	}
-	if (D->Punture() > 0)
-	{
-		N.Testo(FString::Printf(TEXT("Spine nella mano: %d   (Q)"), D->Punture()), FVector2D(Dim.X - 36 * U, 128 * U), 18, FLinearColor(1.f, 0.3f, 0.2f), 1.f);
-		Livello += 2;
-	}
-
-	// l'acqua: una goccia che si svuota. Batte quando hai sete
-	{
-		const bool bSete = D->Acqua < ADetenuto::Assetato, bSecco = D->RestaDaSveglio() < 1.f;
-		const float Botta = P->AcquaPerPuntura > 0.f ? D->Dolore : 0.f;	// una puntura toglie acqua: la goccia sobbalza e si fa rossa
-		const float Alta = 84.f * (1.f + 0.22f * Botta) * (bSete ? 1.f + 0.05f * FMath::Sin(FPlatformTime::Seconds() * 7.0) : 1.f);
-		const FVector2D O(76.0 * U, Dim.Y - 64.0 * U);	// il fondo della goccia
-		// mezza larghezza a una certa altezza (0 = fondo, 1 = punta): tonda sotto, a punta sopra
-		auto Mezza = [](float H) { return H < 0.36f ? 0.36f * FMath::Sqrt(FMath::Max(0.f, 1.f - FMath::Square(1.f - H / 0.36f))) : 0.36f * FMath::Pow(FMath::Cos(HALF_PI * (H - 0.36f) / 0.64f), 1.35f); };
-		auto Goccia = [&](float Piu, float Fino, FLinearColor C)
-		{
-			const float A = (Alta + 2.f * Piu) * U, Passo = 1.f;
-			for (float Y = 0.f; Y < A * Fino; Y += Passo)
-			{
-				const float W = Mezza((Y + 0.5f) / A) * A;
-				N.Riquadro(FVector2D(O.X - W, O.Y + Piu * U - Y - Passo), FVector2D(2.f * W, Passo + 0.5f), C);
-			}
-			++Livello;
-		};
-		Goccia(4.f + 3.f * Botta, 1.f, FMath::Lerp(bSete ? FLinearColor(1.f, 0.35f, 0.25f) : Nuvola, FLinearColor(1.f, 0.10f, 0.05f), FMath::Min(1.f, 1.6f * Botta)));
-		Goccia(0.f, 1.f, Notte);
-		Goccia(0.f, D->Acqua, Cielo);
-		// il riflesso
-		N.Riquadro(O + FVector2D(-17, -34) * U, FVector2D(5, 16) * U, Nuvola.CopyWithNewOpacity(D->Acqua > 0.42f ? 0.85f : 0.2f)); ++Livello;
-		// a secco il giro attorno alla goccia si accorcia: finito quello si sviene
-		if (bSecco)
-		{
-			const FVector2D Centro(O.X, O.Y - 36.0 * U);
-			N.Arco(Centro, 58 * U, 0.f, 1.f, 9 * U, Notte.CopyWithNewOpacity(0.7f)); ++Livello;
-			N.Arco(Centro, 58 * U, 1.f - D->RestaDaSveglio(), 1.f, 6 * U, FLinearColor(1.f, 0.16f, 0.08f)); ++Livello;
-		}
-		N.Testo(bSecco ? TEXT("Gola secca") : bSete ? TEXT("Hai sete") : TEXT("Acqua"), FVector2D(O.X, O.Y + (bSecco ? 26 : 10) * U), 14, bSete ? FLinearColor(1.f, 0.45f, 0.35f) : Panna, 0.5f);
-		Livello += 2;
-	}
-
-	// una figurina, tutta colorata o spenta
-	auto Figurina = [&](const FString& Nome, FVector2D O, float Lato, float Chiara)
-	{
-		const TObjectPtr<UTexture2D>* T = D->Figurine.Find(Nome);
-		if (!T) return;
-		TSharedPtr<FSlateBrush>& B = Figure.FindOrAdd(Nome);
-		if (!B) { B = MakeShared<FSlateBrush>(); B->SetResourceObject(T->Get()); B->ImageSize = FVector2D(256, 256); B->DrawAs = ESlateBrushDrawType::Image; }
-		FSlateDrawElement::MakeBox(Fuori, Livello, G.ToPaintGeometry(FVector2f(FVector2D(Lato, Lato) * U), FSlateLayoutTransform(FVector2f(O))), B.Get(), ESlateDrawEffect::None, FLinearColor(1.f, 1.f, 1.f, Chiara));
-		++Livello;
-	};
-	// accanto all'acqua: quante spine si hanno addosso e quante ce ne stanno; sotto, la borraccia
-	if (!D->bMenu)
-	{
-		auto Riserva = [&](const FString& Nome, const FString& Scritta, float Piena, FLinearColor Col, FVector2D O, float Scossa)
-		{
-			O.X += 7.0 * U * Scossa * FMath::Sin(FPlatformTime::Seconds() * 40.0);
-			N.Riquadro(O, FVector2D(206, 56) * U, Scuro.CopyWithNewOpacity(0.55f)); ++Livello;
-			Figurina(Nome, O + FVector2D(5, 4) * U, 48.f, 1.f);
-			N.Testo(Scritta, O + FVector2D(60, 5) * U, 15, Col);
-			Livello += 2;
-			N.Riquadro(O + FVector2D(60, 36) * U, FVector2D(136, 10) * U, Notte); ++Livello;
-			N.Riquadro(O + FVector2D(60, 36) * U, FVector2D(136.0 * FMath::Clamp(Piena, 0.f, 1.f), 10) * U, Col); ++Livello;
-		};
-		const int32 Massimo = D->Capienza();
-		const float Piena = float(D->TascaPena) / Massimo, Scossa = FMath::Max(0.f, 1.f - D->PienoEta / 0.4f);
-		const FVector2D O(142.0 * U, Dim.Y - (D->bBorraccia ? 180.0 : 118.0) * U);
-		Riserva(Raccolta::Contenitore(D->Contenitore).Nome, FString::Printf(TEXT("%s / %s"), *Migliaia(D->TascaPena), *Migliaia(Massimo)), Piena, Piena >= 1.f ? FLinearColor(1.f, 0.35f, 0.25f) : Piena > 0.8f ? Oro : Panna, O, Scossa);
-		if (D->bBorraccia) Riserva(TEXT("borraccia"), FString::Printf(TEXT("%.1f / %.0f litri"), D->Riserva, D->RiservaMassima()).Replace(TEXT(".0"), TEXT("")).Replace(TEXT("."), TEXT(",")), D->Riserva / D->RiservaMassima(), Cielo, O + FVector2D(0, 62) * U, 0.f);
-		FString Sopra;
-		if (Piena >= 1.f) Sopra = TEXT("Pieno: versa alla macchinetta");
-		else if (const int64 Terra = D->ATerra(false); Terra > 0) Sopra = FString::Printf(TEXT("A terra: %s"), *Migliaia(Terra));
-		if (D->Tasca > D->TascaPena && Piena < 1.f) Sopra += FString::Printf(TEXT("%sAddosso valgono %s"), Sopra.IsEmpty() ? TEXT("") : TEXT("   "), *Migliaia(D->Tasca));
-		N.Testo(Sopra, O - FVector2D(0, 26) * U, 14, Piena >= 1.f ? FLinearColor(1.f, 0.45f, 0.35f) : Panna);
-		Livello += 2;
-	}
-
-	// la barra: cinque posti, tasti da 1 a 5, la durata sopra ogni oggetto
-	if (!D->bMenu && !D->bBottega)
-	{
-		const float Lato = 70.f, Fra = 8.f, Tutta = ADetenuto::Posti * (Lato + Fra) - Fra;
-		for (int32 I = 0; I < ADetenuto::Posti; ++I)
-		{
-			const FVector2D O(Dim.X * 0.5 + (I * (Lato + Fra) - Tutta * 0.5f) * U, Dim.Y - 126.0 * U);
-			const bool bPieno = D->Barra.IsValidIndex(I), bInMano = D->InUso == I + 1 || (D->bRaccoglie && bPieno && Raccolta::Quale(D->Barra[I]) > 0);
-			const int32 Quanti = bPieno ? D->Quanti(D->Barra[I]) : 0;
-			if (bInMano) { N.Riquadro(O - FVector2D(3, 3) * U, FVector2D(Lato + 6, Lato + 6) * U, Fiamma); ++Livello; }
-			N.Riquadro(O, FVector2D(Lato, Lato) * U, (bInMano ? FLinearColor(0.10f, 0.045f, 0.015f) : Scuro).CopyWithNewOpacity(bInMano ? 0.92f : bPieno ? 0.62f : 0.34f)); ++Livello;
-			if (bPieno)
-			{
-				Figurina(D->Barra[I], O + FVector2D(5, 5) * U, Lato - 10.f, Quanti > 0 ? 1.f : 0.25f);
-				// la durata di quello aperto; sotto un quinto lampeggia
-				const float Resta = D->DurataDi(D->Barra[I]);
-				const FVector2D L(Lato * U, 8.0 * U), Q = O - FVector2D(0, 15) * U;
-				const bool bPoco = Quanti > 0 && Resta <= 0.2f && FMath::Fmod(FPlatformTime::Seconds() * 2.5, 1.0) > 0.5;
-				N.Riquadro(Q - FVector2D(2, 2) * U, L + FVector2D(4, 4) * U, Nuvola.CopyWithNewOpacity(Quanti > 0 ? 0.85f : 0.3f)); ++Livello;
-				N.Riquadro(Q, L, Notte); ++Livello;
-				if (!bPoco) N.Riquadro(Q, FVector2D(L.X * Resta, L.Y), Resta > 0.5f ? Verde : Resta > 0.2f ? Oro : Rosso);
-				++Livello;
-				N.Testo(FString::Printf(TEXT("x%d"), Quanti), O + FVector2D(Lato - 6, Lato - 25) * U, 13, Quanti > 0 ? Panna : FLinearColor(1.f, 0.45f, 0.35f), 1.f);
-			}
-			N.Testo(FString::FromInt(I + 1), O + FVector2D(6, 3) * U, 12, Panna.CopyWithNewOpacity(bPieno ? 1.f : 0.45f));
-			Livello += 2;
-		}
-	}
-
-	// la durata, accanto all'oggetto in mano: come i punti vita
-	FVector2D Qui;
-	if (D->PuntoOggetto(Qui))
-	{
-		const float Resta = D->Durata();
-		const FVector2D Lunga(120 * U, 13 * U), O(FMath::Clamp(Qui.X * Pix + 34 * U, 20.0 * U, Dim.X - 160.0 * U), FMath::Clamp(Qui.Y * Pix - 8 * U, 130.0 * U, Dim.Y - 150.0 * U));
-		N.Riquadro(O - FVector2D(3, 3) * U, Lunga + FVector2D(6, 6) * U, Nuvola.CopyWithNewOpacity(0.85f)); ++Livello;
-		N.Riquadro(O, Lunga, Notte); ++Livello;
-		N.Riquadro(O, FVector2D(Lunga.X * Resta, Lunga.Y), Resta > 0.5f ? Verde : Resta > 0.2f ? Oro : Rosso); ++Livello;
-		N.Testo(TEXT("Cannuccia"), O + FVector2D(0, -27 * U), 13, Panna);
-		Livello += 2;
-	}
+	// lo scaffale: contatore, acqua, barra, aiuti. Le schermate intere stanno piu' sotto
+	FScaffale X(Fuori, G, Livello, *D, Memoria);
+	const bool bIntera = D->bMenu || D->bBottega || D->bInventario || D->VistaMenu > 0.f;
+	if (!bIntera && D->Sveglio()) X.Gioco();
+	++Livello;
+	if (FVector2D Qui; !bIntera && D->PuntoOggetto(Qui)) X.Oggetto(Qui * Pix);
+	++Livello;
 
 	// il cerchio, sulla spina scelta
 	const FSpina* S = D->Scelta();
 	FVector2D C;
-	if (D->Gesti() && S && D->Inquadrata() && D->PuntoSpina(*S, C))
+	if (!D->bInventario && D->Gesti() && S && D->Inquadrata() && D->PuntoSpina(*S, C))
 	{
 		C *= Pix;
 		if (!D->bMano) C += FVector2D(FMath::Sin(FPlatformTime::Seconds() * 29.0), FMath::Sin(FPlatformTime::Seconds() * 35.0 + 1.0)) * (D->bPreme ? 2.6f : 1.2f) * D->Tremore * P->CerchioIrregolare * U;	// trema con la mano
@@ -377,46 +231,11 @@ int32 SInterfaccia::OnPaint(const FPaintArgs&, const FGeometry& G, const FSlateR
 
 	// puntatore
 	float MX = 0.f, MY = 0.f;
-	if (D->bMano && !D->bPreme && PC->GetMousePosition(MX, MY))	// sul cactus il cerchio basta: e' lui che si sposta
+	if (D->bMano && !D->bPreme && !D->bInventario && PC->GetMousePosition(MX, MY))	// sul cactus il cerchio basta: e' lui che si sposta
 	{
 		N.Arco(FVector2D(MX, MY) * Pix, 4 * U, 0.f, 1.f, 3 * U, Panna); ++Livello;
 	}
-	else if (D->bMenu)
-	{
-		// in vetrina il menu e' la macchinetta stessa: qui solo il puntatore e una riga di aiuto
-		if (PC->GetMousePosition(MX, MY)) { N.Arco(FVector2D(MX, MY) * Pix, 9 * U, 0.f, 1.f, 5 * U, Notte.CopyWithNewOpacity(0.8f)); ++Livello; N.Arco(FVector2D(MX, MY) * Pix, 9 * U, 0.f, 1.f, 2.5f * U, Panna); ++Livello; }
-		if (D->VistaMenu > 0.9f) { N.Cartellino(D->ConsiglioMenu(), FVector2D(Dim.X * 0.5, Dim.Y - 88 * U), 19, Oro); Livello += 2; }
-	}
-	else if (D->bBottega)
-	{
-		// il venditore: nero, e il colore e' solo della sua merce
-		const FVector2D O(Dim.X - 720 * U, 150 * U);
-		N.Riquadro(O, FVector2D(690, 640) * U, FLinearColor(0.006f, 0.006f, 0.007f, 0.93f)); ++Livello;
-		N.Riquadro(O, FVector2D(5, 640) * U, Panna.CopyWithNewOpacity(0.8f)); ++Livello;
-		N.Testo(TEXT("IL VENDITORE"), O + FVector2D(34, 24) * U, 30, Panna);
-		N.Testo(TEXT("Si paga in acqua"), O + FVector2D(36, 70) * U, 14, Panna.CopyWithNewOpacity(0.7f), 0.f, false);
-		N.Testo(D->bBorraccia ? FString::Printf(TEXT("Hai %.1f litri"), D->Riserva).Replace(TEXT(".0"), TEXT("")).Replace(TEXT("."), TEXT(",")) : FString(TEXT("Non hai una borraccia")), O + FVector2D(656, 34) * U, 20, D->bBorraccia ? Cielo : FLinearColor(1.f, 0.45f, 0.35f), 1.f);
-		Livello += 2;
-		for (int32 K = 1; K < Raccolta::Contenitori; ++K)
-		{
-			const FContenitore& X = Raccolta::Contenitore(K);
-			const FBox2D Q = Raccolta::Riga(K - 1, Dim.X / U);
-			const FVector2D A = Q.Min * U;
-			const bool bMio = K <= D->Contenitore, bTocca = K == D->Contenitore + 1, bScelto = K == D->VoceBottega;
-			const float Chiara = bMio ? 0.55f : bTocca ? 1.f : 0.35f;
-			if (bScelto) { N.Riquadro(A - FVector2D(3, 3) * U, (Q.GetSize() + FVector2D(6, 6)) * U, Panna); ++Livello; }
-			N.Riquadro(A, Q.GetSize() * U, bScelto ? FLinearColor(0.05f, 0.05f, 0.055f) : FLinearColor(0.02f, 0.02f, 0.022f)); ++Livello;
-			Figurina(X.Nome, A + FVector2D(12, 8) * U, 86.f, Chiara);
-			N.Testo(X.Detto, A + FVector2D(120, 18) * U, 23, Panna.CopyWithNewOpacity(Chiara));
-			N.Testo(FString::Printf(TEXT("porta %s spine"), *Migliaia(X.Tiene)), A + FVector2D(121, 58) * U, 15, Panna.CopyWithNewOpacity(0.8f * Chiara), 0.f, false);
-			N.Testo(bMio ? FString(K == D->Contenitore ? TEXT("addosso") : TEXT("superato")) : ADetenuto::Litri(X.Litri) + (X.Litri == 1.f ? TEXT(" litro") : TEXT(" litri")), A + FVector2D(608, 34) * U, bMio ? 16 : 23, (bMio ? Panna : D->Riserva + 0.001f >= X.Litri ? Cielo : FLinearColor(1.f, 0.45f, 0.35f)).CopyWithNewOpacity(FMath::Max(0.5f, Chiara)), 1.f);
-			Livello += 2;
-		}
-		N.Testo(D->ConsiglioBottega(), O + FVector2D(345, 594) * U, 14, Oro, 0.5f);
-		Livello += 2;
-		if (PC->GetMousePosition(MX, MY)) { N.Arco(FVector2D(MX, MY) * Pix, 9 * U, 0.f, 1.f, 5 * U, Notte.CopyWithNewOpacity(0.8f)); ++Livello; N.Arco(FVector2D(MX, MY) * Pix, 9 * U, 0.f, 1.f, 2.5f * U, Panna); ++Livello; }
-	}
-	else if (!D->Gesti())
+	else if (!bIntera && !D->Gesti() && D->Sveglio())
 	{
 		if (D->bRaccoglie)
 		{
@@ -424,12 +243,7 @@ int32 SInterfaccia::OnPaint(const FPaintArgs&, const FGeometry& G, const FSlateR
 			N.Arco(Dim * 0.5, 20 * U, 0.f, D->FaseRaccolta, 4 * U, Oro); ++Livello;
 		}
 		N.Arco(Dim * 0.5, 3 * U, 0.f, 1.f, 2.5f * U, Panna.CopyWithNewOpacity(D->CactusVicino() ? 1.f : 0.4f)); ++Livello;
-		if (D->bRaccoglie) { if (D->DaRaccogliere() == 0 && D->FaseRaccolta <= 0.f) { N.Testo(D->bLontane ? TEXT("Vai verso le altre") : TEXT("Guarda le spine a terra"), Dim * 0.5 + FVector2D(0, 34 * U), 15, Panna, 0.5f); Livello += 2; } }
-		else if (D->DaRaccogliere() > 0) { N.Testo(D->Spazio() > 0 ? FString::Printf(TEXT("Tieni premuto per raccogliere (%d)"), D->DaRaccogliere()) : FString(TEXT("Non ci sta altro: versa alla macchinetta")), Dim * 0.5 + FVector2D(0, 26 * U), 17, Panna, 0.5f); Livello += 2; }
-		else if (D->MacchinaVicina()) { N.Testo(D->Tasca > 0 ? FString::Printf(TEXT("E   versa %s e scegli"), *Migliaia(D->Tasca)) : FString(TEXT("E   guarda la vetrina")), Dim * 0.5 + FVector2D(0, 26 * U), 19, Panna, 0.5f); Livello += 2; }
-		else if (D->bLontane) { N.Testo(TEXT("Avvicinati per raccogliere"), Dim * 0.5 + FVector2D(0, 26 * U), 17, Panna, 0.5f); Livello += 2; }
-		else if (D->CactusVicino() && D->Miscela < 0.05f) { N.Testo(D->CactusVicino()->RimasteTotali() > 0 ? D->VuolePinzette() ? TEXT("Clicca per spinare rametti e tronco") : TEXT("Clicca per spinare i rametti") : D->Cannucce > 0 ? TEXT("Clicca per bere") : TEXT("Pulito: per bere serve una cannuccia"), Dim * 0.5 + FVector2D(0, 26 * U), 17, Panna, 0.5f); Livello += 2; }
-		else if (D->MercanteVicino()) { N.Testo(TEXT("E per comprare"), Dim * 0.5 + FVector2D(0, 26 * U), 17, Panna, 0.5f); Livello += 2; }
+		X.Inviti(); ++Livello;
 	}
 
 	for (const FScoppio& B : D->Scoppi)
@@ -448,37 +262,12 @@ int32 SInterfaccia::OnPaint(const FPaintArgs&, const FGeometry& G, const FSlateR
 		}
 		++Livello;
 	}
-	for (const FScritta& T : D->Scritte)
-	{
-		const float K = T.Eta / 1.1f;
-		N.Testo(T.Testo, FVector2D(FMath::Clamp(T.Punto.X * Pix, 200.0 * U, Dim.X - 200.0 * U), FMath::Max(150.0 * U, T.Punto.Y * Pix + (-100.f - T.Corpo - 60.f * K) * U)), T.Corpo, T.Colore.CopyWithNewOpacity(1.f - K * K), 0.5f);
-		Livello += 2;
-	}
-	if (D->AvvisoEta < 3.5f)
-	{
-		const FLinearColor CA = Panna.CopyWithNewOpacity(FMath::Clamp(3.5f - D->AvvisoEta, 0.f, 1.f));
-		if (D->bMenu) N.Cartellino(D->Avviso, FVector2D(Dim.X * 0.5, 22 * U), 20, CA); else if (D->bBottega) N.Cartellino(D->Avviso, FVector2D((Dim.X - 720 * U) * 0.5, 40 * U), 17, CA); else N.Testo(D->Avviso, FVector2D(Dim.X * 0.5, Dim.Y * 0.1 + 74 * U), 22, CA, 0.5f);
-		Livello += 2;
-	}
-
-	// comandi
-	FString Guida = TEXT("WASD cammina   Mouse guarda   Clic scegli il cactus, o raccogli da terra   1-5 attrezzi   F borraccia   R fa ricrescere le spine   Tab numeri");
-	if (!D->Gesti() && D->Punture() > 0) Guida = TEXT("WASD cammina   Mouse guarda   Clic scegli il cactus   Q togli le spine dalla mano   Tab numeri");
-	if (D->bMenu) Guida = TEXT("Clic o WASD scegli   E o COMPRA per comprare   Tasto destro esci");
-	if (D->bBottega) Guida = TEXT("Clic o W / S scegli   E per comprare   Tasto destro esci");
-	if (!D->bLavora && D->bMano) Guida = TEXT("Tieni premuto e rilascia   WASD cammina   Q abbassa la mano");
-	if (D->bLavora)
-	{
-		Guida = D->bMano ? TEXT("Tieni premuto e rilascia   Q torna al cactus") : D->Paglia != EPaglia::Tasca ? TEXT("Tieni premuto e rilascia per infilare la cannuccia   A / D cambia rametto   Tasto destro esci   Tab numeri") : TEXT("Tieni premuto e rilascia   A / D cambia lato   1-5 attrezzi   Q la tua mano   Tasto destro esci   Tab numeri   T rametto pulito (prova)");
-		if (const ACactusProva* K = D->CactusAttivo())
-		{
-			const int32 Restano = K->Rimaste(D->ZonaAttiva());
-			N.Testo((K->SulTronco(D->ZonaAttiva()) ? FString::Printf(TEXT("Tronco, lato %d di %d   "), D->ZonaAttiva() - K->Rametti + 1, K->Zone.Num() - K->Rametti) : FString::Printf(TEXT("Rametto %d di %d   "), D->ZonaAttiva() + 1, K->Rametti)) + (Restano > 0 ? FString::Printf(TEXT("spine rimaste: %d"), Restano) : K->DaBere(D->ZonaAttiva()) ? FString(D->Cannucce > 0 ? TEXT("pulito: c'è acqua") : TEXT("pulito: serve una cannuccia")) : FString(TEXT("asciutto"))), FVector2D(36 * U, 28 * U), 17, Panna);
-			Livello += 2;
-		}
-	}
-	if (D->bMenu) N.Cartellino(Guida, FVector2D(Dim.X * 0.5, Dim.Y - 42 * U), 13, Panna); else N.Testo(Guida, FVector2D(Dim.X * 0.5, Dim.Y - 44 * U), 13, Panna.CopyWithNewOpacity(0.85f), 0.5f, false);
-	Livello += 2;
+	if (!bIntera) X.Volanti(Pix);
+	if (D->bMenu) X.Macchinetta(); else if (D->bBottega) X.Bottega(); else if (D->bInventario) X.Inventario();
+	++Livello;
+	if (!D->bInventario) X.Avviso();
+	if ((D->bMenu && D->VistaMenu > 0.8f) || D->bBottega || D->bInventario) X.Freccia();
+	++Livello;
 
 	if (D->bPannello)
 	{
@@ -510,10 +299,9 @@ int32 SInterfaccia::OnPaint(const FPaintArgs&, const FGeometry& G, const FSlateR
 		const float Si = FMath::Clamp((D->Svenuto - 1.7f) / 0.4f, 0.f, 1.f) * FMath::Clamp((4.7f - D->Svenuto) / 0.4f, 0.f, 1.f);
 		if (Si > 0.f)
 		{
-			N.Testo(TEXT("Sei svenuto"), FVector2D(Dim.X * 0.5, Dim.Y * 0.5 - 62 * U), 44, Arancio.CopyWithNewOpacity(Si), 0.5f);
-			Livello += 2;
-			N.Testo(D->PersoSvenendo > 0 ? FString::Printf(TEXT("Hai perso le spine che avevi in tasca: %s"), *Migliaia(D->PersoSvenendo)) : FString(TEXT("In tasca non avevi spine: non hai perso niente")), FVector2D(Dim.X * 0.5, Dim.Y * 0.5 + 16 * U), 20, Panna.CopyWithNewOpacity(Si), 0.5f);
-			Livello += 2;
+			++Livello;
+			X.Svenuto(Si);
+			++Livello;
 		}
 	}
 	return Livello;

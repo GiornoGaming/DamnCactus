@@ -3,6 +3,7 @@
 #include "Animale.h"
 #include "Detenuto.h"
 #include "Raccolta.h"
+#include "Scaffale.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/PlayerController.h"
 
@@ -46,13 +47,19 @@ void ADetenuto::ChiudiBottega()
 	Puntatore(false);
 }
 
+bool ADetenuto::SiCompra() const { return VoceBottega == Contenitore + 1 && Riserva + 0.001f >= Raccolta::Contenitore(VoceBottega).Litri; }
+
 FString ADetenuto::ConsiglioBottega() const
 {
 	const int32 I = VoceBottega;
 	const FContenitore& C = Raccolta::Contenitore(I);
 	if (I <= Contenitore) return TEXT("Ce l'hai già");
 	if (I > Contenitore + 1) return FString::Printf(TEXT("Prima serve: %s"), *FString(Raccolta::Contenitore(I - 1).Detto).ToLower());
-	if (Riserva + 0.001f >= C.Litri) return TEXT("E o clic per comprare");
+	if (SiCompra())
+	{
+		const FString R = Litri(Riserva - C.Litri);
+		return R == TEXT("0") ? FString(TEXT("Poi la borraccia resta vuota")) : R == TEXT("1") ? FString(TEXT("Poi ti resta 1 litro")) : FString::Printf(TEXT("Poi ti restano %s litri"), *R);
+	}
 	if (!bBorraccia) return TEXT("Vuole acqua, e non sai dove metterla: la borraccia si compra alla macchinetta");
 	if (C.Litri > RiservaMassima()) return TEXT("La borraccia non basta: servirà un recipiente più grande");
 	return FString::Printf(TEXT("Ti mancano %s litri: bevi quando non hai sete, il di più finisce nella borraccia"), *Litri(C.Litri - Riserva));
@@ -66,19 +73,26 @@ void ADetenuto::Bottega(float Dt)
 	if (!PC || !Mercante.IsValid() || AppenaPremuto(EKeys::RightMouseButton) || AppenaPremuto(EKeys::Q) || AppenaPremuto(EKeys::Escape)) { ChiudiBottega(); return; }
 	// lui a sinistra, la merce a destra
 	PC->SetControlRotation(FMath::RInterpTo(PC->GetControlRotation(), FRotator(-3.f, (Mercante->GetActorLocation() - GetActorLocation()).Rotation().Yaw + 17.f, 0.f), Dt, 5.f));
-	const int32 N = Raccolta::Contenitori - 1, Giu = (AppenaPremuto(EKeys::S) || AppenaPremuto(EKeys::Down) ? 1 : 0) - (AppenaPremuto(EKeys::W) || AppenaPremuto(EKeys::Up) ? 1 : 0);
-	if (Giu) { VoceBottega = 1 + (VoceBottega - 1 + Giu + N) % N; Suona(TEXT("scegli"), 0.5f); }
-	int32 Sopra = 0, L = 1, H = 1;
+	// due file da due: A e D cambiano colonna, W e S fila. Il clic sceglie; E, o il pulsante, compra
+	const int32 N = Raccolta::Contenitori - 1;
+	int32 Voce = VoceBottega - 1;
+	if (AppenaPremuto(EKeys::A) || AppenaPremuto(EKeys::D) || AppenaPremuto(EKeys::Left) || AppenaPremuto(EKeys::Right)) Voce ^= 1;
+	if (AppenaPremuto(EKeys::W) || AppenaPremuto(EKeys::S) || AppenaPremuto(EKeys::Up) || AppenaPremuto(EKeys::Down)) Voce ^= 2;
+	int32 L = 1, H = 1;
 	FVector2D Q;
 	PC->GetViewportSize(L, H);
-	const double Largo = 900.0 * L / FMath::Max(1, H);
-	if (Cursore(Q)) for (int32 I = 1; I <= N; ++I) if (Raccolta::Riga(I - 1, Largo).IsInside(FVector2D(Q.X * Largo, Q.Y * 900.0))) Sopra = I;
-	if (Sopra && Sopra != VoceBottega && FVector2D::DistSquared(Q, CursorePrima) > 1e-7) { VoceBottega = Sopra; Suona(TEXT("scegli"), 0.4f); }
-	CursorePrima = Q;
-	if (!AppenaPremuto(EKeys::E) && !(Sopra && AppenaPremuto(EKeys::LeftMouseButton))) return;
-	if (Sopra && AppenaPremuto(EKeys::LeftMouseButton)) VoceBottega = Sopra;
+	const double Largo = Scaffale::Alto * L / FMath::Max(1, H);
+	bool bPulsante = false;
+	if (AppenaPremuto(EKeys::LeftMouseButton) && Cursore(Q))
+	{
+		const FVector2D P(Q.X * Largo, Q.Y * Scaffale::Alto);
+		for (int32 I = 0; I < N; ++I) if (Scaffale::Merce(I, Largo).IsInside(P)) Voce = I;
+		bPulsante = Scaffale::Compra(Largo).IsInside(P);
+	}
+	if (Voce + 1 != VoceBottega) { VoceBottega = Voce + 1; Suona(TEXT("scegli"), 0.5f); }
+	if (!AppenaPremuto(EKeys::E) && !bPulsante) return;
 	const FContenitore& C = Raccolta::Contenitore(VoceBottega);
-	if (VoceBottega != Contenitore + 1 || Riserva + 0.001f < C.Litri) { Suona(TEXT("presto"), 0.6f, 0.8f); return; }	// il perche' e' gia' scritto
+	if (!SiCompra()) { Suona(TEXT("presto"), 0.6f, 0.8f); return; }	// il perche' e' gia' scritto
 	Riserva = FMath::Max(0.f, Riserva - C.Litri);
 	Contenitore = VoceBottega;
 	Mercante->Incontra();	// fruga sotto il mantello e porge

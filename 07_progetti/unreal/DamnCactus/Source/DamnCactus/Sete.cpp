@@ -65,10 +65,10 @@ void ADetenuto::MuoviSete(float Dt)
 			if (Era > 0.f) Dice(TEXT("Gola secca: la mano trema. Bevi, o svieni"));
 			// mentre si beve, si compra o si regolano i numeri il tempo sta fermo
 			const float Prima = TempoSecco, Quasi = P->TempoSvenire * 0.67f;
-			if (!bBeve && !bMenu && !bBottega && !bPannello) TempoSecco += Dt;
+			if (!bBeve && !bMenu && !bBottega && !bInventario && !bPannello) TempoSecco += Dt;
 			if (Prima < Quasi && TempoSecco >= Quasi) Dice(TEXT("Ti gira la testa: bevi subito!"));
 			// mai a meta' di un gesto, ne' davanti alla vetrina
-			if (TempoSecco >= P->TempoSvenire && !bPreme && !bBeve && !bMenu && !bBottega && !bPannello && VistaMenu <= 0.f) Sviene();
+			if (TempoSecco >= P->TempoSvenire && !bPreme && !bBeve && !bMenu && !bBottega && !bInventario && !bPannello && VistaMenu <= 0.f) Sviene();
 		}
 	}
 	Acqua = FMath::FInterpTo(Acqua, AcquaMeta, Dt, 7.f);

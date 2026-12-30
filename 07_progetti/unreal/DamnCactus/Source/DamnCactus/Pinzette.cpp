@@ -3,6 +3,7 @@
 #include "Detenuto.h"
 #include "Macchinetta.h"
 #include "ParametriSpina.h"
+#include "Scaffale.h"
 #include "Raccolta.h"
 #include "Camera/CameraComponent.h"
 #include "Components/SkeletalMeshComponent.h"
@@ -37,6 +38,7 @@ void ADetenuto::FaiPinzette()
 	for (const FString& N : { NomePinz, NomePaglia, FString(TEXT("sacchetto")), FString(TEXT("setaccio")), FString(TEXT("rastrello")), FString(TEXT("borraccia")), FString(TEXT("tasche")), FString(TEXT("gilet")), FString(TEXT("marsupio")), FString(TEXT("zaino")), FString(TEXT("zaino_grande")) })
 		if (UTexture2D* T = LoadObject<UTexture2D>(nullptr, *FString::Printf(TEXT("/Game/DamnCactus/Interfaccia/T_Icona_%s.T_Icona_%s"), *N, *N), nullptr, LOAD_NoWarn | LOAD_Quiet)) Figurine.Add(N, T);
 		else UE_LOG(LogTemp, Error, TEXT("DamnCactus: manca la figurina %s"), *N);
+	Scaffale::Carica(Figurine);
 }
 
 // ---------------------------------------------------------------- la barra
@@ -52,7 +54,11 @@ float ADetenuto::DurataDi(const FString& O) const
 }
 
 /** Un oggetto comprato prende il primo posto libero e lo tiene per sempre, anche quando finisce */
-void ADetenuto::NellaBarra(const FString& O) { if (!Barra.Contains(O) && Barra.Num() < Posti) Barra.Add(O); }
+void ADetenuto::NellaBarra(const FString& O)
+{
+	if (Barra.Contains(O) || FuoriBarra.Contains(O)) return;
+	if (const int32 I = Barra.Find(FString()); I >= 0) Barra[I] = O; else if (Barra.Num() < Posti) Barra.Add(O);
+}
 
 void ADetenuto::Tasti()
 {
@@ -72,7 +78,7 @@ void ADetenuto::Tasti()
 void ADetenuto::ScegliPosto(int32 N)
 {
 	if (bPreme || bMenu || bBottega || bRaccoglie || Paglia == EPaglia::Beve || Paglia == EPaglia::Sfila) return;
-	if (!Barra.IsValidIndex(N - 1)) { Suona(TEXT("presto"), 0.4f, 1.2f); return; }
+	if (NelPosto(N - 1).IsEmpty()) { Suona(TEXT("presto"), 0.4f, 1.2f); return; }
 	const FString& O = Barra[N - 1];
 	if (O == NomePaglia) { Dice(Cannucce > 0 ? TEXT("La cannuccia esce da sola, quando un rametto è pulito") : TEXT("Cannucce finite: si comprano alla macchinetta")); return; }
 	if (Raccolta::Quale(O)) { Dice(Quanti(O) > 0 ? TEXT("Esce da solo: guarda le spine a terra e tieni premuto") : TEXT("Finito: il ricambio si compra alla macchinetta")); return; }
@@ -360,7 +366,7 @@ void ADetenuto::AutoPinzette(float Dt)
 		const int32 I = M->Merci.IndexOfByPredicate([](const FMerce& X) { return X.Oggetto == NomePinz; });
 		if (AutoFila == 0 && AutoTempo > 1.f) { AutoFila = 1; Monete = 149; bAutoE = true; break; }
 		if (AutoFila == 1 && AutoTempo > 2.4f) { AutoFila = 2; ScegliMerce(I); bAutoE = true; break; }
-		if (AutoFila == 2 && AutoTempo > 2.7f) { AutoFila = 3; Verifica(Pinzette == 0 && Monete == 149 && ConsiglioMenu().Contains(TEXT("1")), FString::Printf(TEXT("con 149 spine non si comprano (%s)"), *ConsiglioMenu())); Monete = 231; bAutoE = true; break; }
+		if (AutoFila == 2 && AutoTempo > 2.7f) { AutoFila = 3; FString Riga; Verifica(Pinzette == 0 && Monete == 149 && StatoVetrina(Riga) == EStatoMerce::Manca && Riga.Contains(TEXT("1")), FString::Printf(TEXT("con 149 spine non si comprano (%s)"), *Riga)); Monete = 231; bAutoE = true; break; }
 		if (AutoFila == 3 && AutoTempo > 3.2f) { AutoFila = 4; Verifica(Pinzette == 1 && Monete == 81 && Barra.Num() == 1 && Barra[0] == NomePinz && PrezzoDi(NomePinz) == 20, FString::Printf(TEXT("comprate a 150: restano %lld spine, il ricambio costa %d"), Monete, PrezzoDi(NomePinz))); }
 		if (AutoFila >= 4 && AutoFila < 8 && AutoTempo > 6.4f + 3.f * (AutoFila - 4)) { ++AutoFila; bAutoE = true; if (AutoFila == 5) Foto(TEXT("01_vetrina")); break; }
 		if (AutoTempo < 16.6f) break;

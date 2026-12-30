@@ -4,6 +4,13 @@ Una riga per decisione, la più recente in alto. Una decisione superata non si c
 
 | Data | Decisione | Motivo | Stato |
 |---|---|---|---|
+| 2026-12-30 | Le spine a terra si raccolgono sempre con l'attrezzo migliore che si possiede, qualunque cosa si metta nella barra | Scelta dell'utente fra questo e «quello scelto nella barra» | Attiva |
+| 2026-12-30 | Alla macchinetta l'oggetto scelto ha la targhetta accesa di giallo e viene avanti; gli altri oggetti si scuriscono, nomi e prezzi no | Scelta dell'utente: il faretto non evidenziava bene, la cornice non gli piaceva | Attiva |
+| 2026-12-30 | Interfaccia nella direzione A, «lo scaffale», per tutto, anche ciò che verrà: petrolio, targhette crema, stesso carattere. Colori e misure in `07_progetti/ui/stile_scaffale.json` | Scelta dell'utente fra tre direzioni; nella misura compatta, all'85%, che copre meno schermo | Attiva, nel gioco dal 2026-12-30 |
+| 2026-12-30 | Vetrina della macchinetta: cinque ripiani più larghi, fondo petrolio, spirali scure dietro agli oggetti, cartelli dei gruppi color crema | Scelta dell'utente: l'interno marrone si leggeva poco; il fondo scelto fra tre prove, la riga in più per dare spazio agli oggetti | Attiva |
+| 2026-12-30 | Quando si sceglie un oggetto alla macchinetta, un cartellino sopra la barra dice in due righe che cosa fa. Testi in `testi_oggetti.json` | Richiesta dell'utente | Fatta |
+| 2026-12-30 | La vetrina della macchinetta ha quattro ripiani, con gli oggetti divisi per uso e, dentro ogni gruppo, dal meno caro al più caro | Scelta dell'utente: in fila solo per prezzo era confusionaria | Attiva per i gruppi; i ripiani sono diventati cinque |
+| 2026-12-30 | Sacchetto da una base di Fab (CC-BY) ricolorata; setaccio e rastrello fatti da noi | Scelta dell'utente fra le basi trovate: per gli ultimi due niente di adatto | Fatta |
 | 2026-12-30 | Le spine tolte restano a terra e contano solo quando si raccolgono, tenendo premuto; sacchetto, setaccio e rastrello alla macchinetta | Richiesta dell'utente, anche in vista dell'armadillo che raccoglie. Prese, prezzi e durata li ha scelti Claude | Fatta, da giudicare giocando |
 | 2026-12-30 | Addosso ci sta un massimo di spine; gilet, marsupio, zaino e zaino grande dal venditore, pagati in acqua, visibili solo nell'interfaccia | Richiesta dell'utente. Capienze e litri li ha scelti Claude | Fatta, da giudicare giocando |
 | 2026-12-30 | La borraccia è in vendita: 60 spine, 2 litri, una volta sola; con F se ne beve un sorso | Scelta di Claude: il venditore si paga dalla riserva e senza borraccia non si potrebbe comprare niente. Prezzo e misura erano già in `GDD.md` | Fatta, da giudicare giocando |
@@ -32,7 +39,7 @@ Una riga per decisione, la più recente in alto. Una decisione superata non si c
 | 2026-12-29 | Ricambi a circa 20 secondi di lavoro ogni 12 minuti, tre in tasca, sempre in vendita; l'errore non consuma di più; i recipienti non si rompono; dalla riserva si beve con un tasto; sete iniziale più lenta, da 5 a quasi 7 minuti | Proposta di Claude dai conti di `economia.py`, per la «quasi abbondanza» chiesta dall'utente; ok dell'utente lo stesso giorno | Attiva, da provare in gioco |
 | 2026-12-29 | Il menu degli acquisti è la vetrina vera della macchinetta, fatta come `macchinetta_vetrina_it01.png`: spirali, targhette con i prezzi, lucchetti su ciò che non è sbloccato | Scelta dell'utente fra le tre idee | Attiva |
 | 2026-12-29 | L'imbuto sta di lato, con un tubo che entra all'altezza dei tasti | Richiesta dell'utente: le spine sono le monete della macchinetta | Attiva |
-| 2026-12-29 | In vetrina una spirale per ogni oggetto fatto e in vendita: quattordici, in ordine di prezzo | Richiesta dell'utente | Attiva |
+| 2026-12-29 | In vetrina una spirale per ogni oggetto fatto e in vendita: quattordici, in ordine di prezzo | Richiesta dell'utente | Attiva; posti e ordine sostituiti il 2026-12-30: cinque ripiani, 17 posti |
 | 2026-12-29 | Gli oggetti sono piccoli nelle spirali e tornano alla grandezza vera quando escono | Richiesta dell'utente | Attiva |
 | 2026-12-29 | Davanti alla macchinetta E versa le spine e apre la vetrina; si sceglie con mouse o WASD, si compra con COMPRA o E, si esce con il tasto destro. Per ora in vendita solo le cannucce | Proposta di Claude, ok dell'utente; gli altri oggetti nel gioco non funzionano ancora | Attiva, da giudicare in gioco |
 | 2026-12-29 | Borraccia senza anello e catenella | Richiesta dell'utente | Attiva |

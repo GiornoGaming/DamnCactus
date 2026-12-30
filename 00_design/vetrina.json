@@ -11,6 +11,18 @@
   "in_gioco": "",
   "fatto": [
     {
+      "nome": "Tutto su uno scaffale",
+      "testo": "Barra, inventario, sete, venditore: tutto lo schermo ora sembra uscito dalla macchinetta, smalto scrostato e targhette avvitate. Con I si apre l'inventario e si sistema la barra.",
+      "asset": "",
+      "immagine": "08_test/screenshot/interfaccia_in_gioco.png"
+    },
+    {
+      "nome": "Sacchetto, setaccio e rastrello",
+      "testo": "Tre modi per raccogliere più spine in un colpo solo: dodici, cinquanta, duecentocinquanta. Sono tutti rotti e rattoppati, come il resto.",
+      "asset": "SM_Rastrello",
+      "immagine": "08_test/screenshot/raccolta_rastrello_in_gioco.png"
+    },
+    {
       "nome": "Raccogliere le spine",
       "testo": "Le spine tolte cadono nella sabbia e non contano finché non le raccogli: ti chini, tieni premuto e le prendi a manciate. In tasca ce ne stanno sessanta.",
       "asset": "SM_Mano",
@@ -30,7 +42,7 @@
     },
     {
       "nome": "La macchinetta",
-      "testo": "La vetrina è il menu: versi le spine, scegli, premi COMPRA. La spirale gira, l'oggetto cade ed esce piccolo, poi torna a grandezza naturale davanti a te. Ci sono cannucce, pinzette, borraccia e gli attrezzi per raccogliere.",
+      "testo": "La vetrina è il menu: versi le spine, scegli, premi COMPRA. La spirale gira, l'oggetto cade ed esce piccolo, poi torna a grandezza naturale davanti a te. Cinque ripiani, con gli oggetti divisi per quello che fanno: bere, raccogliere, spinare, tagliare. Quello che scegli accende la sua targhetta.",
       "asset": "SM_Macchinetta",
       "immagine": "08_test/screenshot/macchinetta/03_vetrina.png"
     },

@@ -1,5 +1,5 @@
-"""Disegna le figurine piatte della raccolta: contenitori (solo interfaccia, non hanno un modello) e attrezzi ancora fatti di blocchi. python figurine_raccolta.py -> 03_texture/interfaccia/T_Icona_*.png
-Quando sacchetto, setaccio e rastrello avranno il modello vero, la loro figurina si rifa' da li' come cannuccia e pinzette (07_progetti/blender/interfaccia/icone.py)."""
+"""Disegna le figurine piatte della raccolta: i contenitori, che stanno solo nell'interfaccia e non hanno un modello, e la borraccia. python figurine_raccolta.py -> 03_texture/interfaccia/T_Icona_*.png
+Sacchetto, setaccio e rastrello hanno il modello: la loro figurina la fa 07_progetti/blender/interfaccia/icone.py."""
 from pathlib import Path
 from PIL import Image, ImageDraw
 import math
@@ -29,17 +29,8 @@ def zaino(d, g=False):
     for s in (a - 14, b - 12): tondo(d, (s, 128, s + 26, 212), 9, SCURO)
     tondo(d, (a, y, b, 232), 28, PANNO); tondo(d, (a, y, b, y + 74), 26, SCURO); tondo(d, (a + 22, 150, b - 22, 218), 10, SCURO, w=3); cuci(d, [(a + 30, 162), (b - 30, 162)])
     for x in (a + 38, b - 38): d.line(k(x, y + 50, x, y + 98), CUOIO + (255,), int(10 * K)); fibbia(d, x, y + 82)
-def sacchetto(d):
-    poli(d, [(98, 92), (60, 132), (46, 184), (66, 226), (128, 234), (190, 226), (210, 184), (196, 132), (158, 92)], JUTA); poli(d, [(98, 88), (78, 40), (104, 52), (128, 34), (152, 52), (178, 40), (158, 88)], JUTA); tondo(d, (90, 80, 166, 98), 8, CUOIO, w=3)
-    for x in (84, 110, 146, 172): d.line(k(x, 134, x + (x - 128) * .18, 212), (164, 126, 78, 255), int(3 * K))
-def setaccio(d):
-    linea(d, [(168, 168), (232, 232)], LEGNO, 20); d.ellipse(k(22, 22, 194, 194), LEGNO + (255,), FILO + (255,), int(4 * K)); d.ellipse(k(42, 42, 174, 174), (58, 50, 40, 255), FILO + (255,), int(3 * K))
-    for i in range(-4, 5): q = i * 14; l = math.sqrt(max(0, 63 ** 2 - q * q)); d.line(k(108 + q, 108 - l, 108 + q, 108 + l), FERRO + (255,), int(3 * K)); d.line(k(108 - l, 108 + q, 108 + l, 108 + q), FERRO + (255,), int(3 * K))
-def rastrello(d):
-    linea(d, [(222, 26), (92, 170)], LEGNO, 14); a, b = (42, 122), (146, 216); linea(d, [a, b], FERRO, 13)
-    for i in range(7): t = i / 6; x, y = a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t; linea(d, [(x, y), (x - 24, y + 27)], FERRO, 6)
 def borraccia(d):
     tondo(d, (104, 22, 152, 62), 6, FERRO); d.line(k(104, 36, 152, 36), FILO + (255,), int(3 * K)); tondo(d, (58, 54, 198, 234), 52, (168, 172, 168)); d.arc(k(76, 74, 180, 214), 150, 250, (220, 224, 220, 255), int(8 * K)); tondo(d, (56, 118, 200, 146), 4, CUOIO, w=3); fibbia(d, 128, 132, 24, 22)
-for n, f in dict(tasche=tasche, gilet=gilet, marsupio=marsupio, zaino=zaino, zaino_grande=lambda d: zaino(d, True), sacchetto=sacchetto, setaccio=setaccio, rastrello=rastrello, borraccia=borraccia).items():
+for n, f in dict(tasche=tasche, gilet=gilet, marsupio=marsupio, zaino=zaino, zaino_grande=lambda d: zaino(d, True), borraccia=borraccia).items():
     i, d = tela(); f(d); i.resize((256, 256), Image.LANCZOS).save(FUORI / f"T_Icona_{n}.png")
 print("figurine in", FUORI)

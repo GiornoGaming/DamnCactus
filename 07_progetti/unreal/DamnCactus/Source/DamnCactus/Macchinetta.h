@@ -97,16 +97,25 @@ private:
 	UPROPERTY(Transient) TArray<FUscito> Usciti;
 	UPROPERTY(Transient) TArray<TObjectPtr<USceneComponent>> Esposti;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Spirali;
+	/** Centimetri fra l'origine dell'oggetto e il suo davanti, per chi sta infilato per lungo */
+	TArray<float> Sporge;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Tacche;
 	UPROPERTY(Transient) TArray<TObjectPtr<UTextRenderComponent>> Nomi;		// due per scritta: la seconda, spostata di un filo, la fa piu' grossa
 	UPROPERTY(Transient) TArray<TObjectPtr<UTextRenderComponent>> Prezzi;
 	UPROPERTY(Transient) TArray<TObjectPtr<UTextRenderComponent>> SchedaNome;
 	UPROPERTY(Transient) TArray<TObjectPtr<UTextRenderComponent>> SchedaPrezzo;
 	UPROPERTY(Transient) TArray<TObjectPtr<UTextRenderComponent>> Cassa;
-	UPROPERTY(Transient) TObjectPtr<UPointLightComponent> Faretto;
 	int32 Rullo[Cifre], Manovella = -1, Cassetto = -1, Imbuto = -1, Pulsante = -1;
 	float RulloOra[Cifre] = {}, RulloMeta[Cifre] = {};
 	TArray<float> Rialzo;			// quanto ogni oggetto e' messo in mostra, da 0 a 1
+	UPROPERTY(Transient) TArray<TObjectPtr<UMaterialInstanceDynamic>> Veli;	// uno per oggetto: scurisce quelli non scelti
+	TArray<float> Velo;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> TargaAccesa;	// sopra la targhetta di quello scelto
+	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> Giallo;
+	UPROPERTY(Transient) TObjectPtr<UPointLightComponent> LuceScelto;	// illumina solo l'oggetto scelto (canale 1), non le targhette
+	float Accesa = 0.f;
+	int32 InMostra = -1;
+	void MettiInMostra(int32 I);
 	float Vendita = 99.f, Girata = 99.f, Premuto = 99.f, Orologio = 0.f, SoldiOra = 0.f;
 	int64 SoldiMeta = 0, SoldiScritti = -1;
 	int32 Venduto = -1, DaUscire = 0, Versate = 0, Scelto = 0, Passato = -1;
@@ -119,9 +128,8 @@ private:
 	USceneComponent* Fai(const FMerce& M);
 	void Scritta(TArray<TObjectPtr<UTextRenderComponent>>& Dove, const FString& T, FVector P, float Maiuscole, FColor C, float Allinea, float Largo);
 	void Cambia(TArray<TObjectPtr<UTextRenderComponent>>& Dove, int32 I, const FString& T, float Largo);
-	/** La rastrelliera di fianco, provvisoria: i tre attrezzi per raccogliere non stanno nei quattordici posti del modello */
-	void FaiRastrelliera();
-	bool Appeso(int32 I) const { return Merci.IsValidIndex(I) && Merci[I].Dove.X < -60.f; }
+	/** Quanto e' larga la targhetta: non segue il posto oltre questa misura (posti_vetrina.py, largo) */
+	static float Targa(const FMerce& M) { return FMath::Min<float>(M.Dove.Z, 18.2f); }
 	void MuoviMerce();
 	void MuoviUsciti(float Dt);
 };

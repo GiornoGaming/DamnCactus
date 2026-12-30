@@ -8,7 +8,7 @@ PARTE            FORMA VISTA NEL DISEGNO                                        
 sportello        lastra spessa 146 con bordi tondi 45, vano a finestra, vano cassetto      lastra + tagli
 corpo            cassa dietro, fessura sottile tra i due, spigoli tondi                    lastra + tagli
 cornice          nastro di ferro bombato attorno al vetro, angoli tondi 62                 cornice chiusa
-vetrina          tre ripiani (5 + 5 + 4 posti, uno per oggetto in vendita), divisori alti dietro, spirali, targhette con viti, lampadina  profili, tubi, torniti
+vetrina          cinque ripiani (posti in posti_vetrina.py, uno per oggetto in vendita), divisori alti dietro, spirali, targhette con viti, lampadina  profili, tubi, torniti
 colonna destra   targa dei soldi, scheda di ferro con barra e pulsante, sette rulli        lastre, cornici, torniti
 tasti            piastra stretta sotto i rulli, tasti incassati, sportellino del resto     lastra + tagli
 imbuto           cono di lamiera con labbro e collo, di lato; tubo a soffietto nel fianco  tornito, tubo
@@ -17,7 +17,7 @@ pannello         cornice di alluminio, celle, inclinato 45 gradi, legato col fil
 retro            griglia di sfiato (nel disegno non si vede: scelta nostra)                 lastra, listelli
 """
 import random
-AR, FE, FS, AC, FI, IN, TA, RU, LE, CE, SP, LA, SM, RO, VD, LU, VE = (MAT[k] for k in ("Arancio", "Ferro", "FerroScuro", "Acciaio", "Filo", "Interno", "Tasti", "Rulli", "Legno", "Celle", "Spine", "Lamiera", "Smalto", "Rosso", "Verde", "Luce", "Vetro"))
+AR, FE, FS, AC, FI, IN, TA, RU, LE, CE, SP, LA, SM, RO, VD, LU, VE, PE = (MAT[k] for k in ("Arancio", "Ferro", "FerroScuro", "Acciaio", "Filo", "Interno", "Tasti", "Rulli", "Legno", "Celle", "Spine", "Lamiera", "Smalto", "Rosso", "Verde", "Luce", "Vetro", "Petrolio"))
 _oggetto, _conto = oggetto, [0]
 def oggetto(nome, *a, **k):      # i nomi corti sono pezzi provvisori da fondere: devono essere tutti diversi
     if len(nome) <= 3: _conto[0] += 1; nome = f"{nome}_{_conto[0]}"
@@ -63,19 +63,18 @@ def taglia(ob, w, h, r, a0, a1, cx, cz):
     for q in t.data.attributes["isola"].data: q.value += 50 + len(ob.modifiers) * 10
     t.modifiers.clear(); HS.as_cutter(t, ob); HS.add_boolean(ob, t)
 
-FIN = (806, 860, 62, -150, 1215); VANO = (746, 800, 42, -150, 1215); CASS = (606, 180, 16, -150, 300)
+FIN = (806, 1050, 62, -150, 1120); VANO = (746, 990, 42, -150, 1120); CASS = (606, 180, 16, -150, 300)
 CD = 412      # asse della colonna destra
-RIPIANI = [(1404, 5, 145), (1156, 5, 145), (908, 4, 181)]      # altezza, posti, passo: quattordici oggetti in vendita, i piu' grossi in basso
-POSTI = [(-150 + passo * (i - (n - 1) / 2), z, passo) for z, n, passo in RIPIANI for i in range(n)]
+exec(compile(open(B + "/posti_vetrina.py", encoding="utf-8").read(), "posti_vetrina.py", "exec"))      # RIPIANI, POSTI, CARTELLI, DIVISORI: diciassette oggetti su cinque ripiani, divisi per uso
 def cassa():
     s = lastra("sportello", W, H, 46, [(6, -146), (0, -140)] + [(i, a - 44) for i, a in tondo(44, 1, 0, pi / 2 * .97, 6)], 0, H / 2, AR, micro=1.2)
     c = lastra("corpo", W - 6, H - 5, 44, [(7, -153), (0, -160)] + [(i, -PR + 38 + a) for i, a in tondo(38, -1, 0, pi / 2 * .97, 5)], 0, H / 2 - .5, AR, micro=1.2)
     cornice("gomma", W - 40, H - 40, 30, [(0, -160), (0, -145), (60, -145), (60, -160)], 0, H / 2, IN, n=3, micro=.5)
     for o, a0, a1 in ((s, 60, -200), (c, -100, -620)): taglia(o, *VANO[:3], a0, a1, *VANO[3:])
     for o, a0, a1 in ((s, 60, -200), (c, -100, -260)): taglia(o, *CASS[:3], a0, a1, *CASS[3:])
-    vasca("interno", 744, 798, 41, -149, -610, 6, *VANO[3:], IN); vasca("fondo_cassetto", 604, 178, 15, -149, -240, 4, *CASS[3:], FS)
-    cornice("stipite", 744, 798, 41, [(0, -1), (0, -146), (6, -146), (6, -1)], *VANO[3:], IN, n=3, micro=.6); cornice("stipite_cassetto", 604, 178, 15, [(0, -8), (0, -146), (4, -146), (4, -8)], *CASS[3:], FS, n=3, micro=.6)
-    lastra("vetro", 731, 785, 35, [(0, -14), (0, -9)], *VANO[3:], VE, micro=.3)
+    vasca("interno", 744, 988, 41, -149, -610, 6, *VANO[3:], PE); vasca("fondo_cassetto", 604, 178, 15, -149, -240, 4, *CASS[3:], FS)
+    cornice("stipite", 744, 988, 41, [(0, -1), (0, -146), (6, -146), (6, -1)], *VANO[3:], PE, n=3, micro=.6); cornice("stipite_cassetto", 604, 178, 15, [(0, -8), (0, -146), (4, -146), (4, -8)], *CASS[3:], FS, n=3, micro=.6)
+    lastra("vetro", 731, 975, 35, [(0, -14), (0, -9)], *VANO[3:], VE, micro=.3)
     bombata = lambda t, a: [(t + 6, -4), (0, -4), (0, a * .55), (t * .16, a * .88), (t * .38, a), (t * .62, a), (t * .86, a * .84), (t, a * .5), (t, a * .2), (t + 6, 1)]
     cornice("cornice", *FIN[:3], bombata(32, 23), *FIN[3:], FE, n=8, micro=1.2)
     cornice("cornice_cassetto", 672, 246, 40, bombata(32, 20), *CASS[3:], FE, micro=1.2)
@@ -89,19 +88,21 @@ def cassa():
 
 def viti_(nome, punti, a, r=6):
     fondi(nome, [tornio("v", [(r, a - 2), (r, a + 1.5), (r * .7, a + 3.5), (0, a + 4.2)], Q(x, 0, z), AV, FE, seg=10, micro=.3) for x, z in punti])
-def spirale(nome, x, zr):      # davanti la punta resta aperta a sinistra, come nel disegno
-    g, n = 3.6, round(3.6 * (28 if D >= 1 else 24)); return tubo(nome, [Q(x + 50 * cos(pi - .25 + 2 * pi * g * k / n), -84 - 330 * k / n, zr + 55 + 50 * sin(pi - .25 + 2 * pi * g * k / n)) for k in range(n + 1)], 5, AC, seg=8)
+def spirale(nome, x, zr):      # comincia dietro l'oggetto, scura: davanti gli toglieva lettura
+    g, n = 3.6, round(3.6 * (28 if D >= 1 else 24)); return tubo(nome, [Q(x + 50 * cos(pi - .25 + 2 * pi * g * k / n), -139 - 330 * k / n, zr + 55 + 50 * sin(pi - .25 + 2 * pi * g * k / n)) for k in range(n + 1)], 5, FS, seg=8)
 def vetrina():
     rip = []
-    for z, _, _ in RIPIANI: rip += [scatola("r1", (-519, 219), (-598, -73), (z - 10, z), FE, micro=1), scatola("r2", (-519.5, 219.5), (-72, -58), (z - 58, z + 3), FE, micro=2)]
+    for z, _ in RIPIANI: rip += [scatola("r1", (-519, 219), (-598, -73), (z - 10, z), PE, micro=1), scatola("r2", (-519.5, 219.5), (-72, -58), (z - 58, z + 3), PE, micro=2)]
     fondi("ripiani", rip)
-    fondi("divisori", [prof_x("d", smussa([(-76, z + 1, 0), (-76, z + 52, 14), (-108, z + 84, 24), (-590, z + 90, 0), (-590, z + 1, 0)], 4), x - 2.5, x + 2.5, FE, micro=.8) for z, n, passo in RIPIANI for x in [-150 + passo * (i - n / 2) for i in range(n + 1)]])
-    fondi("targhette", [lastra("t", passo - 17, 50, 8, [(0, -58), (0, -52), (2, -49.5)], x, z - 27.5, SM, n=3, micro=.6) for x, z, passo in POSTI]); viti_("viti_targhette", [(x + q * (passo / 2 - 15), z - 11) for x, z, passo in POSTI for q in (-1, 1)], -49.5, 3)
-    spirale("spirale", *POSTI[0][:2])      # una sola: le altre tredici sono copie, posate in gioco
-    tornio("portalampada", smussa([(26, 0, 0), (26, 7, 3), (17, 10, 3), (17, 34, 4), (13, 38, 0)], 3, False), Q(-77, -215, 1612), -SU, FS, seg=18, micro=.6)
-    tornio("lampadina", [(12, 36)] + [(12 + 17 * sin(min(1, t * 1.25) * pi / 2) * (1 if t < .8 else 1), 36 + 34 * t) for t in (.25, .5, .75)] + [(29 * cos(q), 72 + 29 * sin(q)) for q in (.15, .5, .85, 1.2)] + [(0, 101)], Q(-77, -215, 1612), -SU, LU, seg=20, micro=.3)
+    fondi("divisori", [prof_x("d", smussa([(-76, z + 1, 0), (-76, z + 52, 14), (-108, z + 84, 24), (-590, z + 90, 0), (-590, z + 1, 0)], 4), x - 2.5, x + 2.5, PE, micro=.8) for x, z in DIVISORI if abs(x - VX1) > 1])
+    fondi("targhette", [lastra("t", largo(passo) - 17, 50, 8, [(0, -58), (0, -52), (2, -49.5)], x, z - 27.5, SM, n=3, micro=.6) for x, z, passo in POSTI]); viti_("viti_targhette", [(x + q * (largo(passo) / 2 - 15), z - 11) for x, z, passo in POSTI for q in (-1, 1)], -49.5, 3)
+    # cartelli smaltati in verticale: a cosa serve cio' che sta alla loro destra
+    fondi("cartelli", [lastra("k", 35, h, 7, [(0, -58), (0, -52), (2, -49)], x, z, SM, n=3, micro=.6) for x, z, h, _, _ in CARTELLI]); viti_("viti_cartelli", [(x, z + q * (h / 2 - 7)) for x, z, h, _, _ in CARTELLI for q in (-1, 1)], -49, 3)
+    spirale("spirale", *POSTI[0][:2])      # una sola: le altre sedici sono copie, posate in gioco
+    tornio("portalampada", smussa([(26, 0, 0), (26, 7, 3), (17, 10, 3), (17, 34, 4), (13, 38, 0)], 3, False), Q(LAMPADA_X, -215, 1612), -SU, FS, seg=18, micro=.6)
+    tornio("lampadina", [(12, 36)] + [(12 + 17 * sin(min(1, t * 1.25) * pi / 2) * (1 if t < .8 else 1), 36 + 34 * t) for t in (.25, .5, .75)] + [(29 * cos(q), 72 + 29 * sin(q)) for q in (.15, .5, .85, 1.2)] + [(0, 101)], Q(LAMPADA_X, -215, 1612), -SU, LU, seg=20, micro=.3)
     # lucchetto: uno solo, appeso all'angolo della targhetta
-    x, z = POSTI[10][0] + 62, POSTI[10][1] - 56; lastra("lucchetto", 38, 32, 6, [(1.5, -47), (0, -45), (0, -31), (1.5, -29)], x, z, FE, n=3, micro=.6)
+    x, z = LUC; lastra("lucchetto", 38, 32, 6, [(1.5, -47), (0, -45), (0, -31), (1.5, -29)], x, z, FE, n=3, micro=.6)
     tubo("arco", [Q(x - 11, -38, z + 10)] + [Q(x + 11 * cos(q), -38, z + 24 + 12 * sin(q)) for q in [pi - pi * k / 8 for k in range(9)]] + [Q(x + 11, -38, z + 10)], 3.6, AC, seg=8)
 
 RUL = [294 + 15.5 + i * 32 + 8 * ((i > 0) + (i > 3)) for i in range(7)]; ZR = 1135      # centri dei sette rulli: 1 | 000 | 000
@@ -183,7 +184,7 @@ def tutto():
     ruota(["cornice", "vetro"], .3, "Y", Q(*VANO[3:4], 0, VANO[4])); ruota(["cornice_cassetto"], -.5, "Y", Q(-150, 0, 300)); ruota(["targa_soldi", "viti_soldi"], -.7, "Y", Q(CD, 0, 1592)); ruota(["scheda", "viti_scheda"], .35, "Y", Q(CD, 0, 1362)); ruota(["targa_liberta", "viti_liberta"], 1.1, "Y", Q(CD, 0, 1048)); ruota(["colonna"], -.4, "Y", Q(CD, 0, 828)); ruota(["puntelli"], .6, "Y", Q(150, -400, 1750))
     ammacca()
 
-RETT = ((-553, 253, 785, 1645), (267, 557, 1030, 1642), (316, 508, 642, 1014), (-486, 186, 177, 423), (-457, 13, 1665, 1731))      # cornice, colonna, tasti, cassetto, insegna: qui la lamiera resta dritta
+RETT = ((-553, 253, 595, 1645), (267, 557, 1030, 1642), (316, 508, 642, 1014), (-486, 186, 177, 423), (-457, 13, 1665, 1731))      # cornice, colonna, tasti, cassetto, insegna: qui la lamiera resta dritta
 def ammacca(amp=13):
     """Lamiera non piu' dritta (regola 19): sportello, corpo e gomma suddivisi a griglia e mossi da un rumore largo. Lo stesso campo per tutti: le fessure restano uguali."""
     from mathutils import noise

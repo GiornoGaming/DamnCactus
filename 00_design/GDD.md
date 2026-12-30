@@ -94,7 +94,7 @@ Sei condannato a togliere un milione di spine nel deserto, una alla volta, a man
 | Zaino grande | 50.000 | 25 l |
 
 - I contenitori si comprano in ordine. La borraccia tiene 2 litri, quindi da sola arriva al gilet: per gli altri serve un recipiente più grande.
-- Gli attrezzi per raccogliere occupano un posto solo nella barra ed escono da soli: si usa sempre il migliore.
+- Gli attrezzi per raccogliere occupano un posto solo nella barra ed escono da soli: si usa sempre il migliore che si possiede, qualunque cosa si trascini nella barra.
 - Il premio delle perfette resta attaccato alla spina: a terra vale già quanto varrà in tasca. La capienza conta le spine, non il valore.
 - Pungendosi si perdono prima le spine addosso, poi quelle a terra. Svenendo si perdono solo quelle addosso.
 
@@ -185,7 +185,7 @@ Decisi dall'utente i malus fino allo svenimento (2026-12-29) e i tre gradini (20
 2. Il venditore vende due cose: ciò che chiama un aiutante per qualche minuto (un fischietto per il picchio, un cibo per il cinghiale) e ciò che tiene lontani i pericoli (trappola per serpenti, DDT per le formiche). Questi oggetti non si modellano e non si prendono in mano: si scelgono nella sua schermata e si usano da soli. *Dal 2026-12-30 vende anche i contenitori per le spine, e la schermata c'è:* vedi "Raccolta e capienza".
 3. La sete ha i suoi malus, fino allo svenimento. *Nel prototipo c'è:* vedi "Sete e svenimento".
 4. Al cactus, se il mouse resta fermo, si passa da soli alla spina sotto, lungo la costa; finita una costa si va a quella accanto. Se si muove il mouse la spina si sceglie a mano. Vale anche sul tronco, dove le spine più basse, vicino a terra, non si prendono.
-5. In basso c'è una barra con cinque posti, tasti da 1 a 5, con la durata sopra ogni oggetto. Poi un inventario intero. *Nel prototipo la barra c'è:* gli oggetti prendono i posti nell'ordine in cui si comprano, lo stesso numero premuto di nuovo torna a mani nude, la cannuccia esce da sola.
+5. In basso c'è una barra con cinque posti, tasti da 1 a 5, con la durata sopra ogni oggetto. Poi un inventario intero. *Nel prototipo la barra c'è:* gli oggetti prendono i posti nell'ordine in cui si comprano, lo stesso numero premuto di nuovo torna a mani nude, la cannuccia esce da sola. *Dal 2026-12-30 c'è anche l'inventario*, tasto I: si trascina un oggetto sulla barra, o lo si punta e si preme da 1 a 5. Ciò che si toglie dalla barra non ci torna da solo.
 6. Bonus e malus vanno resi più chiari.
 7. L'aiutante per l'acqua è il cinghiale: strappa le foglie del cactus, le spacca e le mette nei nostri recipienti, che così si riempiono. Non mangia più i cactus rimasti. Arriva nella zona 2, dove ci sono i fichi d'India con le foglie e il secchio; il picchio passa alla 4. Si costruisce quando il giro di gioco arriva lì.
 
