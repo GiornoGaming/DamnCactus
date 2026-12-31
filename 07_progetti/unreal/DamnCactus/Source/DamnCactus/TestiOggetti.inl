@@ -1,6 +1,9 @@
 ﻿// Scritto da 07_progetti/ui/gioco/pezzi_gioco.py da 00_design/testi_oggetti.json: i testi si cambiano la'
 { TEXT("cannuccia"), TEXT("Infilala in un rametto pulito e bevi."), TEXT("Nel pezzo tagliato ne esce il doppio.") },
 { TEXT("borraccia"), TEXT("Tieni da parte 2 litri d'acqua."), TEXT("Bevi con F, o paga il venditore.") },
+{ TEXT("secchio"), TEXT("Tieni da parte 10 litri d'acqua."), TEXT("Bevi con F, o paga il venditore.") },
+{ TEXT("tanica"), TEXT("Tieni da parte 40 litri d'acqua."), TEXT("Bevi con F, o paga il venditore.") },
+{ TEXT("cisterna"), TEXT("Tieni da parte 200 litri d'acqua."), TEXT("Bevi con F, o paga il venditore.") },
 { TEXT("sacchetto"), TEXT("Raccogli da terra 12 spine alla volta."), TEXT("A mani nude sono solo 4.") },
 { TEXT("setaccio"), TEXT("Raccogli 50 spine alla volta."), TEXT("La sabbia passa, le spine restano.") },
 { TEXT("rastrello"), TEXT("Raccogli 250 spine in un colpo."), TEXT("Per quando a terra ce n'è un tappeto.") },

@@ -151,3 +151,7 @@ desktop.ini
 
 # --- Interfaccia: pagine generate dagli script dei concept, con le foto dentro ---
 07_progetti/ui/concept/html/
+
+# --- File di sola visione: si rifanno dagli script accanto ---
+07_progetti/pixal3d/fianco_a_fianco.blend*
+07_progetti/tripo/insieme.blend*

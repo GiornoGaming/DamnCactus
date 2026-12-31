@@ -2,6 +2,13 @@
 
 Cosa è successo, in ordine di data, la più recente in alto. Qui va la cronaca; lo stato di oggi sta in `STATO.md`, i motivi delle scelte in `00_design/DECISIONI.md`. Non si legge di default. Crediti e soldi spesi vanno solo in `00_design/COSTI.csv`, mai qui: il diario è pubblico (`../_docs/PUBBLICAZIONE.md`).
 
+## 2026-12-31
+- Venditore, scarpe da clown, secchio, tanica e cisterna rifatti con un generatore, dai disegni approvati. Delle scarpe l'utente sceglie le nere con la punta rossa.
+- I quattro oggetti puliti e colorati in Blender: il manico del secchio si alza, il tappo della tanica si svita e resta appeso alla catenella, volantino e rubinetto della cisterna girano, dagli oblò si vede dentro. Nella prima prova il manico usciva dai suoi fori: corretto. All'utente vanno già bene così; ultima passata per un'usura più fine e una cisterna più nitida.
+- Prima di portarli nel gioco l'utente vuole un confronto: secchio, tanica e cisterna rifatti anche con Pixal3D, dagli stessi disegni. Le forme sono più pulite nella prima versione, che ha anche le parti già staccate; lo sporco e l'usura di Pixal3D somigliano di più ai disegni.
+- Secchio, tanica e cisterna entrano nel gioco, nella vetrina: il manico si alza, il tappo si svita con la sua catenella, volantino e rubinetto girano. Al sole del deserto il secchio di zinco sembrava di ghisa: schiarito il metallo nel gioco, non le texture. L'utente li guarda nel gioco e li approva.
+- Secchio, tanica e cisterna passano dalla macchinetta al venditore, su richiesta dell'utente: si pagano in acqua e ognuno costa quanto tiene quello prima. La schermata del venditore ha due file, le spine e l'acqua. Provato a schermo: si comprano tutti e tre, in ordine, e la riserva arriva a 200 litri.
+
 ## 2026-12-30
 - Sesta diretta. L'utente gioca la versione della quinta: per il momento va bene, si va avanti.
 - Sete con i malus, in tre gradini: affanno e colori spenti, poi mano che trema e vista che si chiude col respiro, infine lo svenimento. Si perdono le spine in tasca e ci si risveglia di traverso davanti alla macchinetta. Quattro suoni segnaposto nuovi: respiro, cuore, caduta, risveglio. Prova automatica a schermo: nessun errore, 59 secondi.

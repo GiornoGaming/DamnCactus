@@ -21,7 +21,7 @@ namespace
 /** Anche finito: il posto resta, col ricambio da comprare */
 bool ADetenuto::Possiede(const FString& O) const
 {
-	if (O == Borraccia) return bBorraccia;
+	if (O == Borraccia) return Recipiente > 0;
 	if (const int32 L = Raccolta::Quale(O)) return bArneseComprato[L] || Scorta[L] > 0;
 	return Quanti(O) > 0 || (O == Pinze && bPinzComprate) || (O == TEXT("cannuccia") && bComprato);
 }
@@ -136,7 +136,7 @@ void ADetenuto::AutoInterfaccia(float Dt)
 		if (AutoTempo < 5.f) break;
 		if (!M || !A || !C) { Verifica(false, TEXT("mancano macchinetta, venditore o cactus")); AutoPasso = 90; break; }
 		Verifica(Figurine.Num() >= 80, FString::Printf(TEXT("immagini caricate: %d"), Figurine.Num()));
-		Monete = 162; Contate = 127; Contenitore = 2; Tasca = 1020; TascaPena = 840; bBorraccia = true; Riserva = 1.4f;
+		Monete = 162; Contate = 127; Contenitore = 2; Tasca = 1020; TascaPena = 840; Recipiente = 1; Riserva = 1.4f;
 		Cannucce = 8; bComprato = true; UsiRimasti = 1; Pinzette = 3; bPinzComprate = true; UsiPinz = GetDefault<UParametriSpina>()->UsiPinzette * 0.45f;
 		Scorta[1] = 1; Scorta[2] = 2; bArneseComprato[1] = bArneseComprato[2] = true; UsiArnese[1] = 30.f; UsiArnese[2] = 180.f;
 		NellaBarra(TEXT("cannuccia")); NellaBarra(Pinze); PostoRaccolta();
@@ -208,22 +208,39 @@ void ADetenuto::AutoInterfaccia(float Dt)
 			const FVector V = A->GetActorLocation() + A->GetActorForwardVector() * 190.f;
 			SetActorLocation(FVector(V.X, V.Y, GetActorLocation().Z), false, nullptr, ETeleportType::TeleportPhysics);
 			PC->SetControlRotation((A->GetActorLocation() + FVector(0, 0, 130) - GetActorLocation() - FVector(0, 0, 60)).Rotation());
-			Contenitore = 1; Riserva = 2.f;
+			Contenitore = 1; Recipiente = 1; Riserva = 1.5f;
 			Avanti();
 		}
 		break;
 	case 4:	// dal venditore
 		if (Tocca(0, 1.f)) { Foto(TEXT("14_venditore")); bAutoE = true; }
-		if (Tocca(1, 2.6f)) { Verifica(bBottega && VoceBottega == 2, TEXT("il venditore propone il prossimo: il marsupio")); Foto(TEXT("15_non_basta")); }
-		if (Tocca(2, 3.f)) { Contenitore = 0; Punta(Scaffale::Merce(0, Largo)); }
+		if (Tocca(1, 2.6f)) { Verifica(bBottega && VoceBottega == 5 && !SiCompra(), TEXT("il venditore propone il meno caro: il secchio, che costa 2 litri")); Foto(TEXT("15_non_basta")); }
+		if (Tocca(2, 3.f)) { Contenitore = 0; Riserva = 2.f; Punta(Scaffale::Merce(0, Largo)); }
 		if (Tocca(3, 3.3f)) bAutoGiu = true;
-		if (Tocca(4, 3.5f)) { bAutoGiu = false; Verifica(VoceBottega == 1 && Contenitore == 0, TEXT("un clic sceglie e non compra")); }
+		if (Tocca(4, 3.5f)) { bAutoGiu = false; Verifica(VoceBottega == 0 && Contenitore == 0, TEXT("un clic sceglie e non compra")); }
 		if (Tocca(5, 3.9f)) { Foto(TEXT("16_si_compra")); const FVector2D Q = Scaffale::Compra(Largo).GetCenter(); AutoCursore = FVector2D(Q.X / Largo, Q.Y / Scaffale::Alto); }
 		if (Tocca(6, 4.3f)) bAutoGiu = true;
 		if (Tocca(7, 4.5f)) { bAutoGiu = false; Verifica(Contenitore == 1 && FMath::IsNearlyEqual(Riserva, 1.f, 0.001f), TEXT("COMPRA compra: il gilet costa un litro")); }
 		if (Tocca(8, 5.f)) Foto(TEXT("17_comprato"));
-		if (Tocca(9, 5.3f)) bAutoFuori = true;
-		if (Tocca(10, 6.f)) { Verifica(!bBottega, TEXT("col tasto destro si esce")); Contenitore = 2; Tasca = TascaPena = 37; AcquaMeta = 0.f; Avanti(); }
+		// i recipienti: ognuno si paga con quello prima pieno
+		if (Tocca(9, 5.3f)) { Verifica(VoceBottega == 5, TEXT("dopo il gilet propone il secchio")); bAutoE = true; }
+		if (Tocca(10, 5.6f)) { Verifica(Recipiente == 1 && Riserva == 1.f, TEXT("con un litro il secchio non si compra")); Riserva = 2.f; bAutoE = true; }
+		if (Tocca(11, 5.9f)) { Verifica(Recipiente == 2 && Riserva == 0.f && RiservaMassima() == 10.f, TEXT("il secchio costa una borraccia piena e tiene 10 litri")); Riserva = 10.f; VoceBottega = 7; bAutoE = true; }
+		if (Tocca(12, 6.2f)) { Verifica(Recipiente == 2 && Riserva == 10.f, TEXT("la cisterna prima della tanica non si compra")); VoceBottega = 4; bAutoE = true; }
+		if (Tocca(13, 6.5f)) { Verifica(Recipiente == 2 && Riserva == 10.f, TEXT("la borraccia non la vende lui")); Punta(Scaffale::Merce(6, Largo)); }
+		if (Tocca(14, 6.8f)) bAutoGiu = true;
+		if (Tocca(15, 7.f)) { bAutoGiu = false; Verifica(VoceBottega == 6 && SiCompra() && !ConsiglioBottega().Contains(TEXT("-0")), TEXT("col mouse si sceglie la tanica")); Foto(TEXT("17b_tanica")); }
+		if (Tocca(16, 7.4f)) bAutoE = true;
+		if (Tocca(17, 7.7f)) { Verifica(Recipiente == 3 && Riserva == 0.f && RiservaMassima() == 40.f, TEXT("la tanica costa un secchio pieno e tiene 40 litri")); Riserva = 40.f; VoceBottega = 7; bAutoE = true; }
+		if (Tocca(18, 8.f)) { Verifica(Recipiente == 4 && Riserva == 0.f && RiservaMassima() == 200.f, TEXT("la cisterna costa una tanica piena e tiene 200 litri")); AcquaMeta = 1.f; Ingoia(500.f); Verifica(Riserva == 200.f, TEXT("la cisterna si riempie e si ferma a 200 litri")); }
+		if (Tocca(19, 8.4f)) Foto(TEXT("17c_cisterna"));
+		if (Tocca(20, 8.7f)) bAutoFuori = true;
+		if (Tocca(21, 9.2f)) { Verifica(!bBottega && !bInventario, TEXT("fuori dalla bottega")); AutoTasto = EKeys::I; }
+		if (Tocca(22, 9.6f)) Punta(Scaffalato(*Borraccia));
+		if (Tocca(23, 10.1f)) { Verifica(bInventario && Indicato == Borraccia, TEXT("nell'inventario si legge della cisterna")); Foto(TEXT("17d_inventario_cisterna")); }
+		if (Tocca(24, 10.4f)) bAutoFuori = true;
+		if (Tocca(25, 10.9f)) Foto(TEXT("17e_cisterna_a_schermo"));
+		if (Tocca(26, 11.3f)) { Verifica(!bBottega, TEXT("col tasto destro si esce")); Contenitore = 2; Tasca = TascaPena = 37; AcquaMeta = 0.f; Avanti(); }
 		break;
 	case 5:	// si sviene
 		if (Tocca(0, 0.3f)) TempoSecco = GetDefault<UParametriSpina>()->TempoSvenire;

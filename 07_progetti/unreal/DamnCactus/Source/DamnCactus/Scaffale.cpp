@@ -57,8 +57,8 @@ namespace
 		}
 	}
 	FString Litri(float V) { return ADetenuto::Litri(V); }
-	/** Per difetto: 3,96 litri non devono sembrare 4 */
-	FString Dentro(float V) { FString T = FString::Printf(TEXT("%.1f"), FMath::FloorToFloat(V * 10.f + 0.01f) / 10.f); T.RemoveFromEnd(TEXT(".0")); return T.Replace(TEXT("."), TEXT(",")); }
+	/** Per difetto: 3,96 litri non devono sembrare 4. Dai cento in su, senza decimali */
+	FString Dentro(float V) { if (V >= 100.f) return FString::FromInt(FMath::FloorToInt(V + 0.001f)); FString T = FString::Printf(TEXT("%.1f"), FMath::FloorToFloat(V * 10.f + 0.01f) / 10.f); T.RemoveFromEnd(TEXT(".0")); return T.Replace(TEXT("."), TEXT(",")); }
 }
 
 // ---------------------------------------------------------------- dove stanno le cose
@@ -71,7 +71,7 @@ TArray<FPostoInventario> Scaffale::Inventario(double Largo)
 }
 FBox2D Scaffale::Pannello(double Largo) { const FVector2D P(Largo * 0.5 + InvX, InvY); return FBox2D(P, P + FVector2D(1520, 770)); }
 FBox2D Scaffale::PostoBarra(int32 I, double Largo) { const FVector2D P(Largo * 0.5 - 340.0 + 14.0 + I * 131.0, 858.0); return FBox2D(P, P + FVector2D(126, 148)); }
-FBox2D Scaffale::Merce(int32 K, double Largo) { const FVector2D P(Largo - 876.0 + (K % 2) * 374.0, 202.0 + (K / 2) * 270.0); return FBox2D(P, P + FVector2D(362, 254)); }
+FBox2D Scaffale::Merce(int32 K, double Largo) { const FVector2D P(Largo - 876.0 + (K % 4) * 185.0 + (K % 4 > 1 ? 4.0 : 0.0), 224.0 + (K / 4) * 270.0); return FBox2D(P, P + FVector2D(176, 222)); }
 FBox2D Scaffale::Compra(double Largo) { const FVector2D P(Largo - 380.0, 912.0); return FBox2D(P, P + FVector2D(206, 62)); }
 float Scaffale::Scosta(double Aspetto)
 {
@@ -302,17 +302,17 @@ void FScaffale::Acqua()
 	const float Piena = float(D.TascaPena) / FMath::Max(1, Massimo), Scossa = FMath::Max(0.f, 1.f - D.PienoEta / 0.4f);
 	const double Via = 7.0 * Scossa * FMath::Sin(Ora * 40.0);
 	const FLinearColor Col = Piena >= 1.f ? Allarme : Piena > 0.8f ? Media : Crema;
-	auto Numero = [this](const FString& A, const FString& B, double X, double Y, FLinearColor C) { Testo(A, X, Y, 28, C, 0.0, true); Testo(B, X + Lunga(A + TEXT(" "), 28), Y + 4, 23, C.CopyWithNewOpacity(0.75f), 0.0, true); };
+	auto Numero = [this](const FString& A, const FString& B, double X, double Y, FLinearColor C) { Testo(A, X, Y, 28, C, 0.0, true); Testo(B, X + Lunga(A, 28) + 5, Y + 5, 22, C.CopyWithNewOpacity(0.75f), 0.0, true); };
 	Figura(Raccolta::Contenitore(D.Contenitore).Nome, 144 + Via, 14, 64);
 	Numero(Scaffale::Migliaia(D.TascaPena), TEXT("/ ") + Scaffale::Migliaia(Massimo), 214 + Via, 18, Col);
 	Tacche(214 + Via, 52, 134, 16, FMath::Clamp(Piena, 0.f, 1.f), 10, Col);
 	// la riserva
-	Figura(TEXT("borraccia"), 144, 88, 64, 1.f, !D.bBorraccia);
-	if (D.bBorraccia)
+	Figura(Raccolta::Recipiente(D.Recipiente).Nome, 144, 88, 64, 1.f, D.Recipiente == 0);
+	if (D.Recipiente > 0)
 	{
 		Numero(Dentro(D.Riserva), FString::Printf(TEXT("/ %s l"), *Litri(D.RiservaMassima())), 214, 92, Azzurro);
 		Tacche(214, 126, 134, 16, D.Riserva / D.RiservaMassima(), 10, Azzurro);
-		Tasto(318, 88, TEXT("F"), 28);
+		Tasto(337, 89, TEXT("F"), 26);
 	}
 	else Testo(TEXT("niente riserva"), 214, 108, 24, Spento);
 	O = FVector2D::ZeroVector; S = 1.0;
@@ -417,7 +417,7 @@ void FScaffale::Gioco()
 		V.Add({ { TEXT("Clic") }, TEXT("spina, o raccogli da terra") });
 		if (D.Punture() > 0) V.Add({ { TEXT("Q") }, TEXT("togli le spine dalla mano") });
 		V.Add({ { TEXT("1-5") }, TEXT("attrezzi") });
-		if (D.bBorraccia) V.Add({ { TEXT("F") }, TEXT("bevi dalla riserva") });
+		if (D.Recipiente > 0) V.Add({ { TEXT("F") }, TEXT("bevi dalla riserva") });
 		V.Add({ { TEXT("I") }, TEXT("inventario") });
 		V.Add({ { TEXT("R") }, TEXT("le spine ricrescono (prova)") });
 		V.Add({ { TEXT("Tab") }, TEXT("numeri (prova)") });
@@ -533,20 +533,22 @@ void FScaffale::Inventario()
 	Pezzo(TEXT("Fondo"), X0 + 26, InvY + 26);
 	for (int32 R = 0; R < 3; ++R) { Riquadro(X0 + 38, InvY + 258 + R * 230, 1444, 2, Tinta(TEXT("6f9c96"))); Riquadro(X0 + 38, InvY + 260 + R * 230, 1444, 6, Tinta(TEXT("0b1d1d"))); }
 	const TArray<FPostoInventario> Posti = Scaffale::Inventario(Largo);
+	auto Come = [this](const FString& N) { return N == TEXT("borraccia") ? FString(Raccolta::Recipiente(D.Recipiente).Nome) : N; };	// quel posto mostra il recipiente che si ha
 	Fila(Largo, [this](const FGruppo& R, double X, double Y) { Pezzo(TEXT("Gruppo"), X, Y); Girato(R.Nome, X + 19, Y + 106, 23, Inchiostro); }, [](const TCHAR*, FBox2D, int32) {});
 	for (const FPostoInventario& P : Posti)
 	{
 		const FString Nome(P.Oggetto);
+		const FString Vista = Come(Nome);
 		const bool bHo = D.Possiede(Nome), bSopra = D.Indicato == Nome;
 		const FVector2D A = P.Dove.Min;
 		const double W = P.Dove.GetSize().X, Mezzo = A.X + W * 0.5;
 		const FString Coda = FString::FromInt(P.Quanti);
 		Pezzo(*(TEXT("Vano") + Coda), A.X, A.Y);
 		if (bSopra) Scelto(P.Dove, 8, bHo ? 0.8f : 0.f);
-		Figura(Nome, Mezzo - 69, A.Y + 7, 138, D.Portato == Nome ? 0.25f : 1.f, !bHo);
+		Figura(Vista, Mezzo - 69, A.Y + 7, 138, D.Portato == Nome ? 0.25f : 1.f, !bHo);
 		if (!bHo) { Testo(Nome.ToUpper(), Mezzo, A.Y + 172, 21, Spento, 0.5); continue; }
 		Pezzo(*(TEXT("Targa") + Coda), A.X + 4, A.Y + 158);
-		Testo(Nome.ToUpper(), Mezzo, A.Y + 163, 22, Inchiostro, 0.5);
+		Testo(Vista.ToUpper(), Mezzo, A.Y + 163, 22, Inchiostro, 0.5);
 		if (Nome == TEXT("borraccia")) { Testo(FString::Printf(TEXT("%s di %s litri"), *Dentro(D.Riserva), *Litri(D.RiservaMassima())), Mezzo, A.Y + 187, 20, AcquaScura, 0.5); Tasto(A.X + 8, A.Y + 8, TEXT("F"), 30); }
 		else
 		{
@@ -563,12 +565,12 @@ void FScaffale::Inventario()
 	// a sinistra: che cos'e'
 	Pezzo(TEXT("Scheda"), X0, 858);
 	FString A, B;
-	if (Scaffale::Testi(D.Indicato, A, B))
+	if (Scaffale::Testi(Come(D.Indicato), A, B))
 	{
 		const bool bHo = D.Possiede(D.Indicato);
 		const int32 Suo = Raccolta::Quale(D.Indicato), Usa = D.MiglioreRaccolta();	// per raccogliere si usa sempre il migliore
 		const FString Migliore = FString::Printf(TEXT("Si usa il migliore: il %s"), *FString(Raccolta::Arnese(Usa).Etichetta).ToLower());
-		Testo(D.Indicato.ToUpper(), X0 + 196, 870, 32, Inchiostro, 0.5);
+		Testo(Come(D.Indicato).ToUpper(), X0 + 196, 870, 32, Inchiostro, 0.5);
 		Testo(A, X0 + 196, 908, 21, Inchiostro, 0.5);
 		Testo(B, X0 + 196, 934, 21, Inchiostro, 0.5);
 		Testo(!bHo ? TEXT("Si compra alla macchinetta") : Suo > 0 && Suo != Usa ? *Migliore : D.Indicato == TEXT("borraccia") ? TEXT("Non occupa posti nella barra") : D.PostoDi(D.Indicato) >= 0 ? TEXT("Trascinalo via per liberare il posto") : TEXT("Trascina sulla barra, o premi 1-5"), X0 + 196, 967, 21, bHo ? NonBasta : AcquaScura, 0.5);
@@ -596,8 +598,8 @@ void FScaffale::Bottega()
 	Pezzo(TEXT("NeroTitolo"), X + 44, Y + 28);
 	Testo(TEXT("IL VENDITORE"), X + 244, Y + 38, 42, Inchiostro, 0.5);
 	Testo(TEXT("SI PAGA IN ACQUA"), X + 244, Y + 84, 23, AcquaScura, 0.5);
-	Figura(TEXT("borraccia"), X + 468, Y + 24, 96, D.bBorraccia ? 1.f : 0.3f);
-	if (D.bBorraccia)
+	Figura(Raccolta::Recipiente(D.Recipiente).Nome, X + 468, Y + 24, 96, D.Recipiente > 0 ? 1.f : 0.3f);
+	if (D.Recipiente > 0)
 	{
 		const FString H = Dentro(D.Riserva);
 		Testo(H, X + 572, Y + 32, 44, Azzurro);
@@ -605,21 +607,28 @@ void FScaffale::Bottega()
 		Tacche(X + 572, Y + 86, 208, 22, D.Riserva / D.RiservaMassima(), 20, Azzurro);
 	}
 	else { Testo(TEXT("Non hai una"), X + 572, Y + 44, 28, Allarme); Testo(TEXT("borraccia"), X + 572, Y + 76, 28, Allarme); }
-	for (int32 I = 1; I < Raccolta::Contenitori; ++I)
+	Testo(TEXT("PORTARE LE SPINE"), X + 44, Y + 134, 24, Crema);
+	Testo(TEXT("TENERE L'ACQUA"), X + 44, Y + 404, 24, Crema);
+	const FLinearColor Verde = Tinta(TEXT("4c6b3a"));
+	for (int32 I = 0; I < ADetenuto::VociBottega; ++I)
 	{
-		const FContenitore& C = Raccolta::Contenitore(I);
-		const FBox2D B = Scaffale::Merce(I - 1, Largo);
-		const FVector2D A = B.Min;
-		const bool bMio = I <= D.Contenitore, bChiuso = I > D.Contenitore + 1, bBasta = D.Riserva + 0.001f >= C.Litri;
-		Pezzo(TEXT("NeroVano"), A.X, A.Y);
-		if (I == D.VoceBottega) Scelto(FBox2D(A, A + FVector2D(362, 176)), 10, 0.45f);
-		Figura(C.Nome, A.X + 101, A.Y + 8, 160, bChiuso ? 0.45f : bMio ? 0.6f : 1.f);
-		if (bChiuso) Immagine(TEXT("Ui_Lucchetto"), A.X + 306, A.Y + 12, 40, 48);
-		Pezzo(TEXT("NeroTarga"), A.X + 6, A.Y + 182);
-		Testo(FString(C.Detto).ToUpper(), A.X + 34, A.Y + 190, 28, Inchiostro);
-		Testo(FString::Printf(TEXT("porta %s spine"), *Scaffale::Migliaia(C.Tiene)), A.X + 34, A.Y + 222, 21, Inchiostro);
-		if (bMio) Testo(I == D.Contenitore ? TEXT("ADDOSSO") : TEXT("SUPERATO"), A.X + 328, A.Y + 203, 24, Tinta(TEXT("4c6b3a")), 1.0);
-		else Testo(Litri(C.Litri) + TEXT(" l"), A.X + 328, A.Y + 200, 38, bBasta && !bChiuso ? AcquaScura : NonBasta, 1.0);
+		const bool bAcqua = I >= 4, bMio = D.SuaVoce(I), bSua = bAcqua ? I - 3 == D.Recipiente : I + 1 == D.Contenitore, bAltrove = I == 4 && !bMio, bChiuso = !bMio && !bAltrove && !D.TocchiVoce(I);
+		const FContenitore& C = Raccolta::Contenitore(I + 1);
+		const FRecipiente& R = Raccolta::Recipiente(I - 3);
+		const FVector2D A = Scaffale::Merce(I, Largo).Min;
+		Pezzo(TEXT("NeroMerce"), A.X, A.Y);
+		if (I == D.VoceBottega) Scelto(FBox2D(A, A + FVector2D(176, 136)), 10, 0.45f);
+		Figura(bAcqua ? R.Nome : C.Nome, A.X + 26, A.Y + 6, 124, bChiuso ? 0.45f : bMio && !bSua ? 0.6f : 1.f);
+		if (bChiuso) Immagine(TEXT("Ui_Lucchetto"), A.X + 138, A.Y + 8, 30, 36);
+		Pezzo(TEXT("NeroNome"), A.X, A.Y + 142);
+		Testo(FString(bAcqua ? R.Detto : C.Detto).ToUpper(), A.X + 11, A.Y + 148, 25, Inchiostro);
+		if (bMio) Testo(!bSua ? bAcqua && R.bLei ? TEXT("SUPERATA") : TEXT("SUPERATO") : bAcqua ? TEXT("IN USO") : TEXT("ADDOSSO"), A.X + 11, A.Y + 187, 22, Verde);
+		else if (bAltrove) Testo(TEXT("alla macchinetta"), A.X + 11, A.Y + 188, 21, NonBasta);
+		else
+		{
+			Testo(bAcqua ? FString::Printf(TEXT("%s litri"), *Litri(R.Tiene)) : Scaffale::Migliaia(C.Tiene) + TEXT(" spine"), A.X + 11, A.Y + 189, 19, Inchiostro);
+			Testo(Litri(D.CostoVoce(I)) + TEXT(" l"), A.X + 166, A.Y + 180, 29, D.Riserva + 0.001f >= D.CostoVoce(I) && !bChiuso ? AcquaScura : NonBasta, 1.0);
+		}
 	}
 	Testo(TEXT("CHIAMARE"), X + 44, Y + 688, 24, Crema);
 	Testo(TEXT("TENERE LONTANO"), X + 418, Y + 688, 24, Crema);
@@ -627,7 +636,7 @@ void FScaffale::Bottega()
 	// in fondo: la merce scelta e il pulsante
 	Pezzo(TEXT("Acciaio"), X + 44, Y + 836);
 	const bool bSi = D.SiCompra();
-	Testo(FString(Raccolta::Contenitore(D.VoceBottega).Detto).ToUpper(), X + 84, Y + 848, 30, Acciaio);
+	Testo(FString(D.VoceBottega < 4 ? Raccolta::Contenitore(D.VoceBottega + 1).Detto : Raccolta::Recipiente(D.VoceBottega - 3).Detto).ToUpper(), X + 84, Y + 848, 30, Acciaio);
 	const TArray<FString> R = ACapo(D.ConsiglioBottega(), 21, bSi ? 400 : 640);
 	for (int32 I = 0; I < FMath::Min(2, R.Num()); ++I) Testo(R[I], X + 84, Y + (R.Num() > 1 ? 879 : 888) + I * 23, 21, Acciaio);
 	if (bSi) { Tasto(X + 498, Y + 866, TEXT("E"), 32); Immagine(TEXT("Ui_Compra"), X + 532, Y + 844, 222, 82); Testo(TEXT("COMPRA"), X + 643, Y + 864, 38, Inchiostro, 0.5); }

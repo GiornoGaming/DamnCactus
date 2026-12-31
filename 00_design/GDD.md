@@ -93,7 +93,7 @@ Sei condannato a togliere un milione di spine nel deserto, una alla volta, a man
 | Zaino | 6.000 | 12 l |
 | Zaino grande | 50.000 | 25 l |
 
-- I contenitori si comprano in ordine. La borraccia tiene 2 litri, quindi da sola arriva al gilet: per gli altri serve un recipiente più grande.
+- I contenitori si comprano in ordine. La borraccia tiene 2 litri, quindi da sola arriva al gilet: per gli altri serve un recipiente più grande, che si compra dallo stesso venditore.
 - Gli attrezzi per raccogliere occupano un posto solo nella barra ed escono da soli: si usa sempre il migliore che si possiede, qualunque cosa si trascini nella barra.
 - Il premio delle perfette resta attaccato alla spina: a terra vale già quanto varrà in tasca. La capienza conta le spine, non il valore.
 - Pungendosi si perdono prima le spine addosso, poi quelle a terra. Svenendo si perdono solo quelle addosso.
@@ -101,7 +101,7 @@ Sei condannato a togliere un milione di spine nel deserto, una alla volta, a man
 ### Acqua e riserva
 **Deciso dall'utente (2026-12-29)**
 1. Il corpo ha un minimo e un massimo. Ciò che si beve oltre il massimo va nella riserva.
-2. La riserva cresce con i recipienti comprati alla macchinetta, in quest'ordine: borraccia, secchio, tanica, cisterna.
+2. La riserva cresce con i recipienti, in quest'ordine: borraccia, secchio, tanica, cisterna. La borraccia si compra alla macchinetta, in spine; gli altri tre dal venditore, in acqua (cambiato il 2026-12-31: prima erano tutti alla macchinetta).
 3. La riserva paga i potenziamenti del venditore.
 4. La cannuccia si infila nel rametto pulito oppure nel pezzo tagliato, che dà di più.
 
@@ -109,15 +109,17 @@ Sei condannato a togliere un milione di spine nel deserto, una alla volta, a man
 - Il corpo tiene 1 litro. Senza recipiente, ciò che avanza si perde: è il motivo per comprare la borraccia.
 - Cala prima il corpo. Dalla riserva si beve solo premendo un tasto: così la sete non consuma di nascosto ciò che si mette via per il venditore.
 - Il venditore prende solo dalla riserva, mai dal corpo: comprare non fa svenire.
+- Ogni recipiente costa quanto tiene quello prima, pieno. Con i contenitori per le spine fa una scala sola: 1, 2, 4, 10, 12, 25 e 40 litri. La schermata del venditore si apre sul prossimo meno caro.
+- Dai conti, con il venditore ogni dieci minuti e chi gioca normalmente: gilet al minuto 20, secchio 30, marsupio 40, tanica 60, zaino 70, zaino grande 90, cisterna 120. Poi, senza richiami e trappole, il venditore non ha più niente da vendere.
 - I recipienti non si rompono: perdere l'acqua messa via sarebbe frustrante.
 - A mani nude un rametto chiede due minuti e mezzo e l'acqua basta appena. Con il coltellino si comincia ad accumulare.
 
-| Zona | Sete, litri al minuto | Pezzo attaccato | Pezzo tagliato | Recipiente | Tiene | Prezzo in spine |
+| Zona | Sete, litri al minuto | Pezzo attaccato | Pezzo tagliato | Recipiente | Tiene | Prezzo |
 |---|---|---|---|---|---|---|
-| 1 | 0,15 | 0,3 l | 0,6 l | Borraccia | 2 l | 60 |
-| 2 | 0,2 | 0,4 l | 0,8 l | Secchio | 10 l | 200 |
-| 3 | 0,25 | 1,5 l | 4 l | Tanica | 40 l | 1.200 |
-| 4 | 0,3 | 5 l | 15 l | Cisterna | 200 l | 9.000 |
+| 1 | 0,15 | 0,3 l | 0,6 l | Borraccia | 2 l | 60 spine |
+| 2 | 0,2 | 0,4 l | 0,8 l | Secchio | 10 l | 2 l |
+| 3 | 0,25 | 1,5 l | 4 l | Tanica | 40 l | 10 l |
+| 4 | 0,3 | 5 l | 15 l | Cisterna | 200 l | 40 l |
 | 5 | 0,4 | 8 l | 30 l | Cisterna | 200 l | — |
 
 ### Sete e svenimento
@@ -171,7 +173,7 @@ Decisi dall'utente i malus fino allo svenimento (2026-12-29) e i tre gradini (20
 | Sega | 3 e 4 | 15 tagli | 200 |
 | Motosega | 5 | 20 tagli | 5.000 |
 
-**Quanto pesa ricomprare**, sul guadagno: al massimo il 12% per chi è alle prime armi, il 7% per chi gioca normalmente, il 5% per chi è bravo. Con recipienti e lame nuovi si arriva al 30, 20 e 15%. Il 60% resta per il prossimo attrezzo: i prezzi degli attrezzi nuovi e le cinque ore non cambiano.
+**Quanto pesa ricomprare**, sul guadagno: al massimo il 12% per chi è alle prime armi, il 7% per chi gioca normalmente, il 5% per chi è bravo. Con borraccia e lame nuove si arriva al 23, 15 e 11%. Il 60% resta per il prossimo attrezzo: i prezzi degli attrezzi nuovi e le cinque ore non cambiano.
 
 **I primi minuti, che insegnano il giro**
 1. Si tolgono cinque spine a mani nude e si depositano.

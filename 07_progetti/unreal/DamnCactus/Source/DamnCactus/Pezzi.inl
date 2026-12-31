@@ -25,6 +25,8 @@
 { TEXT("NeroVano"), 362.f, 176.f, 0.f, TEXT("") },
 { TEXT("NeroTarga"), 350.f, 72.f, 14.f, TEXT("") },
 { TEXT("NeroPiccolo"), 176.f, 96.f, 0.f, TEXT("") },
+{ TEXT("NeroMerce"), 176.f, 136.f, 0.f, TEXT("") },
+{ TEXT("NeroNome"), 176.f, 74.f, 14.f, TEXT("") },
 { TEXT("Acciaio"), 736.f, 96.f, 14.f, TEXT("") },
 { TEXT("Avviso_300"), 300.f, 64.f, 14.f, TEXT("Avviso") },
 { TEXT("Avviso_420"), 420.f, 64.f, 14.f, TEXT("Avviso") },

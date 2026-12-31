@@ -1,0 +1,23 @@
+{
+ "nota": "posizione_cm: in Unreal, dal padre (Y gia' cambiata di segno). Come si muovono: MOTI in oggetti_dati.py.",
+ "pezzi": {
+  "SM_Secchio": {
+   "triangoli": 11000,
+   "materiali": [
+    "Corpo"
+   ]
+  },
+  "SM_Secchio_Manico": {
+   "triangoli": 2600,
+   "materiali": [
+    "Corpo"
+   ],
+   "padre": "SM_Secchio",
+   "posizione_cm": [
+    0.0,
+    -0.575,
+    23.012
+   ]
+  }
+ }
+}

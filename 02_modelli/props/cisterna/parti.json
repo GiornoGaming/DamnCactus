@@ -1,0 +1,59 @@
+{
+ "nota": "posizione_cm: in Unreal, dal padre (Y gia' cambiata di segno). Come si muovono: MOTI in oggetti_dati.py.",
+ "pezzi": {
+  "SM_Cisterna": {
+   "triangoli": 19997,
+   "materiali": [
+    "Corpo"
+   ]
+  },
+  "SM_Cisterna_Volantino": {
+   "triangoli": 1768,
+   "materiali": [
+    "Corpo"
+   ],
+   "padre": "SM_Cisterna",
+   "posizione_cm": [
+    9.589,
+    0.007,
+    80.657
+   ]
+  },
+  "SM_Cisterna_Vetro": {
+   "triangoli": 500,
+   "materiali": [
+    "Vetro"
+   ],
+   "padre": "SM_Cisterna",
+   "posizione_cm": [
+    0.0,
+    -0.0,
+    0.0
+   ]
+  },
+  "SM_Cisterna_Manopola": {
+   "triangoli": 1200,
+   "materiali": [
+    "Corpo"
+   ],
+   "padre": "SM_Cisterna",
+   "posizione_cm": [
+    -49.259,
+    -0.577,
+    31.569
+   ]
+  },
+  "SM_Cisterna_Interno": {
+   "triangoli": 472,
+   "materiali": [
+    "Corpo"
+   ],
+   "padre": "SM_Cisterna",
+   "posizione_cm": [
+    0.0,
+    -0.0,
+    0.0
+   ]
+  }
+ }
+}

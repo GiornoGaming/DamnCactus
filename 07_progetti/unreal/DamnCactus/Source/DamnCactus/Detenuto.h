@@ -111,13 +111,18 @@ public:
 	int32 LivelloRaccolta() const;
 	int32 MiglioreRaccolta() const;	// quello che sta nella barra: il migliore, anche finito se non ce n'e' altri; 0 = mai comprato niente
 	// Bottega.cpp: la riserva d'acqua, in litri, e la schermata del venditore
-	bool bBorraccia = false;
+	int32 Recipiente = 0;			// 0 = niente, poi borraccia, secchio, tanica, cisterna
 	float Riserva = 0.f;
-	float RiservaMassima() const { return bBorraccia ? 2.f : 0.f; }
+	float RiservaMassima() const;
 	bool bBottega = false;
-	int32 VoceBottega = 1;
+	int32 VoceBottega = 0;			// da 0 a 3 per portare le spine, da 4 a 7 per tenere l'acqua
+	static constexpr int32 VociBottega = 8;
 	FString ConsiglioBottega() const;
 	bool SiCompra() const;
+	int32 VoceCheServe() const;		// quella su cui si apre: la prima che ci si puo' permettere, se no la meno cara
+	float CostoVoce(int32 I) const;
+	bool SuaVoce(int32 I) const;	// gia' comprata
+	bool TocchiVoce(int32 I) const;	// la prossima della sua fila, e la vende lui
 	static FString Litri(float L);
 	int32 Cannucce = 0;				// compresa quella in mano
 	bool bComprato = false;			// la prima costa meno e si vende da sola

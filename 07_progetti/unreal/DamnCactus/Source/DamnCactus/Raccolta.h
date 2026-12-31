@@ -28,11 +28,22 @@ struct FContenitore
 	float Litri;
 };
 
+/** Dove si tiene l'acqua messa via. Lo 0 e' niente. La borraccia si compra alla macchinetta, gli altri dal venditore: ognuno si paga con quello prima pieno */
+struct FRecipiente
+{
+	const TCHAR* Nome;		// il file della figurina
+	const TCHAR* Detto;
+	float Tiene;			// litri
+	float Litri;			// quanto ne vuole il venditore
+	bool bLei;				// la borraccia, il secchio
+};
+
 namespace Raccolta
 {
-	constexpr int32 Arnesi = 4, Contenitori = 5;
+	constexpr int32 Arnesi = 4, Contenitori = 5, Recipienti = 5;
 	const FArnese& Arnese(int32 L);
 	const FContenitore& Contenitore(int32 I);
+	const FRecipiente& Recipiente(int32 I);
 	/** 1, 2 o 3 se quel nome e' un attrezzo per raccogliere, altrimenti 0 */
 	int32 Quale(const FString& Nome);
 	/** Il modello e come sta quando lo si usa, a grandezza vera: l'origine e' il punto che lavora sulla sabbia */
