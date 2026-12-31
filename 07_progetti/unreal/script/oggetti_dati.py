@@ -3,10 +3,12 @@ Dal Blender all'Unreal la Y cambia segno: una rotazione attorno a X o Z cambia v
 import math
 PROPS = RADICE / "02_modelli/props"; OG = f"{G}/Oggetti"
 ATTREZZI = ["cannuccia", "borraccia", "pinzette", "coltellino", "sega", "pettine", "nastro", "pinza", "rullo", "rasoio", "epilatore", "aspiraspine", "aspiraspine_bocca", "decespugliatore", "motosega", "sacchetto", "setaccio", "rastrello"]
-ALTRI = ["macchinetta", "mangianastri"]
+RECIPIENTI = ["secchio", "tanica", "cisterna"]
+ALTRI = ["macchinetta", "mangianastri"] + RECIPIENTI
 _M = {n.replace("_", ""): getattr(unreal.MotoPezzo, n) for n in dir(unreal.MotoPezzo) if n.isupper()}; VV, GI = _M["VAEVIENE"], _M["GIRA"]
 # pezzo: (moto, asse in Unreal, gradi in Unreal o gradi al secondo, corsa in cm, tempi)
-MOTI = {"SM_AspiraspineBocca_Canna": (VV, None, 0, (0, 0, 20), None), "SM_AspiraspineBocca_Leva": (VV, "X", 7, None, None), "SM_AspiraspineBocca_Lancetta": (VV, "Z", -260, None, None),
+MOTI = {"SM_Secchio_Manico": (VV, "X", 128, None, None), "SM_Tanica_Tappo": (VV, (-.4032, .0250, .9148), -50, (-3.02, .19, 6.86), None), "SM_Cisterna_Volantino": (GI, "Z", 45, None, None), "SM_Cisterna_Manopola": (VV, "Z", -90, None, None),
+ "SM_AspiraspineBocca_Canna": (VV, None, 0, (0, 0, 20), None), "SM_AspiraspineBocca_Leva": (VV, "X", 7, None, None), "SM_AspiraspineBocca_Lancetta": (VV, "Z", -260, None, None),
  "SM_Coltellino_Lama": (VV, "Y", 180, None, None), "SM_Decespugliatore_Testina": (GI, (0, -.77, .64), 1500, None, None), "SM_Decespugliatore_Grilletto": (VV, "X", 6, None, None), "SM_Decespugliatore_Maniglia": (VV, None, 0, (0, 16, 0), (.02, .06, .08, .16)),
  "SM_Epilatore_Testina": (GI, "X", 900, None, None), "SM_Motosega_Grilletto": (VV, "Y", 8, None, None), "SM_Pinza_BraccioDx": (VV, "Y", -3.4, None, None), "SM_Pinza_BraccioSx": (VV, "Y", 3.4, None, None), "SM_Pinzette_BraccioDx": (VV, "Y", -2.4, None, None), "SM_Pinzette_BraccioSx": (VV, "Y", 2.4, None, None), "SM_Rullo_Rullo": (GI, "X", 200, None, None),
  "SM_Mangianastri_BobinaSx": (GI, "Z", 110, None, None), "SM_Mangianastri_BobinaDx": (GI, "Z", 70, None, None), "SM_Mangianastri_Play": (VV, "X", -4, None, (.02, .04, .94, .97)),

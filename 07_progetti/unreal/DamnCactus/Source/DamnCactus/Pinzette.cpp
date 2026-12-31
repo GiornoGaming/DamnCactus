@@ -35,7 +35,7 @@ void ADetenuto::FaiPinzette()
 	PinzBraccio[0] = Pezzo(TEXT("SM_Pinzette_BraccioDx"), Pinz, FTransform(Cerniera));
 	PinzBraccio[1] = Pezzo(TEXT("SM_Pinzette_BraccioSx"), Pinz, FTransform(FVector(-Cerniera.X, 0, Cerniera.Z)));
 	Pinz->SetVisibility(false, true);
-	for (const FString& N : { NomePinz, NomePaglia, FString(TEXT("sacchetto")), FString(TEXT("setaccio")), FString(TEXT("rastrello")), FString(TEXT("borraccia")), FString(TEXT("tasche")), FString(TEXT("gilet")), FString(TEXT("marsupio")), FString(TEXT("zaino")), FString(TEXT("zaino_grande")) })
+	for (const FString& N : { NomePinz, NomePaglia, FString(TEXT("sacchetto")), FString(TEXT("setaccio")), FString(TEXT("rastrello")), FString(TEXT("borraccia")), FString(TEXT("secchio")), FString(TEXT("tanica")), FString(TEXT("cisterna")), FString(TEXT("tasche")), FString(TEXT("gilet")), FString(TEXT("marsupio")), FString(TEXT("zaino")), FString(TEXT("zaino_grande")) })
 		if (UTexture2D* T = LoadObject<UTexture2D>(nullptr, *FString::Printf(TEXT("/Game/DamnCactus/Interfaccia/T_Icona_%s.T_Icona_%s"), *N, *N), nullptr, LOAD_NoWarn | LOAD_Quiet)) Figurine.Add(N, T);
 		else UE_LOG(LogTemp, Error, TEXT("DamnCactus: manca la figurina %s"), *N);
 	Scaffale::Carica(Figurine);

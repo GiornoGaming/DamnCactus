@@ -4,6 +4,9 @@ Una riga per decisione, la più recente in alto. Una decisione superata non si c
 
 | Data | Decisione | Motivo | Stato |
 |---|---|---|---|
+| 2026-12-31 | Secchio, tanica e cisterna li vende il venditore, in acqua: 2, 10 e 40 litri. La borraccia resta alla macchinetta, a 60 spine | Scelta dell'utente: chi vende ciò che fa portare di più è uno solo. Prezzi di Claude: ogni recipiente costa quanto tiene quello prima. Sostituisce i recipienti alla macchinetta del 2026-12-29 | Fatta, da giudicare giocando |
+| 2026-12-31 | Le scarpe da clown del venditore sono nere come gli stracci, con la sola punta rossa consumata | Scelta dell'utente fra nere e rosse e crema: il rosso si nota appena | Attiva, da costruire |
+| 2026-12-31 | Aspetto di secchio (zinco grigio con toppa), tanica (verde acqua scrostato) e cisterna (crema con rubinetto di ottone) | Ok dell'utente sui disegni | Fatta, approvata nel gioco |
 | 2026-12-30 | Le spine a terra si raccolgono sempre con l'attrezzo migliore che si possiede, qualunque cosa si metta nella barra | Scelta dell'utente fra questo e «quello scelto nella barra» | Attiva |
 | 2026-12-30 | Alla macchinetta l'oggetto scelto ha la targhetta accesa di giallo e viene avanti; gli altri oggetti si scuriscono, nomi e prezzi no | Scelta dell'utente: il faretto non evidenziava bene, la cornice non gli piaceva | Attiva |
 | 2026-12-30 | Interfaccia nella direzione A, «lo scaffale», per tutto, anche ciò che verrà: petrolio, targhette crema, stesso carattere. Colori e misure in `07_progetti/ui/stile_scaffale.json` | Scelta dell'utente fra tre direzioni; nella misura compatta, all'85%, che copre meno schermo | Attiva, nel gioco dal 2026-12-30 |

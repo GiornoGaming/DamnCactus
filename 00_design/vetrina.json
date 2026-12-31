@@ -11,6 +11,12 @@
   "in_gioco": "",
   "fatto": [
     {
+      "nome": "Secchio, tanica e cisterna",
+      "testo": "L'acqua che bevi in più adesso si mette via: due litri nella borraccia, fino a duecento nella cisterna. Li vende il venditore, che vuole acqua anche lui.",
+      "asset": "SM_Cisterna",
+      "immagine": "08_test/screenshot/recipienti_in_gioco.png"
+    },
+    {
       "nome": "Tutto su uno scaffale",
       "testo": "Barra, inventario, sete, venditore: tutto lo schermo ora sembra uscito dalla macchinetta, smalto scrostato e targhette avvitate. Con I si apre l'inventario e si sistema la barra.",
       "asset": "",

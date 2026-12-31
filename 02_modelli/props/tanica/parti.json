@@ -1,0 +1,35 @@
+{
+ "nota": "posizione_cm: in Unreal, dal padre (Y gia' cambiata di segno). Come si muovono: MOTI in oggetti_dati.py.",
+ "pezzi": {
+  "SM_Tanica": {
+   "triangoli": 10992,
+   "materiali": [
+    "Corpo"
+   ]
+  },
+  "SM_Tanica_Tappo": {
+   "triangoli": 1800,
+   "materiali": [
+    "Corpo"
+   ],
+   "padre": "SM_Tanica",
+   "posizione_cm": [
+    -14.245,
+    4.807,
+    48.231
+   ]
+  },
+  "SM_Tanica_Catenella": {
+   "triangoli": 2400,
+   "materiali": [
+    "Corpo"
+   ],
+   "padre": "SM_Tanica_Tappo",
+   "posizione_cm": [
+    0.0,
+    -0.0,
+    0.0
+   ]
+  }
+ }
+}

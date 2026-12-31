@@ -103,7 +103,7 @@ int32 ADetenuto::PrezzoDi(const FString& O) const
 	return O == TEXT("pinzette") ? FMath::Max(1, FMath::RoundToInt(bPinzComprate ? P->RicambioPinzette : P->PrezzoPinzette)) : Prezzo();
 }
 
-bool ADetenuto::PienoDi(const FString& O) const { if (const int32 L = Raccolta::Quale(O)) return Scorta[L] >= MaxArnesi; return O == TEXT("borraccia") ? bBorraccia : O == TEXT("pinzette") ? Pinzette >= MaxPinzette : TascaPiena(); }
+bool ADetenuto::PienoDi(const FString& O) const { if (const int32 L = Raccolta::Quale(O)) return Scorta[L] >= MaxArnesi; return O == TEXT("borraccia") ? Recipiente > 0 : O == TEXT("pinzette") ? Pinzette >= MaxPinzette : TascaPiena(); }
 
 /** Che cosa succede premendo COMPRA: l'ultima riga del cartellino. Che cosa fa l'oggetto lo dicono i testi di 00_design/testi_oggetti.json */
 EStatoMerce ADetenuto::StatoVetrina(FString& Riga) const
@@ -165,7 +165,7 @@ void ADetenuto::Compra()
 		M->Soldi(Monete);
 		M->Vendi(Merce, 1);
 		Suona(TEXT("macchina"), 1.f);
-		if (!L) { bBorraccia = true; Dice(TEXT("Borraccia! Quando bevi oltre la sete si riempie. F per berne un sorso")); return; }
+		if (!L) { Recipiente = 1; Dice(TEXT("Borraccia! Quando bevi oltre la sete si riempie. F per berne un sorso")); return; }
 		if (Scorta[L]++ == 0) UsiArnese[L] = Raccolta::Arnese(L).Usi;
 		Dice(bArneseComprato[L] ? FString::Printf(TEXT("Un ricambio in tasca: %d in tutto"), Scorta[L]) : FString::Printf(TEXT("%s! Esce da solo: guarda le spine a terra e tieni premuto"), Raccolta::Arnese(L).Etichetta));
 		bArneseComprato[L] = true;

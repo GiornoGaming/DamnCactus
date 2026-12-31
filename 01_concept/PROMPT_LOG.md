@@ -11,6 +11,48 @@ Una voce per generazione tenuta, la più recente in alto. Serve a rifare o varia
 - Esito: approvato / scartato / da rifare — nota
 ```
 
+### 2026-12-31 — props/scarpe_clown_rosse_it01.png
+- Modello: gemini-nano-banana-3
+- Riferimenti inviati: props/attrezzi_fila_it01.png
+- Prompt: Isolated 3D asset reference: ONE pair counts as the single object: two old clown shoes side by side, hugely oversized, enormous bulbous round toes, thin crumpled ankles, thick cracked soles, big loose knotted laces. Two-tone circus leather, worn faded red with cream toe caps and cream heel patches, dirty, cracked, dusty, stitched repairs, one sole coming unglued at the tip. Match only the style of the tools in the reference image, not its composition: handcrafted stop-motion puppet volumes, chunky and slightly oversized, softly beveled edges, sculpted creases, faint tool marks, slightly crooked, scratched metal and dusty worn paint. One single object only, nothing else in the picture. Three-quarter view from slightly above, the whole object inside the frame filling 75 percent. Plain pure white background, soft even light, almost no shadow, no text, no logo, no orange, no stripes.
+- Esito: scartate, scelte le nere. Rosso e crema insieme sono riservati a Konver
+
+### 2026-12-31 — props/scarpe_clown_nere_it01.png
+- Modello: gemini-nano-banana-3
+- Riferimenti inviati: props/attrezzi_fila_it01.png
+- Prompt: Isolated 3D asset reference: ONE pair counts as the single object: two old clown shoes side by side, hugely oversized, enormous bulbous round toes, thin crumpled ankles, thick cracked soles, big loose knotted laces. Soot-black cracked leather like the rags of a gloomy hooded pedlar, dusty, with only the round toe caps in a very faded dark red rubbed almost grey. Match only the style of the tools in the reference image, not its composition: handcrafted stop-motion puppet volumes, chunky and slightly oversized, softly beveled edges, sculpted creases, faint tool marks, slightly crooked, scratched metal and dusty worn paint. One single object only, nothing else in the picture. Three-quarter view from slightly above, the whole object inside the frame filling 75 percent. Plain pure white background, soft even light, almost no shadow, no text, no logo, no orange, no stripes.
+- Esito: approvate dall'utente il 2026-12-31. Nere come gli stracci, solo la punta rossa
+
+### 2026-12-31 — props/cisterna_it01.png
+- Modello: gemini-nano-banana-3
+- Riferimenti inviati: props/attrezzi_fila_it01.png
+- Prompt: Isolated 3D asset reference: a small water tank of about 200 litres lying horizontally on four short stubby welded legs, fat barrel shape with rounded ends, bands of oversized rivets, a big round hatch with a wheel on top, a chunky brass tap at the front low end, a round glass level gauge on the side, patched steel plates, faded cream-white enamel paint chipped down to grey steel, one wooden wedge under a leg. Match only the style of the tools in the reference image, not its composition: handcrafted stop-motion puppet volumes, chunky and slightly oversized, softly beveled edges, sculpted creases, faint tool marks, slightly crooked, scratched metal and dusty worn paint. One single object only, nothing else in the picture. Three-quarter view from slightly above, the whole object inside the frame filling 75 percent. Plain pure white background, soft even light, almost no shadow, no text, no logo, no orange, no stripes.
+- Esito: approvato dall'utente il 2026-12-31. L'oblo' ha preso il posto del livello di vetro
+
+### 2026-12-31 — props/secchio_it01.png
+- Modello: gemini-nano-banana-3
+- Riferimenti inviati: props/attrezzi_fila_it01.png
+- Prompt: Isolated 3D asset reference: an old water bucket, about 10 litres, squat and wide, dull grey galvanized zinc with dents, one crudely riveted square patch, a fat rolled rim, two chunky riveted ears and a thick wire handle with a worn wooden grip, the handle lying down to one side. Open and empty at the top. Match only the style of the tools in the reference image, not its composition: handcrafted stop-motion puppet volumes, chunky and slightly oversized, softly beveled edges, sculpted creases, faint tool marks, slightly crooked, scratched metal and dusty worn paint. One single object only, nothing else in the picture. Three-quarter view from slightly above, the whole object inside the frame filling 75 percent. Plain pure white background, soft even light, almost no shadow, no text, no logo, no orange, no stripes.
+- Esito: approvato dall'utente il 2026-12-31
+
+### 2026-12-31 — props/tanica_it01.png
+- Modello: gemini-nano-banana-3
+- Riferimenti inviati: props/attrezzi_fila_it01.png
+- Prompt: Isolated 3D asset reference: an old metal jerrycan for water, about 40 litres, pot-bellied and swollen, the classic X-shaped pressed ribs on the big faces made fat and rounded, three chunky carry handles on top, an oversized screw cap hanging on a short chain, faded desert blue-green enamel paint chipped down to grey steel, one strip of grey duct tape over a leak. Match only the style of the tools in the reference image, not its composition: handcrafted stop-motion puppet volumes, chunky and slightly oversized, softly beveled edges, sculpted creases, faint tool marks, slightly crooked, scratched metal and dusty worn paint. One single object only, nothing else in the picture. Three-quarter view from slightly above, the whole object inside the frame filling 75 percent. Plain pure white background, soft even light, almost no shadow, no text, no logo, no orange, no stripes.
+- Esito: approvato dall'utente il 2026-12-31
+
+### 2026-12-31 — props/mongolfiera_pallone_it01.png
+- Modello: gemini-nano-banana-3
+- Riferimenti inviati: ritaglio di ambienti/finale_mongolfiera_it01.png
+- Prompt: Isolated 3D asset reference sheet, one single object only: the envelope of the old circus hot air balloon from the reference image, complete, with its rounded top crown fully visible. Same design: vertical gores in worn red and cream stripes, a few faded grey-green and brown patches sewn on with thick visible stitches, small torn flaps of cloth, a narrow round open mouth at the bottom with a rope hem. Chunky handcrafted stop-motion puppet volumes, each gore gently bulging between sewn vertical ropes. No basket, no ring, no hanging ropes, no flame, no cactus. Strict orthographic front view, camera at mid height, perfectly symmetrical and vertical, fully inflated, the whole object inside the frame filling 80 percent of the height. Plain pure white background, soft even shadowless light, no glow from inside, no text.
+- Esito: usata per il modello in Tripo, dal concept del finale approvato
+
+### 2026-12-31 — props/mongolfiera_cesto_it01.png
+- Modello: gemini-nano-banana-3
+- Riferimenti inviati: ritaglio di ambienti/finale_mongolfiera_it01.png
+- Prompt: Isolated 3D asset reference, one single object only: the wicker basket of the old circus hot air balloon from the reference image, square with rounded corners, open and empty at the top, woven in thick chunky wicker strands, fat padded rope-wrapped rim slightly sagging in the middle, worn straw-brown colour, wooden skids underneath. Handcrafted stop-motion puppet volumes, slightly oversized weave, a bit crooked. No ring, no ropes going up, no hanging rope, no balloon. Three-quarter view from slightly above so the front, one side and the open inside are visible, whole object inside the frame filling 75 percent. Plain pure white background, soft even shadowless light, no text.
+- Esito: usata per il modello in Tripo, dal concept del finale approvato
+
 ### 2026-12-29 — ui/macchinetta_modulo_it01.png
 - Modello: gemini-nano-banana-3
 - Riferimenti inviati: _bibbia/chiave_miniatura_it01.png, props/macchinetta_it01.png, ../07_progetti/ui/icone/_oggetti_per_concept.png

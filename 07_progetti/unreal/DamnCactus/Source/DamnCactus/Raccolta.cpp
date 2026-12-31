@@ -52,6 +52,17 @@ const FContenitore& Raccolta::Contenitore(int32 I)
 	return C[FMath::Clamp(I, 0, Contenitori - 1)];
 }
 
+const FRecipiente& Raccolta::Recipiente(int32 I)
+{
+	static const FRecipiente R[Recipienti] = {
+		{ TEXT("borraccia"), TEXT("Niente"),      0.f,  0.f, false },
+		{ TEXT("borraccia"), TEXT("Borraccia"),   2.f,  0.f, true },
+		{ TEXT("secchio"),   TEXT("Secchio"),    10.f,  2.f, false },
+		{ TEXT("tanica"),    TEXT("Tanica"),     40.f, 10.f, true },
+		{ TEXT("cisterna"),  TEXT("Cisterna"),  200.f, 40.f, true } };
+	return R[FMath::Clamp(I, 0, Recipienti - 1)];
+}
+
 int32 Raccolta::Quale(const FString& Nome) { for (int32 L = 1; L < Arnesi; ++L) if (Nome == Arnese(L).Nome) return L; return 0; }
 
 FPezzoMontato Raccolta::InMano(int32 L)
@@ -479,7 +490,7 @@ void ADetenuto::AutoRaccolta(float Dt)
 	case 5:	// la borraccia
 		AcquaMeta = 0.9f; Ingoia(0.3f);
 		Verifica(Riserva <= 0.f, TEXT("senza borraccia l'acqua in piu' si perde"));
-		bBorraccia = true; AcquaMeta = 0.9f; Ingoia(0.3f);
+		Recipiente = 1; AcquaMeta = 0.9f; Ingoia(0.3f);
 		Verifica(FMath::IsNearlyEqual(Riserva, 0.2f, 0.001f) && AcquaMeta == 1.f, FString::Printf(TEXT("con la borraccia finisce li': %.2f litri"), Riserva));
 		for (int32 I = 0; I < 20; ++I) Ingoia(0.3f);
 		Verifica(FMath::IsNearlyEqual(Riserva, RiservaMassima(), 0.001f), FString::Printf(TEXT("piena si ferma a %.1f litri"), Riserva));
@@ -497,9 +508,9 @@ void ADetenuto::AutoRaccolta(float Dt)
 		if (AutoTempo < 1.f) break;
 		if (AutoFila == 0) { AutoFila = 1; Verifica(Mercante.IsValid(), TEXT("davanti al venditore si puo' comprare")); Foto(TEXT("04_venditore")); Riserva = 0.5f; bAutoE = true; break; }
 		if (AutoTempo < 1.6f) break;
-		if (AutoFila == 1) { AutoFila = 2; Verifica(bBottega && VoceBottega == 1, TEXT("E apre la sua schermata, sul gilet")); bAutoE = true; break; }
+		if (AutoFila == 1) { AutoFila = 2; Verifica(bBottega && VoceBottega == 0, TEXT("E apre la sua schermata, sul gilet")); bAutoE = true; break; }
 		if (AutoTempo < 2.f) break;
-		if (AutoFila == 2) { AutoFila = 3; Verifica(Contenitore == 0 && Riserva == 0.5f, TEXT("con mezzo litro il gilet non si compra")); Foto(TEXT("05_bottega")); Riserva = 2.f; VoceBottega = 3; bAutoE = true; break; }
+		if (AutoFila == 2) { AutoFila = 3; Verifica(Contenitore == 0 && Riserva == 0.5f, TEXT("con mezzo litro il gilet non si compra")); Foto(TEXT("05_bottega")); Riserva = 2.f; VoceBottega = 2; bAutoE = true; break; }
 		if (AutoTempo < 2.4f) break;
 		if (AutoFila == 3)
 		{
@@ -527,7 +538,7 @@ void ADetenuto::AutoRaccolta(float Dt)
 			const FVector P = M->Davanti(135.f), V = M->GetActorLocation() - P;
 			SetActorLocation(FVector(P.X, P.Y, GetActorLocation().Z), false, nullptr, ETeleportType::TeleportPhysics);
 			GetController()->SetControlRotation(FRotator(-17.f, V.Rotation().Yaw, 0.f));
-			bBorraccia = false; Riserva = 0.f; Monete = 0; Contate = 0; Tasca = 130; TascaPena = 100;
+			Recipiente = 0; Riserva = 0.f; Monete = 0; Contate = 0; Tasca = 130; TascaPena = 100;
 			AutoTempo = 0.f;
 		}
 		if (AutoTempo < 1.f) break;
@@ -547,7 +558,7 @@ void ADetenuto::AutoRaccolta(float Dt)
 		if (AutoTempo > 19.f && AutoTempo < 21.6f && (AutoFilaTempo += Dt) > 0.15f) { AutoFilaTempo = 0.f; Foto(FString::Printf(TEXT("vendita_rastrello_%02d"), int32((AutoTempo - 19.f) * 10.f))); }
 		if (AutoTempo > 21.7f && AutoFila == 4) { AutoFila = 5; Foto(TEXT("09_rastrello")); }
 		if (AutoTempo < 25.f) break;
-		Verifica(bBorraccia && Scorta[1] == 2 && Scorta[2] == 1 && Scorta[3] == 1, FString::Printf(TEXT("comprati borraccia, sacchetto con un ricambio, setaccio e rastrello (%d, %d, %d)"), Scorta[1], Scorta[2], Scorta[3]));
+		Verifica(Recipiente == 1 && Scorta[1] == 2 && Scorta[2] == 1 && Scorta[3] == 1, FString::Printf(TEXT("comprati borraccia, sacchetto con un ricambio, setaccio e rastrello (%d, %d, %d)"), Scorta[1], Scorta[2], Scorta[3]));
 		Verifica(Monete == 5000 - 60 - 50 - 600 - 3000 - 10, FString::Printf(TEXT("i prezzi tornano, ricambio compreso: restano %lld spine"), Monete));
 		Verifica(LivelloRaccolta() == 3 && Barra.Num() == 1 && Barra[0] == TEXT("rastrello"), TEXT("si usa da solo il migliore"));
 		bAutoFuori = true;

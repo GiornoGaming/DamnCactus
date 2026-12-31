@@ -9,6 +9,18 @@
    "Tieni da parte 2 litri d'acqua.",
    "Bevi con F, o paga il venditore."
   ],
+  "secchio": [
+   "Tieni da parte 10 litri d'acqua.",
+   "Bevi con F, o paga il venditore."
+  ],
+  "tanica": [
+   "Tieni da parte 40 litri d'acqua.",
+   "Bevi con F, o paga il venditore."
+  ],
+  "cisterna": [
+   "Tieni da parte 200 litri d'acqua.",
+   "Bevi con F, o paga il venditore."
+  ],
   "sacchetto": [
    "Raccogli da terra 12 spine alla volta.",
    "A mani nude sono solo 4."
