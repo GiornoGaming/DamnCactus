@@ -14,7 +14,7 @@ Un gioco fatto in diretta per la serie YouTube **"Creo il mio gioco in IA"** di 
 Il livello `L_Vetrina` raccoglie tutti i modelli in un posto solo, da girare a piedi. Qui il venditore resta fermo in posa: i suoi movimenti derivano da animazioni che non possiamo ridistribuire (`00_design/TERZI.md`).
 
 ## Partecipare
-Leggi [`CONTRIBUTING.md`](CONTRIBUTING.md). In breve:
+**Cosa puoi fare:** i pezzi liberi, con quanto sono grandi e quando sono finiti, stanno nella [`ROADMAP.md`](ROADMAP.md). **Come si fa:** leggi [`CONTRIBUTING.md`](CONTRIBUTING.md). In breve:
 1. clona `giochi` e, dentro, questo repository;
 2. apri o prendi una issue "Prendo in carico: <asset>";
 3. lavora su un ramo con i **tuoi** strumenti e le **tue** chiavi;
