@@ -93,7 +93,10 @@ void ADetenuto::BeginPlay()
 	bAutoSete = FParse::Param(FCommandLine::Get(), TEXT("ProvaSete"));
 	bAutoRaccolta = FParse::Param(FCommandLine::Get(), TEXT("ProvaRaccolta"));
 	bAutoInterfaccia = FParse::Param(FCommandLine::Get(), TEXT("ProvaInterfaccia"));
-	bAuto = bAutoOzio || bAutoMacchina || bAutoPinz || bAutoSete || bAutoRaccolta || bAutoInterfaccia || FParse::Param(FCommandLine::Get(), TEXT("ProvaAuto"));
+#if !UE_BUILD_SHIPPING
+	bAutoTrucchi = FParse::Param(FCommandLine::Get(), TEXT("ProvaTrucchi"));
+#endif
+	bAuto = bAutoTrucchi || bAutoOzio || bAutoMacchina || bAutoPinz || bAutoSete || bAutoRaccolta || bAutoInterfaccia || FParse::Param(FCommandLine::Get(), TEXT("ProvaAuto"));
 	// -ProvaBassa: cactus nani, con le spine vicino a terra, per vedere se la mano si alza dalla sabbia
 	if (bAuto && FParse::Param(FCommandLine::Get(), TEXT("ProvaBassa"))) for (TActorIterator<ACactusProva> It(GetWorld()); It; ++It) { It->Grandezza = 0.55f; It->Costruisci(); }
 	Dice(TEXT("Togli cinque spine e raccoglile da terra: alla macchinetta valgono una cannuccia"));
@@ -146,6 +149,9 @@ void ADetenuto::Tick(float Dt)
 		if ((bMenu || bBottega || bInventario || Gesti()) && (bRaccoglie || Accese.Num() > 0)) FineRaccolta();
 		if (bInventario) {} else if (bMenu) Menu(Dt); else if (bBottega) Bottega(Dt); else if (Gesti()) Lavora(Dt); else Cammina(Dt);
 	}
+#if !UE_BUILD_SHIPPING
+	Trucchi();
+#endif
 	bAutoGiuPrima = bAutoGiu;
 	MuoviSete(Dt);
 	MuoviPaglia(Dt);
@@ -1334,7 +1340,7 @@ void ADetenuto::Suona(FName Nome, float Volume, float Tono)
 
 FString ADetenuto::CartellaProve() const
 {
-	return FPaths::ConvertRelativePathToFull(FPaths::ProjectDir() / TEXT("../../../08_test/screenshot") / (bAutoInterfaccia ? TEXT("interfaccia") : bAutoRaccolta ? TEXT("raccolta") : bAutoSete ? TEXT("sete") : bAutoPinz ? TEXT("pinzette") : bAutoMacchina ? TEXT("macchinetta") : TEXT("prototipo_spina")));
+	return FPaths::ConvertRelativePathToFull(FPaths::ProjectDir() / TEXT("../../../08_test/screenshot") / (bAutoTrucchi ? TEXT("trucchi") : bAutoInterfaccia ? TEXT("interfaccia") : bAutoRaccolta ? TEXT("raccolta") : bAutoSete ? TEXT("sete") : bAutoPinz ? TEXT("pinzette") : bAutoMacchina ? TEXT("macchinetta") : TEXT("prototipo_spina")));
 }
 
 void ADetenuto::Foto(const FString& Nome) const
@@ -1387,6 +1393,9 @@ void ADetenuto::Auto(float Dt)
 	if (bAutoSete) { AutoSete(Dt); return; }
 	if (bAutoRaccolta) { AutoRaccolta(Dt); return; }
 	if (bAutoInterfaccia) { AutoInterfaccia(Dt); return; }
+#if !UE_BUILD_SHIPPING
+	if (bAutoTrucchi) { AutoTrucchi(Dt); return; }
+#endif
 	if (bLavora && !bMano && Miscela > 0.99f && InTasca <= 0.f)	// mentre va in tasca e' fuori dallo schermo
 	{
 		// quanto scendono, rispetto alla sabbia, il moncone, la manetta e l'ultima maglia

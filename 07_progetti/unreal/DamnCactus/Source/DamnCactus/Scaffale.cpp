@@ -389,7 +389,7 @@ void FScaffale::Gioco()
 	double Alto = Scaffale::MargineY;
 	FString Dove = TEXT("cammina");
 	TArray<FAiuto> V;
-	if (D.bPannello) {}
+	if (D.bPannello || D.bTrucchi) {}
 	else if (D.bLavora || D.bMano)
 	{
 		if (const ACactusProva* C = D.bLavora && !D.bMano ? D.CactusAttivo() : nullptr)
@@ -421,6 +421,9 @@ void FScaffale::Gioco()
 		V.Add({ { TEXT("I") }, TEXT("inventario") });
 		V.Add({ { TEXT("R") }, TEXT("le spine ricrescono (prova)") });
 		V.Add({ { TEXT("Tab") }, TEXT("numeri (prova)") });
+#if !UE_BUILD_SHIPPING
+		V.Add({ { TEXT("F6") }, TEXT("trucchi (prova)") });
+#endif
 	}
 	// i tasti si vedono quando cambia cio' che si sta facendo, poi lasciano libero lo schermo
 	const double Ora = FPlatformTime::Seconds();
