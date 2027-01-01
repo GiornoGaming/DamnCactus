@@ -292,6 +292,34 @@ int32 SInterfaccia::OnPaint(const FPaintArgs&, const FGeometry& G, const FSlateR
 		Livello += 2;
 	}
 
+#if !UE_BUILD_SHIPPING
+	// i trucchi: come il pannello dei numeri, ma si legge da piu' lontano. Finisce sopra il riquadro dell'acqua, che si deve vedere
+	if (D->bTrucchi)
+	{
+		const FVector2D O(36 * U, 76 * U);
+		const float Riga = 36.f;
+		N.Riquadro(O, FVector2D(470, 84 + ADetenuto::QuantiTrucchi * Riga) * U, Scuro.CopyWithNewOpacity(0.82f)); ++Livello;
+		N.Testo(TEXT("Trucchi"), O + FVector2D(18, 12) * U, 20, Arancio);
+		N.Testo(TEXT("Frecce: scegli.  Invio o destra: fai.  F6: chiudi"), O + FVector2D(18, 45) * U, 13, Panna, 0.f, false);
+		for (int32 I = 0; I < ADetenuto::QuantiTrucchi; ++I)
+		{
+			const bool bQui = I == D->VoceTrucchi;
+			const float Y = 76.f + I * Riga;
+			if (bQui) N.Riquadro(O + FVector2D(8, Y - 3) * U, FVector2D(454, Riga - 2) * U, Oro.CopyWithNewOpacity(0.16f));
+			N.Testo(D->NomeTrucco(I), O + FVector2D(18, Y) * U, 17, bQui ? Oro : Panna);
+			N.Testo(D->ValeTrucco(I), O + FVector2D(452, Y) * U, 17, bQui ? Oro : Panna, 1.f);
+		}
+		Livello += 2;
+	}
+	// una volta usati si vede sempre, in ogni schermata, nella striscia sotto il riquadro dell'acqua
+	if (D->TrucchiUsati())
+	{
+		N.Riquadro(FVector2D(80, 861) * U, FVector2D(132, 25) * U, Scuro.CopyWithNewOpacity(0.7f)); ++Livello;
+		N.Testo(TEXT("TRUCCHI USATI"), FVector2D(146, 862) * U, 13, Arancio, 0.5f);
+		Livello += 2;
+	}
+#endif
+
 	// svenuto: gli occhi si chiudono sopra tutto, e al buio si legge che cosa si e' perso
 	if (const float Chiuse = D->Palpebre(); Chiuse > 0.f)
 	{

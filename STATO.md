@@ -1,6 +1,6 @@
 # DamnCactus — Stato
 
-Aggiornato: 2026-12-31
+Aggiornato: 2027-01-01
 
 Una pagina sola: dove siamo. Si aggiorna quando un cancello si chiude, non a fine chat. La storia va in `DIARIO.md`, i motivi in `00_design/DECISIONI.md`.
 
@@ -50,7 +50,10 @@ Una pagina sola: dove siamo. Si aggiorna quando un cancello si chiude, non a fin
 
 11. **Modelli da Tripo** (2026-12-31, da giudicare; `07_progetti/tripo/`, venditore e pallone solo in grigio, senza colori). Venditore dalle quattro viste approvate, quattro densità in `venditore/`: la migliore è `venditore_p2_20k.fbx` (cappuccio cavo, dieci pezzi già staccati, 36.080 triangoli); quella da 27 mila facce ha il cappuccio chiuso e un buco nel mantello. Pallone del finale in `mongolfiera/pallone_h35.glb` (1,4 milioni di triangoli, da alleggerire; il retro è quasi liscio). Il cesto di vimini si è bloccato due volte in Tripo: ricontrollare, non rilanciare uguale; se restano fermi, farlo in Blender. Nel gioco resta il venditore di prima finché l'utente non sceglie. **Scarpe da clown, secchio, tanica e cisterna: puliti e colorati in Blender** (`07_progetti/blender/{scarpe_clown,secchio,tanica,cisterna}/<nome>_v001.blend`, 20.000, 13.600, 15.192 e 23.937 triangoli; texture a 2048, cisterna a 4096). Si muovono: manico del secchio, tappo con catenella, volantino e manopola del rubinetto; il vetro degli oblò è trasparente. Controllo di mesh verde. L'utente (2026-12-31): vanno già bene, niente altri ritocchi. Si rifanno con `blender/_comuni/tutto_tripo.sh <nome> 4096`; fogli `tripo/render/foglio_colori.jpg` e `foglio_parti_mobili.jpg`. Confronto chiesto dall'utente (2026-12-31): secchio, tanica e cisterna rifatti in Pixal3D dagli stessi disegni, due tentativi l'uno, in `07_progetti/pixal3d/` (`render/confronto_<oggetto>.jpg`). Forma più pulita e parti già staccate in Tripo; usura e sporco più vicini al disegno in Pixal3D, che però esce in un pezzo unico, più scuro e con zone sfaccettate. **Secchio, tanica e cisterna in Unreal dal 2026-12-31** (versione di Tripo, scelta dall'utente): in `L_Vetrina`, in fondo a destra dopo il mangianastri, con le parti che si muovono. Si pubblicano con `blender/_comuni/pubblica_tripo.py`, si importano con `importa_recipienti.py` (`-Solo resa` per i soli colori), si posano con `vetrina.py -Solo recipienti`; giro di camera tappe 21 e 22, foglio `08_test/screenshot/vetrina/recipienti_nel_gioco.jpg`. Il metallo è schiarito nel materiale (`RESA`), perché al sole del deserto veniva quasi nero. Colori e grandezza approvati dall'utente nel gioco il 2026-12-31. Dal 2026-12-31 si comprano dal venditore e tengono l'acqua, ma nel deserto non si vedono: ci sono solo nella sua schermata, nell'inventario e accanto alla sete. Le scarpe vanno unite al venditore. Foto con `foto.py`, controlli con `controlla.py`.
 
+12. **Menu dei trucchi** (2027-01-01, da giudicare; `Trucchi.cpp`), chiesto dall'utente per provare in fretta. F6 lo apre e lo chiude, frecce per scegliere, Invio o destra per fare: acqua piena, quasi a zero o a zero, sete ferma, +100 e +1.000 spine da spendere (già versate: non contano per la pena né per le tasche), tasche piene, riserva piena per il venditore, un paio di pinzette, pinzette all'ultimo gesto, tutti gli oggetti, ricomincia da capo (riapre il livello). Non si apre con Tab, macchinetta, venditore o inventario aperti. Una volta usato resta la scritta «TRUCCHI USATI» in basso a sinistra, finché non si chiude il gioco. Non scrive nessun file e nella versione Shipping non c'è. Prova: `-Extra '-ProvaTrucchi'`, circa 70 secondi, esito e foto in `08_test/screenshot/trucchi/`.
+
 ## Aspettano l'utente
+- Il menu dei trucchi (2027-01-01): F6 è comodo in diretta? Manca qualche voce?
 - Il venditore di Tripo (2026-12-31): si cambia quello del gioco?
 - I recipienti dal venditore (2026-12-31): 2, 10 e 40 litri sono giusti? Le due file si capiscono?
 - La raccolta (2026-12-30): il gesto è comodo? Si riempiono troppo in fretta le tasche (60)? Prezzi di sacchetto, setaccio e rastrello, e litri chiesti dal venditore, vanno bene?
@@ -123,7 +126,7 @@ Asset: il codice di `00_design/ASSET_LIST.md` tra apici inversi, poi il nome, es
 ## Come si prova
 `_tools\prova-gioco.ps1 -Gioco DamnCactus`
 
-Comandi: WASD e mouse per girare, clic sul cactus, poi tieni premuto e rilascia nella zona chiara. A/D cambia rametto, Q la mano (anche esplorando), tasto destro esci, R fa ricrescere le spine, T pulisce subito il rametto (solo per provare la cannuccia), Tab apre i numeri del gesto e li salva.
+Comandi: WASD e mouse per girare, clic sul cactus, poi tieni premuto e rilascia nella zona chiara. A/D cambia rametto, Q la mano (anche esplorando), tasto destro esci, R fa ricrescere le spine, T pulisce subito il rametto (solo per provare la cannuccia), Tab apre i numeri del gesto e li salva, F6 apre i trucchi per provare (punto 12).
 
 Il progetto è in C++: alla prima apertura Unreal chiede di compilarlo, serve Visual Studio con gli strumenti per i giochi in C++.
 

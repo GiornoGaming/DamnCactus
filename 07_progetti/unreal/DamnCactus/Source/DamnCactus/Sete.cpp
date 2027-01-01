@@ -57,7 +57,7 @@ void ADetenuto::MuoviSete(float Dt)
 	if (Sveglio() && MacchinaPiuVicina())
 	{
 		const float Era = AcquaPrima;	// anche una puntura puo' far passare la soglia
-		AcquaMeta = AcquaPrima = FMath::Max(0.f, AcquaMeta - Dt / FMath::Max(10.f, P->DurataSete));
+		AcquaMeta = AcquaPrima = FMath::Max(0.f, AcquaMeta - (bSeteFerma ? 0.f : Dt / FMath::Max(10.f, P->DurataSete)));
 		if (Era > Assetato && AcquaMeta <= Assetato && Paglia == EPaglia::Tasca) Dice(TEXT("Hai sete: pulisci un rametto e bevi"));
 		if (AcquaMeta > 0.f) TempoSecco = 0.f;
 		else
@@ -65,10 +65,10 @@ void ADetenuto::MuoviSete(float Dt)
 			if (Era > 0.f) Dice(TEXT("Gola secca: la mano trema. Bevi, o svieni"));
 			// mentre si beve, si compra o si regolano i numeri il tempo sta fermo
 			const float Prima = TempoSecco, Quasi = P->TempoSvenire * 0.67f;
-			if (!bBeve && !bMenu && !bBottega && !bInventario && !bPannello) TempoSecco += Dt;
+			if (!bBeve && !bMenu && !bBottega && !bInventario && !bPannello && !bTrucchi && !bSeteFerma) TempoSecco += Dt;
 			if (Prima < Quasi && TempoSecco >= Quasi) Dice(TEXT("Ti gira la testa: bevi subito!"));
 			// mai a meta' di un gesto, ne' davanti alla vetrina
-			if (TempoSecco >= P->TempoSvenire && !bPreme && !bBeve && !bMenu && !bBottega && !bInventario && !bPannello && VistaMenu <= 0.f) Sviene();
+			if (TempoSecco >= P->TempoSvenire && !bPreme && !bBeve && !bMenu && !bBottega && !bInventario && !bPannello && !bTrucchi && !bSeteFerma && VistaMenu <= 0.f) Sviene();
 		}
 	}
 	Acqua = FMath::FInterpTo(Acqua, AcquaMeta, Dt, 7.f);

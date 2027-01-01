@@ -2,6 +2,9 @@
 
 Cosa è successo, in ordine di data, la più recente in alto. Qui va la cronaca; lo stato di oggi sta in `STATO.md`, i motivi delle scelte in `00_design/DECISIONI.md`. Non si legge di default. Crediti e soldi spesi vanno solo in `00_design/COSTI.csv`, mai qui: il diario è pubblico (`../_docs/PUBBLICAZIONE.md`).
 
+## 2027-01-01
+- Menu dei trucchi, chiesto dall'utente per provare il gioco da solo e in diretta: acqua, spine, pinzette, tutti gli oggetti, ricomincia da capo. Si apre con F6, perché F1 in Unreal cambia la vista. Le spine regalate sono già versate, così si compra subito e la pena non cambia. Prova a schermo con due acquisti veri, pinzette alla macchinetta e gilet dal venditore: nessun errore, 74 secondi. Rilanciata anche la prova della sete, perché il menu la può fermare: nessun errore.
+
 ## 2026-12-31
 - Venditore, scarpe da clown, secchio, tanica e cisterna rifatti con un generatore, dai disegni approvati. Delle scarpe l'utente sceglie le nere con la punta rossa.
 - I quattro oggetti puliti e colorati in Blender: il manico del secchio si alza, il tappo della tanica si svita e resta appeso alla catenella, volantino e rubinetto della cisterna girano, dagli oblò si vede dentro. Nella prima prova il manico usciva dai suoi fori: corretto. All'utente vanno già bene così; ultima passata per un'usura più fine e una cisterna più nitida.

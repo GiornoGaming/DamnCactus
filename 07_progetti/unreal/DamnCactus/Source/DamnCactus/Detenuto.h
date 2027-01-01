@@ -89,6 +89,18 @@ public:
 	bool bPreme = false;			// il cerchio si sta riempiendo
 	bool bPannello = false;
 	int32 VocePannello = 0;
+	// Trucchi.cpp: il menu per provare (F6). Nella versione da distribuire non c'e'
+#if !UE_BUILD_SHIPPING
+	static constexpr int32 QuantiTrucchi = 12;
+	bool bTrucchi = false;
+	int32 VoceTrucchi = 0;
+	bool bSeteFerma = false;
+	FString NomeTrucco(int32 I) const;
+	FString ValeTrucco(int32 I) const;
+	bool TrucchiUsati() const;		// da quando si e' aperto il gioco
+#else
+	static constexpr bool bTrucchi = false, bSeteFerma = false;
+#endif
 	float Riempito = 0.f;
 	float Miscela = 0.f;			// 0 = cammina, 1 = camera sulla zona
 	float Dolore = 0.f;
@@ -425,6 +437,11 @@ private:
 	void Schizza(const FVector& Da, const FVector& N, int32 Quante);
 	void MuoviGocce(float Dt);
 	void Pannello();
+#if !UE_BUILD_SHIPPING
+	void Trucchi();
+	void Bara(int32 I);
+	void AutoTrucchi(float Dt);
+#endif
 	void SceglieSpina();
 	bool VaDaSola(TArray<FSpina>& E, const FVector2D* Q, const FVector2D& Schermo);
 	int32 Successiva(const TArray<FSpina>& E);
@@ -443,6 +460,7 @@ private:
 	bool bAutoInterfaccia = false;	// -ProvaInterfaccia (Inventario.cpp)
 	FKey AutoTasto;
 	bool bAutoRaccolta = false;		// -ProvaRaccolta (Raccolta.cpp)
+	bool bAutoTrucchi = false;		// -ProvaTrucchi (Trucchi.cpp)
 	int32 AutoTolte = 0;
 	float AutoUsi = 0.f, AutoMonete = 0.f;
 	bool bAutoMacchina = false, bAutoE = false, bAutoFuori = false;	// -ProvaMacchinetta: deposito, acquisto, rottura (Commercio.cpp)
